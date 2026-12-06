@@ -8,6 +8,13 @@
 #
 # MODEL: the base release or our checkpoint (a Hub ID or a local path). REVISION pins the Hub commit.
 # Then: VLLM_SERVER_URL=http://localhost:8000/v1 bash genui/eval/run_eval.sh --label <base|ours> --seed <s>
+#
+# GPU: one Blackwell (RTX PRO 6000 or B200). The pinned vLLM image for Inkling 2 Mini ships kernels only for
+# Blackwell (TORCH_CUDA_ARCH_LIST 10.0+PTX 10.3+PTX); on Hopper (H100/H200) vLLM stops at start-up with
+# "no kernel image is available for execution on the device". The generic vLLM nightly
+# vllm/vllm-openai:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4 (sm_90 included) served the model on an H200 with the
+# same flags in a probe (genui/eval/hopper_probe/); reported numbers come from the pinned image on Blackwell.
+# The eval client itself needs no GPU.
 set -euo pipefail
 MODEL=${MODEL:-thinkingmachines/Inkling-2-Mini}
 REVISION=${REVISION-fcd43a4241eb71e9f56f5f4d4bb125438cc613d9}  # base release commit; set REVISION= for a local path

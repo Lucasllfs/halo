@@ -30,6 +30,16 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
 
+The eval (`finetune.eval_command`) needs one **Blackwell GPU: RTX PRO 6000 or B200**. It serves the model on the
+upstream vLLM image for Inkling 2 Mini, pinned by digest
+(`vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc`, launch line in
+`genui/eval/vllm_serve.sh`). That image is built only for Blackwell (`TORCH_CUDA_ARCH_LIST=10.0+PTX 10.3+PTX`): on an
+H200 the engine stops at start-up with `no kernel image is available for execution on the device` in its Inkling 2
+convolution kernel, so Hopper cannot serve the model on that image. A generic vLLM nightly (`vllm/vllm-openai:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4`,
+vLLM 0.35.0rc1, built for sm_90 too) did serve it on one H200 with the same flags in a chat and tool-call probe
+(`genui/eval/hopper_probe/`); our reported numbers all come from the pinned image on an RTX PRO 6000.
+Training runs on one H200 on the Halo image.
+
 ## What it builds on
 
 <!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
