@@ -1,0 +1,52 @@
+# S1 spike: Halo SFT, LoRA on the text tower's attention only, Inkling-2-Mini at EP1 on one H200.
+# Starts from examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml; 20 steps over 100 rows of SFT v0.
+# Launch (modal_halo.py::train): python scripts/training/sft.py <this config>
+
+# --- Model (the pinned release on the Modal Volume, Hub commit fcd43a4241eb71e9f56f5f4d4bb125438cc613d9) ---
+model_name_or_path: /mnt/halo/models/Inkling-2-Mini-fcd43a42
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA: attention linears of the text tower only (every target is a BF16 tensor of the release) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/spike/sft_toy/train.jsonl
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+test_size: 0.05
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR (high on purpose: the merge test needs an adapter that moves the log-probs) ---
+learning_rate: 2.0e-04
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 2
+max_steps: 20
+seed: 42
+
+# --- Checkpointing & logging ---
+output_dir: /mnt/halo/runs/spike/sft_toy
+save_strategy: steps
+save_steps: 20
+save_only_model: true
+save_total_limit: 1
+eval_strategy: "no"
+logging_steps: 1
+include_num_input_tokens_seen: all
+report_to: none

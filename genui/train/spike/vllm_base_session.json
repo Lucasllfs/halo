@@ -1,0 +1,21 @@
+[
+ {"label": "base_prefix_caching_on", "model": "{MODEL_DIR}", "served_name": "inkling-2-mini", "prefix_caching": true,
+  "phases": [
+   {"kind": "smoke", "effort": "low"},
+   {"kind": "logprobs", "prompts": "{GENUI}/data/spike/logprob_prompts.json", "out": "{OUT}/vllm_logprobs_base.json"},
+   {"kind": "ttft", "label": "ttft_prefix_on", "requests": "{GENUI}/data/spike/vllm_ttft_requests.jsonl", "n": 21,
+    "systems": {"official_prompt": "{GENUI}/prompt/openui_system_prompt.txt", "trigger": "{GENUI}/prompt/trigger.txt", "none": ""}},
+   {"kind": "throughput", "label": "throughput_teacher_low_c64", "requests": "{GENUI}/data/spike/vllm_throughput_requests.jsonl",
+    "n": 192, "concurrency": 64, "system": "{GENUI}/prompt/teacher_prompt_v1.txt", "effort": "low", "max_tokens": 4096}
+  ]},
+ {"label": "base_prefix_caching_off", "model": "{MODEL_DIR}", "served_name": "inkling-2-mini", "prefix_caching": false,
+  "phases": [
+   {"kind": "ttft", "label": "ttft_prefix_off", "requests": "{GENUI}/data/spike/vllm_ttft_requests.jsonl", "n": 21,
+    "systems": {"official_prompt": "{GENUI}/prompt/openui_system_prompt.txt", "trigger": "{GENUI}/prompt/trigger.txt", "none": ""}}
+  ]},
+ {"label": "base_dspark", "model": "{MODEL_DIR}", "served_name": "inkling-2-mini", "prefix_caching": true, "dspark": true,
+  "phases": [
+   {"kind": "throughput", "label": "throughput_teacher_low_c64_dspark", "requests": "{GENUI}/data/spike/vllm_throughput_requests.jsonl",
+    "n": 192, "concurrency": 64, "system": "{GENUI}/prompt/teacher_prompt_v1.txt", "effort": "low", "max_tokens": 4096}
+  ]}
+]

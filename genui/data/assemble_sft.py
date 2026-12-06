@@ -203,10 +203,17 @@ def main():
     by_split = defaultdict(list)
     for r in rows:
         by_split[r["split"]].append(r)
+    # Every row carries every column, empty of its type where a kind has none: loaders infer the schema from the
+    # first rows, and a column that starts all-null is typed null.
+    empty = {}
+    for r in rows:
+        for k, v in r.items():
+            empty.setdefault(k, type(v)())
     for split, items in by_split.items():
         with open(out / f"{split}.jsonl", "w") as fh:
             for r in items:
-                fh.write(json.dumps({**r, "messages": canonical_messages(r["messages"])}, ensure_ascii=False) + "\n")
+                row = {k: r.get(k, e) for k, e in empty.items()}
+                fh.write(json.dumps({**row, "messages": canonical_messages(r["messages"])}, ensure_ascii=False) + "\n")
     report = {"rows": len(rows), "by_kind": dict(Counter(r["kind"] for r in rows)),
               "by_split": {k: len(v) for k, v in by_split.items()}, "counters": dict(stats),
               "ui_by_family": dict(Counter(r["family"] for r in rows if r["kind"] == "ui")),

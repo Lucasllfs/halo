@@ -1,0 +1,85 @@
+{
+  "backend": "tokenizers",
+  "begin_of_text": "<|begin_of_text|>",
+  "clean_up_tokenization_spaces": false,
+  "content_image": "<|content_image|>",
+  "content_invoke_tool_json": "<|content_invoke_tool_json|>",
+  "content_invoke_tool_text": "<|content_invoke_tool_text|>",
+  "content_model_end_sampling": "<|content_model_end_sampling|>",
+  "content_text": "<|content_text|>",
+  "content_thinking": "<|content_thinking|>",
+  "content_tool_error": "<|content_tool_error|>",
+  "content_xml": "<|content_xml|>",
+  "end_message": "<|end_message|>",
+  "endoftext": "<|endoftext|>",
+  "eos_token": "<|content_model_end_sampling|>",
+  "fix_mistral_regex": false,
+  "is_local": true,
+  "local_files_only": false,
+  "message_model": "<|message_model|>",
+  "message_system": "<|message_system|>",
+  "message_tool": "<|message_tool|>",
+  "message_user": "<|message_user|>",
+  "model_max_length": 1048576,
+  "model_specific_special_tokens": {
+    "begin_of_text": "<|begin_of_text|>",
+    "content_image": "<|content_image|>",
+    "content_invoke_tool_json": "<|content_invoke_tool_json|>",
+    "content_invoke_tool_text": "<|content_invoke_tool_text|>",
+    "content_model_end_sampling": "<|content_model_end_sampling|>",
+    "content_text": "<|content_text|>",
+    "content_thinking": "<|content_thinking|>",
+    "content_tool_error": "<|content_tool_error|>",
+    "content_xml": "<|content_xml|>",
+    "end_message": "<|end_message|>",
+    "endoftext": "<|endoftext|>",
+    "message_model": "<|message_model|>",
+    "message_system": "<|message_system|>",
+    "message_tool": "<|message_tool|>",
+    "message_user": "<|message_user|>"
+  },
+  "pad_token": "<|endoftext|>",
+  "processor_class": "Inkling2Processor",
+  "response_template": {
+    "defaults": {
+      "role": "assistant"
+    },
+    "fields": {
+      "content": {
+        "close": "<|end_message|>",
+        "content": "text",
+        "content_args": {
+          "strip": false
+        },
+        "join": "",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_(?:text|tool_error|invoke_tool_text)\\|>",
+        "repeats": true
+      },
+      "reasoning_content": {
+        "close": "<|end_message|>",
+        "content": "text",
+        "content_args": {
+          "strip": false
+        },
+        "join": "",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_thinking\\|>",
+        "repeats": true
+      },
+      "tool_calls": {
+        "close": "<|end_message|>",
+        "content": "json",
+        "open_pattern": "(?:<\\|message_model\\|>[^<]*)?<\\|content_invoke_tool_json\\|>",
+        "repeats": true,
+        "transform": {
+          "function": {
+            "arguments": "{content.args}",
+            "name": "{content.name}"
+          },
+          "type": "function"
+        }
+      }
+    },
+    "start_anchor_pattern": "<\\|end_message\\|>|<\\|content_model_end_sampling\\|>"
+  },
+  "tokenizer_class": "TokenizersBackend"
+}

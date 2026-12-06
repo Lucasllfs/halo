@@ -1,0 +1,7 @@
+[
+ {"label": "merged_sft_toy", "model": "{MERGED_DIR}", "served_name": "inkling-2-mini-genui-spike", "prefix_caching": true,
+  "phases": [
+   {"kind": "smoke", "effort": "low"},
+   {"kind": "logprobs", "prompts": "{GENUI}/data/spike/logprob_prompts.json", "out": "{OUT}/vllm_logprobs_merged.json"}
+  ]}
+]

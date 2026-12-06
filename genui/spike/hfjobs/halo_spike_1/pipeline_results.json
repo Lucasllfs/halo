@@ -1,0 +1,100 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "steps": {
+  "fetch": {
+   "dir": "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+   "seconds": 15.5,
+   "step_wall_s": 16.2
+  },
+  "verify_names": {
+   "modules": 120,
+   "problems": [],
+   "class": "Inkling2LoopForConditionalGeneration",
+   "out": "/mnt/halo/runs/spike/attn_name_map.json",
+   "step_wall_s": 20.4
+  },
+  "sft_toy": {
+   "rc": 0,
+   "wall_s": 129.9,
+   "log": "/mnt/halo/runs/spike/sft_toy.log",
+   "nvidia_smi_peak_mib": 90588,
+   "step_wall_s": 129.9,
+   "adapter": "/mnt/halo/runs/spike/sft_toy/checkpoint-20"
+  },
+  "merge_tests": {
+   "zero": {
+    "rc": 0,
+    "wall_s": 0.5,
+    "log": "/mnt/halo/runs/spike/merge_sft_toy_zero_adapter.log",
+    "nvidia_smi_peak_mib": 4
+   },
+   "zero_merge": {
+    "rc": 0,
+    "wall_s": 19.8,
+    "log": "/mnt/halo/runs/spike/merge_sft_toy_zero.log",
+    "nvidia_smi_peak_mib": 4
+   },
+   "zero_identical_files": {
+    "all": true,
+    "n": 15,
+    "differing": []
+   },
+   "merge": {
+    "rc": 0,
+    "wall_s": 20.3,
+    "log": "/mnt/halo/runs/spike/merge_sft_toy.log",
+    "nvidia_smi_peak_mib": 4
+   },
+   "verify": {
+    "rc": 0,
+    "wall_s": 39.3,
+    "log": "/mnt/halo/runs/spike/merge_sft_toy_verify.log",
+    "nvidia_smi_peak_mib": 4
+   },
+   "merged_sha256": "8401db5c677575cfd8b83be79fd1479d5532696bd6fb371ad8974cf030994a77",
+   "merged_dir": "/mnt/halo/merged/sft_toy",
+   "step_wall_s": 150.2
+  },
+  "hf_logprobs": {
+   "out": "/mnt/halo/runs/spike/hf_logprobs_sft_toy.json",
+   "seconds": 57.6,
+   "assistant_tokens": 18738,
+   "mean_logprob": {
+    "hf_base": -0.5437227765326347,
+    "hf_base_plus_adapter": -0.32347826195805435,
+    "hf_merged": -0.32495151948211226
+   },
+   "abs_diff": {
+    "hf_base|hf_base_plus_adapter": {
+     "mean": 0.2963372370376414,
+     "max": 35.98517003655434
+    },
+    "hf_base|hf_merged": {
+     "mean": 0.2962643034267575,
+     "max": 34.55360972881317
+    },
+    "hf_base_plus_adapter|hf_merged": {
+     "mean": 0.03307966684819001,
+     "max": 6.9894421845674515
+    }
+   },
+   "peak_gib": 59.5,
+   "step_wall_s": 57.6
+  },
+  "dpo_toy": {
+   "rc": 1,
+   "wall_s": 49.5,
+   "log": "/mnt/halo/runs/spike/dpo_toy.log",
+   "nvidia_smi_peak_mib": 121511,
+   "step_wall_s": 49.5
+  },
+  "grpo_offline_toy": {
+   "rc": 1,
+   "wall_s": 46.6,
+   "log": "/mnt/halo/runs/spike/grpo_offline_toy.log",
+   "nvidia_smi_peak_mib": 121791,
+   "step_wall_s": 46.6
+  }
+ }
+}
