@@ -33,6 +33,7 @@ PAYWALL_TEXT = re.compile(
     r"subscribe to (continue|read|keep reading)|subscribers? only|already a subscriber|to continue reading|"
     r"assine para (continuar|ler)|conte[uú]do exclusivo para assinantes|are you a robot|verify you are (a )?human|"
     r"enable javascript and cookies|access denied", re.I)
+URL_IN_TEXT = re.compile(r"https?://[^\s\"'<>\[\]]+")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
