@@ -26,7 +26,7 @@ def passes(m, sc):
         return True
     if not m["valid"] or m.get("leak"):
         return False
-    for key, lo in (("fidelity", FIDELITY_MIN), ("coverage", COVERAGE_MIN), ("component_fit", FIT_MIN)):
+    for key, lo in (("fidelity", FIDELITY_MIN), ("coverage", COVERAGE_MIN), ("component_fit", FIT_MIN), ("url_fidelity", 1.0)):
         if m.get(key) is not None and m[key] < lo:
             return False
     return True

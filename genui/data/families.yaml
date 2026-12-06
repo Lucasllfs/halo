@@ -415,6 +415,7 @@ families:
     subtopics: [choose a laptop, plan a party, fitness plan, gift ideas, apartment search, meal plan, course recommendation, insurance quote, event RSVP]
 
   - id: text_summary
+    grounded: true  # every number must come from the pasted text or be computed from it
     group: no_tool
     split: train
     description: The user pastes a text (meeting notes, article, contract clause, product reviews, changelog) and wants a structured summary, action items or key figures.
@@ -422,6 +423,7 @@ families:
     subtopics: [meeting notes, news article, terms of service, customer reviews, research abstract, release notes, job description, lease agreement]
 
   - id: user_data_viz
+    grounded: true  # every number must come from the pasted text or be computed from it
     group: no_tool
     split: train
     description: The user pastes numbers (CSV, list, small table) and asks to visualize or analyze them; every number shown must come from the pasted data or be computed from it.

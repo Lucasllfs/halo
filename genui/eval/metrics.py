@@ -8,9 +8,10 @@ from pathlib import Path
 import yaml
 
 FAMILIES_PATH = Path(__file__).resolve().parent.parent / "data" / "families.yaml"
-NUM_RE = re.compile(r"(?<![\d.,])[-+−]?\d[\d.,]*\d|(?<![\d.,])[-+−]?\d")
+NUM_RE = re.compile(r"(?<!\d)(?<!\d[.,])[-+−]?\d[\d.,]*\d|(?<!\d)(?<!\d[.,])[-+−]?\d")
 WORD_RE = re.compile(r"[A-Z][A-Za-z0-9&'.-]+|[a-z]*\d[a-z]+")
 YEAR_RANGE = (1900, 2100)
+NUMBER_FORMS = re.compile(r"\d{1,3}(,\d{3})+(\.\d+)?|\d{1,3}(\.\d{3})+(,\d+)?|\d+([.,]\d+)?")
 
 
 def load_taxonomy(path=FAMILIES_PATH):
@@ -47,9 +48,18 @@ def _parse_number(tok):
     return out
 
 
+def _split_token(tok):
+    """A token in no number format (CSV cells joined by commas, '412,18490.50') splits at its commas."""
+    body = tok.replace("−", "-").lstrip("+-")
+    if NUMBER_FORMS.fullmatch(body) or "," not in body:
+        return [tok]
+    return [p for p in tok.split(",") if p]
+
+
 def _numbers_in(text):
     """List of readings per numeric token: [[(value, decimals), ...], ...]."""
-    return [r for r in (_parse_number(m.group(0)) for m in NUM_RE.finditer(str(text))) if r]
+    toks = [p for m in NUM_RE.finditer(str(text)) for p in _split_token(m.group(0))]
+    return [r for r in (_parse_number(t) for t in toks) if r]
 
 
 def _walk_values(obj):
@@ -94,6 +104,21 @@ def _column_aggregates(obj, out):
             _column_aggregates(x, out)
 
 
+def _text_table_aggregates(text, out):
+    """Column sums, means and ranges of pasted tables: runs of lines holding numbers, columns aligned from the right."""
+    rows = [[reads[0][0] for reads in _numbers_in(line)] for line in str(text).splitlines()]
+    run = []
+    for row in rows + [[]]:
+        if row:
+            run.append(row)
+            continue
+        if len(run) >= 2:
+            width = min(len(r) for r in run)
+            for col in zip(*(r[-width:] for r in run)):
+                out.extend([sum(col), sum(col) / len(col), max(col) - min(col), float(len(col))])
+        run = []
+
+
 def source_numbers(scenario):
     """(direct, derived): numbers the answer may show as-is, and simple derivations of them."""
     direct = []
@@ -110,6 +135,7 @@ def source_numbers(scenario):
     derived = []
     for content in _tool_payloads(scenario):
         _column_aggregates(content, derived)
+    _text_table_aggregates(scenario.get("user_request", ""), derived)
     uniq = sorted(set(direct))[:400]
     for i, a in enumerate(uniq):
         for b in uniq[i + 1:]:
@@ -211,6 +237,16 @@ def component_fit(verdict, family, classes):
     return filled / len(slots)
 
 
+def url_fidelity(verdict, scenario):
+    """Share of URLs in the UI that appear in the tool results, the request or the conversation. None without URLs."""
+    urls = [u for u in verdict.get("literals", []) if isinstance(u, str) and u.startswith(("http://", "https://"))]
+    if not urls:
+        return None
+    source = json.dumps(scenario.get("tool_results"), ensure_ascii=False) + scenario.get("user_request", "")
+    source += json.dumps(scenario.get("history") or [], ensure_ascii=False)
+    return sum(1 for u in urls if u in source) / len(urls)
+
+
 def mode_ok(verdict, scenario):
     want_ui = scenario.get("expected_mode", "ui") == "ui"
     return verdict["has_code"] == want_ui
@@ -221,10 +257,13 @@ def score(verdict, scenario, family, classes):
     m = {"mode_ok": mode_ok(verdict, scenario), "valid": verdict["valid"], "strict_valid": verdict["strict_valid"],
          "fenced": verdict["fenced"]}
     if scenario.get("expected_mode", "ui") == "ui":
-        strict, fid, unsupported = numeric_fidelity(verdict, scenario) if scenario.get("group") == "tool" else (None, None, [])
+        strict, fid, unsupported = numeric_fidelity(verdict, scenario) if scenario.get("group") == "tool" or family.get("grounded") \
+            else (None, None, [])
         m.update(fidelity_strict=strict, fidelity=fid, unsupported_numbers=unsupported[:20],
-                 coverage=fact_coverage(verdict, scenario), component_fit=component_fit(verdict, family, classes))
-        parts = [float(m["mode_ok"] and m["valid"])] + [m[k] for k in ("fidelity", "coverage", "component_fit") if m[k] is not None]
+                 coverage=fact_coverage(verdict, scenario), component_fit=component_fit(verdict, family, classes),
+                 url_fidelity=url_fidelity(verdict, scenario))
+        parts = [float(m["mode_ok"] and m["valid"])] + [m[k] for k in ("fidelity", "coverage", "component_fit", "url_fidelity")
+                                                         if m[k] is not None]
     else:
         parts = [float(m["mode_ok"])]
     m["ui_score"] = sum(parts) / len(parts)
