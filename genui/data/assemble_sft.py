@@ -23,9 +23,12 @@ from openui_validator import validate_many  # noqa: E402
 
 from analyze_samples import LEAK_MARKERS, passes  # noqa: E402
 from build_turns import first_turn_history  # noqa: E402
+from clean_scenarios import RESERVED_RE  # noqa: E402
 
 TRIGGER = (Path(__file__).resolve().parent.parent / "prompt" / "trigger.txt").read_text().strip()
 FENCE_RE = re.compile(r"^[ \t]*```", re.M)
+# self-correction left in a final answer (any mode): "wait, ...", "let me be precise", "hmm"
+SELF_CORRECTION_RE = re.compile(r"\bwait\b(?:\s*[,—–:]|\s+-)|\blet me (?:re|be precise|double|correct)|\bhmm+\b|\brecheck", re.I)
 VAL_SHARE = 0.05
 
 
@@ -103,7 +106,7 @@ def main():
         sc = scen[s["scenario_id"]]
         m = score(v, sc, fams[sc["family"]], classes)
         m["leak"] = v["has_code"] and any(k in s["content"].lower() for k in LEAK_MARKERS)
-        if not passes(m, sc) or s.get("finish_reason") != "stop":
+        if not passes(m, sc) or s.get("finish_reason") != "stop" or SELF_CORRECTION_RE.search(s["content"]):
             continue
         key = (m["ui_score"], m["strict_valid"], -s["completion_tokens"])
         if s["scenario_id"] not in best or key > best[s["scenario_id"]][0]:
@@ -144,12 +147,14 @@ def main():
         item = fu_items[s["scenario_id"]]
         stats["followup_seen"] += 1
         mode = item["expected_mode"]
-        if s.get("finish_reason") != "stop":
+        if s.get("finish_reason") != "stop" or SELF_CORRECTION_RE.search(s["content"]):
             continue
-        if mode == "text":
+        if s.get("tool_calls"):
+            ok = False  # a turn that needs fresh data: left for a later multi-step builder
+        elif mode == "text":
             ok = not v["has_code"] and bool(s["content"].strip())
-        elif s.get("tool_calls"):
-            ok = False  # a click that needs fresh data: left for a later multi-step builder
+        elif item["followup_type"] == "click":
+            ok = v["valid"] if v["has_code"] else bool(s["content"].strip())  # a click may be answered in a sentence
         else:
             ok = v["has_code"] and v["valid"]
         if not ok:
@@ -186,6 +191,12 @@ def main():
                      "split": split_of(item["id"]), "teacher_system": "none", "reasoning_effort": s["reasoning_effort"],
                      "messages": msgs, "tools": item["tools"], "reasoning": s.get("reasoning", ""), "source": item["source"]})
         stats["replay"] += 1
+
+    # eval-only topics stay out of every row, replay included
+    kept = [r for r in rows if not RESERVED_RE.search(" ".join(
+        m["content"] for m in r["messages"] if m["role"] == "user" and isinstance(m.get("content"), str)))]
+    stats["dropped_reserved_topic"] = len(rows) - len(kept)
+    rows = kept
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

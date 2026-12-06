@@ -194,6 +194,7 @@ def numeric_fidelity(verdict, scenario, small_int=10):
 
 
 def _fact_atoms(fact):
+    fact = str(fact)  # generators sometimes emit a bare number as a fact
     nums = [reads for reads in _numbers_in(fact)
             if not (reads[0][1] == 0 and (abs(reads[0][0]) <= 10 or YEAR_RANGE[0] <= reads[0][0] <= YEAR_RANGE[1]))]
     words = {w.lower().strip(".") for w in WORD_RE.findall(fact) if len(w) > 1}

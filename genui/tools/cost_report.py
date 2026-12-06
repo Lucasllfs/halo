@@ -23,6 +23,7 @@ def main(root):
             r["prompt_tokens"] += rec["prompt_tokens"]
             r["completion_tokens"] += rec["completion_tokens"]
         r["files"].append(str(calls.relative_to(root)))
+    seen = set()  # a sample row copied into a pilot subset file is counted once
     for path in sorted(root.rglob("*.jsonl")):
         if path.name in ("calls.jsonl", "scenarios.jsonl", "rejects.jsonl") or "scored" in path.name:
             continue
@@ -30,6 +31,9 @@ def main(root):
         if not first.strip() or '"sample_idx"' not in first:
             continue
         for line in path.read_text().splitlines():
+            if line in seen:
+                continue
+            seen.add(line)
             rec = json.loads(line)
             key = f"openrouter:{rec['model']}@{rec['provider_requested']}"
             r = report[key]

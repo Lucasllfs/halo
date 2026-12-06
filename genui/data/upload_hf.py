@@ -26,14 +26,15 @@ submission repository.
 | `samples/` | Inkling 2 Mini answers with the full OpenUI system prompt (OpenRouter, pinned provider, no fallbacks), with usage |
 | `turns/` | Tool-call turns and follow-up turns in UI mode |
 | `replay/` | No-trigger replay: prompts from HuggingFaceTB/smoltalk (Apache-2.0) and native tool-call turns, answered by the base model |
-| `pilot/` | Pilot runs used to pick generators and the reasoning effort |
+| `sft/v0/` | SFT rows (train / validation): the one-line trigger as system message, best passing sample per scenario, tool-call and follow-up turns, no-trigger replay; `stats.json` |
+| `pilot/` | Pilot runs used to pick generators, the teacher prompt and the reasoning effort |
 
 OpenUI: @openuidev/lang-core 1.2.1, @openuidev/react-ui 0.20.3 (MIT). Synthetic values; no personal data.
 """
 
 INCLUDE = {  # local folder under runs/ -> folder in the repo
     "clean": "scenarios", "samples": "samples", "turns": "turns", "replay": "replay", "sample_pilot": "pilot/sampling",
-    "pilot": "pilot/generation", "full": "scenarios/raw",
+    "pilot": "pilot/generation", "full": "scenarios/raw", "sft_v0": "sft/v0",
 }
 
 

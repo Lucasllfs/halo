@@ -11,7 +11,7 @@ the full prompt, faithful to tool data, and without losing general abilities whe
 | `tools/openui/` | Pinned Node project (`@openuidev/lang-core` 1.2.1, `react-ui` 0.20.3) that regenerates `prompt/` and bundles the validator |
 | `eval/validator/` | `openui_validate.mjs` (esbuild bundle of lang-core's parser), Python wrapper, conformance test |
 | `eval/metrics.py` | Deterministic metrics: validity, numeric fidelity, fact coverage, component fit, mode |
-| `data/` | Taxonomy (`families.yaml`, train/eval split), scenario generator (Nebius), sampler (OpenRouter), analysis |
+| `data/` | Taxonomy (`families.yaml`, train/eval split), scenario generator (Nebius) and cleaner, sampler (OpenRouter or vLLM), scoring, turn and replay builders, SFT assembly, contamination check, HF upload |
 | `train/`, `demo/` | Training configs and demo (later sessions) |
 
 Pipeline: scenarios (LLM, train families only) -> samples from Inkling 2 Mini with the full prompt ->
