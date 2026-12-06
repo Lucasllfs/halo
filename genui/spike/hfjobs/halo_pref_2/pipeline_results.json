@@ -1,0 +1,25 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "steps": {
+  "fetch": {
+   "dir": "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+   "seconds": 15.7,
+   "step_wall_s": 16.4
+  },
+  "dpo_toy": {
+   "rc": 0,
+   "wall_s": 92.5,
+   "log": "/mnt/halo/runs/spike/dpo_toy.log",
+   "nvidia_smi_peak_mib": 77584,
+   "step_wall_s": 92.5
+  },
+  "grpo_offline_toy": {
+   "rc": 0,
+   "wall_s": 65.0,
+   "log": "/mnt/halo/runs/spike/grpo_offline_toy.log",
+   "nvidia_smi_peak_mib": 65260,
+   "step_wall_s": 65.0
+  }
+ }
+}

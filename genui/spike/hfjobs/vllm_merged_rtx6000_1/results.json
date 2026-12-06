@@ -1,0 +1,97 @@
+{
+ "image": "vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc",
+ "servers": [
+  {
+   "label": "merged_sft_toy",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/merged/sft_toy",
+    "--served-model-name",
+    "inkling-2-mini-genui-spike",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_merged_rtx6000_1/vllm_0_inkling-2-mini-genui-spike.log",
+   "phases": {
+    "smoke": {
+     "chat": {
+      "content": "A mixture-of-experts (MoE) model is a neural network architecture that uses a gating mechanism to route inputs to a subset of specialized sub-networks, or \"experts,\" rather than a single dense network. This allows the model to scale its capacity and computational efficiency by activating only the relevant experts for each input.",
+      "reasoning": null,
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 29,
+       "total_tokens": 101,
+       "completion_tokens": 72,
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "latency_s": 2.87
+     },
+     "tool_call": {
+      "content": null,
+      "reasoning": null,
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-9fec66676def27f1",
+        "type": "function",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\":\"Lisbon\"}"
+        }
+       }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+       "prompt_tokens": 110,
+       "total_tokens": 142,
+       "completion_tokens": 32,
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "latency_s": 0.26
+     },
+     "ui_trigger": {
+      "content": "```openui-lang\nroot = Card([header, intro, table, verdict])\nheader = CardHeader(\"Python vs Go vs Rust\", \"CLI tool comparison\")\nintro = TextBlock(\"A quick comparison of the three languages for building a command-line tool.\")\ntable = Table([\"Criteria\", \"Python\", \"Go\", \"Rust\"], [[\"Startup speed\", \"Slow\", \"Fast\", \"Fastest\"], [\"Binary distribution\", \"Needs interpreter\", \"Single binary\", \"Single binary\"], [\"Learning curve\", \"Easy\", \"Moderate\", \"Steep\"], [\"Ecosystem\", \"Rich\", \"Good\", \"Growing\"], [\"Memory safety\", \"Managed\", \"Managed\", \"Compile-time\"]])\nverdict = TextBlock(\"**Go** is the pragmatic default for most CLIs; **Rust** for performance/safety-critical tools; **Python** for rapid prototyping.\")\n```",
+      "reasoning": null,
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 47,
+       "total_tokens": 289,
+       "completion_tokens": 242,
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      },
+      "latency_s": 1.76
+     },
+     "phase_wall_s": 5.1
+    },
+    "logprobs": {
+     "prompts": 20,
+     "out": "/mnt/halo/runs/spike/vllm_merged_rtx6000_1/vllm_logprobs_merged.json",
+     "phase_wall_s": 83.5
+    }
+   },
+   "startup_s": 328.9
+  }
+ ]
+}

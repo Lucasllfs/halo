@@ -201,6 +201,24 @@ def hf_logprobs(adapter_dir: Path, merged_dir: Path, tag: str) -> dict:
             "peak_gib": round(torch.cuda.max_memory_allocated() / 2**30, 2)}
 
 
+def prep_check(config: Path, data: str, tag: str) -> dict:
+    """Halo's offline SFT bake (scripts/before_training/prepare_dataset.py) of ``data`` with the chat-render and
+    length knobs of ``config``: every row loads, renders through the release's template and tokenizes, on CPU."""
+    import yaml
+
+    cfg = yaml.safe_load(Path(config).read_text())
+    # training-config key -> prepare_dataset.py flag
+    keys = {k: k for k in ("conversation_field", "tools_field", "reasoning_effort_field", "assistant_message_template",
+                           "pad_token", "max_length")} | {"packing": "pack_sequences"}
+    out_dir = SPIKE / f"prep_{tag}"
+    cmd = ["python", "scripts/before_training/prepare_dataset.py", f"--input={data}", f"--output={out_dir}",
+           f"--model_name_or_path={cfg['model_name_or_path']}", f"--num_proc={min(os.cpu_count() or 1, 16)}"]
+    cmd += [f"--{flag}={cfg[k]}" for k, flag in keys.items() if k in cfg]
+    res = run_logged(cmd, SPIKE / f"prep_{tag}.log", cwd=HALO)
+    meta = out_dir / "metadata.json"
+    return {**res, "metadata": json.loads(meta.read_text()) if meta.exists() else None}
+
+
 def train(script: str, config: Path, tag: str, overrides: list[str] | None = None) -> dict:
     """One Halo training script on GPU 0: python scripts/training/<script> <config> <overrides>."""
     cmd = ["python", f"scripts/training/{script}", str(config), *(overrides or [])]

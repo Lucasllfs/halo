@@ -8,6 +8,7 @@ Needs HF_TOKEN in the environment (source the repo .env); the token is passed as
     python hfjobs.py halo --tag halo_spike_1               # Halo pipeline: SFT, merge tests, HF log-probs, DPO, GRPO
     python hfjobs.py vllm --tag vllm_base_1 --spec train/spike/vllm_base_session.json
     python hfjobs.py vllm --tag vllm_merged_1 --spec train/spike/vllm_merged_session.json --adapter halo_spike_1/sft_toy/checkpoint-20
+    python hfjobs.py sample --tag samp_pilot --plan train/sampling/s1_pilot.json --flavor rtx-pro-6000 --deadline-min 40
 """
 
 import argparse
@@ -55,7 +56,18 @@ def stage() -> Path:
         shutil.copy2(spike / f"{name}.jsonl", STAGE / "data" / "spike" / name / "train.jsonl")
     for name in ("logprob_prompts.json", "vllm_throughput_requests.jsonl", "vllm_ttft_requests.jsonl"):
         shutil.copy2(spike / name, STAGE / "data" / "spike" / name)
+    shutil.copy2(GENUI / "tools" / "serve_and_sample.py", STAGE / "tools" / "serve_and_sample.py")
+    shutil.copy2(GENUI / "data" / "sample_responses.py", STAGE / "data" / "sample_responses.py")
+    shutil.copytree(GENUI / "train" / "sampling", STAGE / "train" / "sampling")
     return STAGE
+
+
+def stage_inputs(src: Path) -> None:
+    """The sampling plan's scenario files, beside the frozen prompts, under /genui/inputs."""
+    (STAGE / "inputs").mkdir(parents=True, exist_ok=True)
+    for f in src.glob("*.jsonl"):
+        shutil.copy2(f, STAGE / "inputs" / f.name)
+    shutil.copytree(GENUI / "prompt", STAGE / "inputs" / "prompt")
 
 
 def submit(name: str, image: str, script: str, flavor: str, timeout: str, dry_run: bool) -> None:
@@ -113,9 +125,21 @@ exit $rc
 """
 
 
+def sample_script(tag: str, plan: str, deadline_min: float) -> str:
+    return f"""set -x
+{WORKDIR}
+{FETCH}
+VLLM_API_KEY=EMPTY python3 /genui/tools/serve_and_sample.py --model {MODEL_DIR} --plan /genui/{plan} \\
+  --inputs /genui/inputs --work /mnt/halo/samples/{tag} --sync-to /outputs/{tag} --deadline-min {deadline_min}
+"""
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "stage"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "stage"])
+    ap.add_argument("--plan", default="train/sampling/s1_pilot.json")
+    ap.add_argument("--inputs", default=str(GENUI / "data" / "runs" / "sampling_s1"))
+    ap.add_argument("--deadline-min", type=float, default=50)
     ap.add_argument("--tag", default="")
     ap.add_argument("--steps", default="fetch,names,sft,merge,hf_logprobs,dpo,grpo")
     ap.add_argument("--spec", default="train/spike/vllm_base_session.json")
@@ -127,6 +151,10 @@ def main() -> None:
     stage()
     if args.kind == "stage":
         print(STAGE)
+    elif args.kind == "sample":
+        stage_inputs(Path(args.inputs))
+        submit(f"genui-{args.tag}", VLLM_IMAGE, sample_script(args.tag, args.plan, args.deadline_min), args.flavor,
+               args.timeout, args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
     else:

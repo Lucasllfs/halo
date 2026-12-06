@@ -13,6 +13,7 @@ import argparse
 import asyncio
 import json
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -35,7 +36,7 @@ def vllm_command(model: str, served_name: str, *, prefix_caching: bool = True, d
     return cmd + list(extra or [])
 
 
-def _wait_healthy(proc, timeout_s: float = 1800) -> float:
+def wait_healthy(proc, timeout_s: float = 1800) -> float:
     import httpx
 
     t0 = time.time()
@@ -176,6 +177,14 @@ async def _phase_logprobs(client, phase: dict) -> dict:
 PHASES = {"smoke": _phase_smoke, "throughput": _phase_throughput, "ttft": _phase_ttft, "logprobs": _phase_logprobs}
 
 
+def tee_output(stream, log) -> None:
+    """Copies the server's output to its log and to this process's stdout, the only live view a batch job has."""
+    for line in stream:
+        log.write(line)
+        log.flush()
+        print(f"[vllm] {line}", end="", flush=True)
+
+
 def run_session(servers: list[dict], out_dir: Path, image: str = "") -> dict:
     """Runs every server spec in order; the vLLM log and the results land in ``out_dir``."""
     import httpx
@@ -190,9 +199,11 @@ def run_session(servers: list[dict], out_dir: Path, image: str = "") -> dict:
         with open(log_path, "w") as log:
             log.write("$ " + " ".join(cmd) + "\n")
             log.flush()
-            proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            tee = threading.Thread(target=tee_output, args=(proc.stdout, log), daemon=True)
+            tee.start()
             try:
-                record["startup_s"] = round(_wait_healthy(proc), 1)
+                record["startup_s"] = round(wait_healthy(proc), 1)
 
                 async def run_phases():
                     async with httpx.AsyncClient(base_url=f"http://localhost:{PORT}", timeout=1800) as client:
@@ -216,6 +227,7 @@ def run_session(servers: list[dict], out_dir: Path, image: str = "") -> dict:
                     proc.wait(timeout=120)
                 except subprocess.TimeoutExpired:
                     proc.kill()
+                tee.join(timeout=30)
         results["servers"].append(record)
         (out_dir / "results.json").write_text(json.dumps(results, indent=1))
     return results

@@ -1,0 +1,8 @@
+[
+ {"label": "retry2", "scenarios": "retry2_pending.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1",
+  "out": "teacher_v1_retry2_low_local.jsonl", "n_samples": 1, "reasoning_effort": "low", "seed": 21, "concurrency": 128},
+ {"label": "replay_ext1", "scenarios": "replay_ext1.jsonl", "system": "", "system_label": "none",
+  "out": "replay_ext1_high_local.jsonl", "n_samples": 1, "reasoning_effort": "high", "seed": 23, "concurrency": 128},
+ {"label": "one_pass_n4", "scenarios": "one_pass.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1",
+  "out": "teacher_v1_onepass_n4_low_local.jsonl", "n_samples": 4, "reasoning_effort": "low", "seed": 22, "concurrency": 128}
+]

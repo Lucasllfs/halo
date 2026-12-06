@@ -1,0 +1,30 @@
+{
+ "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "by_file_and_kind": {
+  "model-00001-of-00001.safetensors::attn": {
+   "BF16": 332
+  },
+  "model-00001-of-00001.safetensors::embed": {
+   "BF16": 6
+  },
+  "model-00001-of-00001.safetensors::expert": {
+   "F32": 80,
+   "F8_E4M3": 48,
+   "U8": 48
+  },
+  "model-00001-of-00001.safetensors::norm": {
+   "BF16": 58
+  },
+  "model-00001-of-00001.safetensors::other": {
+   "F32": 50,
+   "BF16": 156
+  },
+  "model-00001-of-00001.safetensors::router": {
+   "F32": 24,
+   "BF16": 24
+  },
+  "model-00001-of-00001.safetensors::vision": {
+   "BF16": 418
+  }
+ }
+}

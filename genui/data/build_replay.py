@@ -80,12 +80,14 @@ def main():
     ap.add_argument("--tool-calls", type=int, default=300)
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--cache-dir", default=str(Path(__file__).resolve().parent.parent / ".cache" / "smoltalk"))
+    ap.add_argument("--scale", type=float, default=1.0,
+                    help="multiplies every count; the same seed gives a superset of the smaller run's prompts")
     args = ap.parse_args()
     rng = random.Random(args.seed)
     rows = []
     for subset, (fname, count) in SOURCES.items():
-        rows += from_smoltalk(subset, fname, count, rng, args.cache_dir)
-    rows += from_scenarios(args.scenarios, args.tool_calls, rng)
+        rows += from_smoltalk(subset, fname, round(count * args.scale), rng, args.cache_dir)
+    rows += from_scenarios(args.scenarios, round(args.tool_calls * args.scale), rng)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as fh:
         for r in rows:

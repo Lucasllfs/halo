@@ -1,0 +1,219 @@
+{
+ "image": "vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc",
+ "servers": [
+  {
+   "label": "base_prefix_caching_on",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_0_inkling-2-mini.log",
+   "phases": {
+    "smoke": {
+     "chat": {
+      "content": "A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.",
+      "reasoning": "The user asks for a two-sentence explanation of a mixture-of-experts model. Need answer concise. Need ensure exactly two sentences. Define: neural network with multiple expert subnetworks and a gating/router that selects subset for each input. Mention sparse activation/efficiency. Two sentences only. No extra. Ensure no semicolons? Fine.\n\nDraft: \"A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.\" That's two sentences. Good.",
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 29,
+       "total_tokens": 249,
+       "completion_tokens": 220,
+       "completion_tokens_details": {
+        "reasoning_tokens": 150
+       }
+      },
+      "latency_s": 3.94
+     },
+     "tool_call": {
+      "content": null,
+      "reasoning": "The user asks weather in Lisbon right now. Need use get_weather tool. Need call.",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a127a9b2403ca04e",
+        "type": "function",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\":\"Lisbon\"}"
+        }
+       }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+       "prompt_tokens": 110,
+       "total_tokens": 165,
+       "completion_tokens": 55,
+       "completion_tokens_details": {
+        "reasoning_tokens": 20
+       }
+      },
+      "latency_s": 0.42
+     },
+     "ui_trigger": {
+      "content": "- **Python**: fastest to write, great ecosystem, easy for data/scripting; slower runtime and distribution/packaging is messier for end users.\n- **Go**: excellent default for CLIs \u2014 simple syntax, fast compiles, single static binaries, good concurrency; less expressive, GC, fewer \u201ctype-level\u201d guarantees.\n- **Rust**: best performance/safety and strong correctness guarantees; single binaries too, but steeper learning curve, slower compiles, more boilerplate.\n\n**Rule of thumb:** choose **Go** for most production CLIs, **Python** for rapid prototypes/data-heavy tools, **Rust** for performance-critical or safety-sensitive tools.",
+      "reasoning": "The user asks compare Python, Go, Rust for a CLI tool. Need answer likely with openui-lang block if interface helps. Need decide. We can provide concise comparison and maybe an openui-lang block with a table/cards. Need know openui-lang syntax? Not provided. We can use a simple block? The instruction says when an interface helps, answer with an openui-lang block. We can include a markdown comparison plus an openui-lang block? Need be careful not invent invalid syntax. Since no schema given, maybe just answer text. But system says OpenUI mode: when an interface helps, answer with an openui-lang block. We can create a simple UI block using generic tags? Risk. Better provide a clear comparison in text; interface not necessary. But instruction says answer with openui-lang block when interface helps. A comparison table is helpful. I can include a fenced ```openui-lang block with a table-like structure. Need syntax unknown. Avoid hallucinating exact schema? Could use markdown table inside block? Hmm.\n\nNeed final only. Provide concise comparison: Python fastest dev, easy, slower, packaging/distribution harder; Go single static binary, fast compile, good CLI, less expressive, GC; Rust performance/safety, single binary, steeper learning, slower compile, best for robust/perf-critical. Recommendation: Go for most CLIs, Python for rapid/data, Rust for performance/safety.\n\nInclude openui-lang block maybe with simple JSON-ish? Since no schema, maybe not. The user didn't ask for UI. I'll answer text only.",
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 47,
+       "total_tokens": 556,
+       "completion_tokens": 509,
+       "completion_tokens_details": {
+        "reasoning_tokens": 346
+       }
+      },
+      "latency_s": 3.7
+     },
+     "phase_wall_s": 8.3
+    },
+    "logprobs": {
+     "prompts": 20,
+     "out": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_logprobs_base.json",
+     "phase_wall_s": 82.0
+    },
+    "ttft_prefix_on": {
+     "official_prompt": {
+      "first_ttft_s": 4.5865,
+      "median_ttft_s": 0.0761,
+      "p90_ttft_s": 0.083,
+      "n": 21,
+      "median_prompt_tokens": 16729
+     },
+     "trigger": {
+      "first_ttft_s": 4.1844,
+      "median_ttft_s": 0.0433,
+      "p90_ttft_s": 0.0494,
+      "n": 21,
+      "median_prompt_tokens": 87
+     },
+     "none": {
+      "first_ttft_s": 4.1382,
+      "median_ttft_s": 0.0417,
+      "p90_ttft_s": 0.0505,
+      "n": 21,
+      "median_prompt_tokens": 66
+     },
+     "phase_wall_s": 22.4
+    },
+    "throughput_teacher_low_c64": {
+     "requests": 192,
+     "concurrency": 64,
+     "wall_s": 430.3,
+     "prompt_tokens": 3375461,
+     "completion_tokens": 174797,
+     "output_tok_per_s": 406.3,
+     "requests_per_hour": 1606,
+     "ttft_median_s": 4.791,
+     "errors": 0,
+     "error_samples": [],
+     "phase_wall_s": 430.6
+    }
+   },
+   "startup_s": 328.9
+  },
+  {
+   "label": "base_prefix_caching_off",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--no-enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_1_inkling-2-mini.log",
+   "phases": {
+    "ttft_prefix_off": {
+     "official_prompt": {
+      "first_ttft_s": 0.9224,
+      "median_ttft_s": 0.8084,
+      "p90_ttft_s": 0.8167,
+      "n": 21,
+      "median_prompt_tokens": 16729
+     },
+     "trigger": {
+      "first_ttft_s": 0.0969,
+      "median_ttft_s": 0.043,
+      "p90_ttft_s": 0.0478,
+      "n": 21,
+      "median_prompt_tokens": 87
+     },
+     "none": {
+      "first_ttft_s": 0.0962,
+      "median_ttft_s": 0.0414,
+      "p90_ttft_s": 0.0465,
+      "n": 21,
+      "median_prompt_tokens": 66
+     },
+     "phase_wall_s": 21.5
+    }
+   },
+   "startup_s": 60.4
+  },
+  {
+   "label": "base_dspark",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching",
+    "--speculative-config",
+    "{\"method\": \"dspark\", \"num_speculative_tokens\": 7, \"draft_sample_method\": \"probabilistic\"}"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_2_inkling-2-mini.log",
+   "phases": {},
+   "error": "RuntimeError: vllm exited with 1 before becoming healthy"
+  }
+ ]
+}
