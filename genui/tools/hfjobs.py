@@ -12,6 +12,7 @@ Needs HF_TOKEN in the environment (source the repo .env); the token is passed as
 """
 
 import argparse
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -60,6 +61,23 @@ def stage() -> Path:
     shutil.copy2(GENUI / "data" / "sample_responses.py", STAGE / "data" / "sample_responses.py")
     shutil.copytree(GENUI / "train" / "sampling", STAGE / "train" / "sampling")
     return STAGE
+
+
+def stage_eval() -> None:
+    """The eval code under /genui/eval, with the files it imports from data/ and the frozen prompts."""
+    shutil.copytree(GENUI / "eval", STAGE / "eval", ignore=shutil.ignore_patterns("__pycache__", ".deps", "runs", "results"))
+    for name in ("families.yaml", "sample_responses.py"):
+        shutil.copy2(GENUI / "data" / name, STAGE / "data" / name)
+
+
+def eval_script(tag: str, runs: list[str], model_dir: str) -> str:
+    run_args = " ".join(f"--run {shlex.quote(r)}" for r in runs)
+    return f"""set -x
+{WORKDIR}
+{FETCH}
+cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
+python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/halo/eval/{tag} --sync-to /outputs/{tag} {run_args}
+"""
 
 
 def stage_inputs(src: Path) -> None:
@@ -136,7 +154,8 @@ VLLM_API_KEY=EMPTY python3 /genui/tools/serve_and_sample.py --model {MODEL_DIR} 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "stage"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage"])
+    ap.add_argument("--run", action="append", default=[], help='eval: e.g. "run_eval.sh --label base --seed 0"')
     ap.add_argument("--plan", default="train/sampling/s1_pilot.json")
     ap.add_argument("--inputs", default=str(GENUI / "data" / "runs" / "sampling_s1"))
     ap.add_argument("--deadline-min", type=float, default=50)
@@ -155,6 +174,10 @@ def main() -> None:
         stage_inputs(Path(args.inputs))
         submit(f"genui-{args.tag}", VLLM_IMAGE, sample_script(args.tag, args.plan, args.deadline_min), args.flavor,
                args.timeout, args.dry_run)
+    elif args.kind == "eval":
+        stage_eval()
+        submit(f"genui-{args.tag}", VLLM_IMAGE, eval_script(args.tag, args.run, MODEL_DIR), args.flavor, args.timeout,
+               args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
     else:

@@ -5,5 +5,10 @@ nodejs-wheel-binaries==24.19.0
 huggingface_hub==0.36.0
 pyarrow==26.0.1
 langdetect==1.0.9
-nltk==3.10.4
+nltk==3.8.1  # the IFEval checker loads punkt's english.pickle, which 3.9+ no longer reads
 immutabledict==4.3.1
+absl-py==2.5.1
+# dedup.py only (static embeddings of minishlab/potion-base-8M)
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.5.5

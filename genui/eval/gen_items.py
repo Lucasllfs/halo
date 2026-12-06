@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from metrics import load_taxonomy  # noqa: E402
 
-GEN_VERSION = "eval-items-v1"
+GEN_VERSION = "eval-items-v3"
 PT_SHARE = 0.2
 EDGE_SHARE = 0.08  # tool items whose (last) tool call returns an error or nothing
 WEEKDAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -46,6 +46,10 @@ CITIES = {  # city: (country, IATA)
     "Istanbul": ("TR", "IST"), "Seoul": ("KR", "ICN"), "Osaka": ("JP", "KIX"), "Taipei": ("TW", "TPE"),
     "Singapore": ("SG", "SIN"), "Melbourne": ("AU", "MEL"), "Auckland": ("NZ", "AKL"), "Reykjavik": ("IS", "KEF"),
 }
+# Cities whose name a Portuguese answer keeps as-is (facts must not depend on a translation).
+SAME_IN_PT = ["Madrid", "Barcelona", "Porto", "Montreal", "Vancouver", "Denver", "Austin", "Seattle", "Chicago", "Boston",
+              "Bogotá", "Santiago", "Buenos Aires", "São Paulo", "Recife", "Salvador", "Nairobi", "Osaka", "Taipei",
+              "Melbourne", "Auckland", "Dublin"]
 AIRLINES = {
     "TAP Air Portugal": "TP", "Iberia": "IB", "Lufthansa": "LH", "KLM": "KL", "Air France": "AF", "SAS": "SK",
     "Aer Lingus": "EI", "United": "UA", "Delta": "DL", "Air Canada": "AC", "LATAM": "LA", "Avianca": "AV",
@@ -91,11 +95,22 @@ EVENT_TITLES = ["Design Review", "Sprint Planning", "Dentist", "Budget Sync", "Y
                 "Board Prep", "Backend Interview", "Quarterly Business Review", "Team Retro", "Architecture Deep Dive",
                 "Parent-Teacher Meeting", "Car Service", "Product Demo", "Vendor Call", "Hiring Committee",
                 "Customer Onboarding", "Physio Appointment", "Investor Update", "Roadmap Workshop"]
+EVENT_TITLES_PT = ["Revisão de Design", "Planejamento da Sprint", "Dentista", "Alinhamento de Orçamento", "Aula de Yoga",
+                   "Buscar as Crianças", "Preparação do Conselho", "Entrevista Backend", "Reunião Trimestral",
+                   "Retrospectiva", "Oficina de Roadmap", "Reunião de Pais", "Revisão do Carro", "Demo do Produto",
+                   "Call com Fornecedor", "Comitê de Contratação", "Onboarding de Cliente", "Fisioterapia"]
+EXPENSE_CATS_PT = ["Mercado", "Restaurantes", "Transporte", "Aluguel", "Contas da Casa", "Assinaturas", "Compras", "Saúde",
+                   "Viagens", "Lazer", "Filhos", "Pet", "Presentes", "Café"]
+CATEGORY_PT = {"noise-cancelling headphones": "fone com cancelamento de ruído", "laptop for programming": "notebook para programar",
+               "running shoes": "tênis de corrida", "espresso machine": "máquina de espresso",
+               "ergonomic office chair": "cadeira ergonômica", "4K monitor": "monitor 4K", "robot vacuum": "robô aspirador",
+               "ramen": "lámen", "vegan restaurant": "restaurante vegano", "coffee shop": "cafeteria", "pharmacy": "farmácia",
+               "climbing gym": "academia de escalada", "coworking space": "coworking", "pizza": "pizzaria"}
 EXPENSE_CATS = ["Groceries", "Dining Out", "Transport", "Rent", "Utilities", "Subscriptions", "Shopping", "Health",
                 "Travel", "Entertainment", "Kids", "Pets", "Gifts", "Coffee"]
-REGIONS = ["North America", "LATAM", "EMEA", "APAC", "Nordics", "DACH", "Iberia", "UK & Ireland"]
+REGIONS = ["NORAM", "LATAM", "EMEA", "APAC", "DACH", "ANZ", "MENA", "CEE"]
 PLANS = ["Free", "Starter", "Team", "Business", "Enterprise"]
-CHANNELS = ["Organic Search", "Paid Social", "Email", "Referral", "Direct", "Partnerships"]
+CHANNELS = ["SEO", "Google Ads", "Meta Ads", "Newsletter", "Product Hunt", "TikTok"]
 PLACES = {
     "ramen": ["Menya Kaze", "Ichiban Bowl", "Tonkotsu Lab", "Ramen Hoshi", "Noodle Tide", "Shoyu Street"],
     "vegan restaurant": ["The Green Fork", "Leaf & Ladle", "Raízes Veg", "Sprout Kitchen", "Plantasia", "Verde Vivo"],
@@ -245,6 +260,11 @@ class Ctx:
     def r2(self, lo, hi, dec=2):
         return round(self.rng.uniform(lo, hi), dec)
 
+    def city(self, k=1):
+        pool = SAME_IN_PT if self.lang == "pt" else list(CITIES)
+        picked = self.rng.sample(pool, k)
+        return picked[0] if k == 1 else picked
+
     def person(self):
         return f"{self.rng.choice(FIRST)} {self.rng.choice(LAST)}"
 
@@ -253,8 +273,8 @@ def wd(d):
     return WEEKDAY[d.weekday()]
 
 
-def nice_date(d):
-    return f"{wd(d)} {MONTHS[d.month - 1]} {d.day}"
+def nice_date(d, lang="en"):
+    return f"{WEEKDAY_PT[d.weekday()]} {d.day:02d}/{d.month:02d}" if lang == "pt" else f"{wd(d)} {MONTHS[d.month - 1]} {d.day}"
 
 
 def walk(rng, start, n, vol, dec=2):
@@ -302,7 +322,7 @@ def gen_web_search(c):
 
 
 def gen_weather_forecast(c):
-    city = c.rng.choice(list(CITIES))
+    city = c.city()
     n = c.rng.choice([5, 6, 7])
     act_en, act_pt = c.rng.choice([("a long bike ride", "pedalar"), ("a picnic", "um piquenique"), ("a hike", "uma trilha"),
                                    ("drying laundry outside", "secar roupa no varal"), ("a run", "correr"),
@@ -325,7 +345,7 @@ def gen_weather_forecast(c):
                      "wind_kmh": c.rng.randint(5, 45), "uv_index": c.rng.randint(0, 9), "condition": c.rng.choice(conds)})
     hot = max(days, key=lambda x: x["high_c"])
     wet = max(days, key=lambda x: x["precip_chance"])
-    facts = [f"{hot['day']} {hot['high_c']}", f"{wet['day']} {wet['precip_chance']}%"]
+    facts = [f"{hot['high_c']}", f"{wet['precip_chance']}%"]
     result = {"location": f"{city}, {CITIES[city][0]}", "units": "metric", "days": days}
     return (tpl.format(city=city, n=n, act=act_pt if c.lang == "pt" else act_en),
             [("get_weather_forecast", {"location": city, "days": n, "units": "metric"}, result)], facts, None)
@@ -381,7 +401,7 @@ def gen_stock_market(c):
 
 
 def gen_flight_search(c):
-    a, b = c.rng.sample(list(CITIES), 2)
+    a, b = c.city(2)
     dep = c.today + timedelta(days=c.rng.randint(10, 70))
     ret = dep + timedelta(days=c.rng.randint(3, 12)) if c.rng.random() < 0.5 else None
     pax = c.rng.choice([1, 1, 2, 3, 4])
@@ -433,12 +453,12 @@ def gen_product_search(c):
     best = max(items, key=lambda x: (x["rating"], x["reviews"]))
     cheap = min(items, key=lambda x: x["price"])
     facts = [f"{best['name']} {best['rating']}", f"{cheap['name']} {cheap['price']}"]
-    return (tpl.format(cat=cat, b=budget),
+    return (tpl.format(cat=CATEGORY_PT[cat] if c.lang == "pt" else cat, b=budget),
             [("search_products", {"query": cat, "max_price": budget, "sort": "rating"}, {"results": items})], facts, None)
 
 
 def gen_hotel_search(c):
-    city = c.rng.choice(list(CITIES))
+    city = c.city()
     cin = c.today + timedelta(days=c.rng.randint(7, 60))
     nights = c.rng.randint(2, 6)
     cout = cin + timedelta(days=nights)
@@ -471,7 +491,7 @@ def gen_calendar_agenda(c):
                   ["Como está minha agenda de {d}?", "Tenho algum conflito na agenda de {d}?"]) if span == "day" else
               c.t(["Give me an overview of my week starting {d}.", "How busy am I the week of {d}?"],
                   ["Me dá uma visão da minha semana a partir de {d}."]))
-    titles = c.rng.sample(EVENT_TITLES, c.rng.randint(5, 8) if span == "day" else c.rng.randint(8, 12))
+    titles = c.rng.sample(EVENT_TITLES_PT if c.lang == "pt" else EVENT_TITLES, c.rng.randint(5, 8) if span == "day" else c.rng.randint(8, 12))
     events, cursor = [], None
     for k, title in enumerate(titles):
         day = start if span == "day" else start + timedelta(days=k * 5 // len(titles))
@@ -486,7 +506,7 @@ def gen_calendar_agenda(c):
     events.sort(key=lambda e: e["start"])
     facts = [e["title"] for e in events[:3]]
     end = start + timedelta(days=1 if span == "day" else 7)
-    return (tpl.format(d=nice_date(start)),
+    return (tpl.format(d=nice_date(start, c.lang)),
             [("list_events", {"start": f"{start.isoformat()}T00:00", "end": f"{end.isoformat()}T00:00"}, {"events": events})],
             facts, None)
 
@@ -499,7 +519,7 @@ def gen_expense_tracker(c):
     i, tpl = c.t(["Where did my money go in {mon}?", "Break down my {mon} spending by category. Was I over budget anywhere?",
                   "Show my spending for {mon} vs. my budgets."],
                  ["Pra onde foi meu dinheiro em {mon}?", "Mostra meus gastos de {mon} por categoria. Estourei algum orçamento?"])
-    cats = c.rng.sample(EXPENSE_CATS, c.rng.randint(5, 8))
+    cats = c.rng.sample(EXPENSE_CATS_PT if c.lang == "pt" else EXPENSE_CATS, c.rng.randint(5, 8))
     rows = []
     for cat in cats:
         budget = float(c.rng.randrange(80, 1600, 10))
@@ -511,7 +531,7 @@ def gen_expense_tracker(c):
     facts = [f"{rows[0]['category']} {rows[0]['total']}", f"total {total}"] + ([over[0]["category"]] if over else [])
     result = {"period": {"start": first.isoformat(), "end": last.isoformat()}, "currency": "USD", "group_by": "category",
               "categories": rows, "total": total}
-    return (tpl.format(mon=MONTHS[m - 1] + f" {y}"),
+    return (tpl.format(mon=f"{m:02d}/{y}" if c.lang == "pt" else MONTHS[m - 1] + f" {y}"),
             [("get_transactions", {"start_date": first.isoformat(), "end_date": last.isoformat(), "group_by": "category"},
               result)], facts, None)
 
@@ -519,14 +539,16 @@ def gen_expense_tracker(c):
 def gen_database_query(c):
     kind = c.rng.choice(["region", "plan", "channel"])
     if kind == "region":
-        i, tpl = c.t(["Revenue by region last quarter?", "Which region brought in the most revenue in Q{q}?"],
-                     ["Receita por região no último trimestre?"])
+        i, tpl = c.t(["Which sales region led in Q{q}? I need totals and order counts side by side.",
+                      "Break down Q{q} revenue across our sales regions, biggest first."],
+                     ["Qual região de vendas liderou o Q{q}? Quero o total e o número de pedidos."])
         keys, sql = c.rng.sample(REGIONS, c.rng.randint(4, 6)), "SELECT region, SUM(revenue) AS revenue, COUNT(*) AS orders FROM orders WHERE quarter = 'Q{q}' GROUP BY region ORDER BY revenue DESC"
         cols = ["region", "revenue", "orders"]
         rows = [[k, c.r2(40_000, 2_500_000), c.rng.randint(120, 9000)] for k in keys]
     elif kind == "plan":
-        i, tpl = c.t(["Churn rate by plan for the last {n} months?", "Which plan churns the most?"],
-                     ["Qual plano tem mais churn nos últimos {n} meses?"])
+        i, tpl = c.t(["Compare customer losses across pricing tiers over a {n}-month window.",
+                      "Which pricing tier is bleeding the most customers? Use the {n}-month summary."],
+                     ["Qual faixa de preço está perdendo mais clientes na janela de {n} meses?"])
         keys, sql = PLANS, "SELECT plan, active_customers, churned, ROUND(100.0*churned/active_customers, 2) AS churn_pct FROM churn_summary WHERE months = {n}"
         cols = ["plan", "active_customers", "churned", "churn_pct"]
         rows = []
@@ -535,8 +557,9 @@ def gen_database_query(c):
             ch = int(act * c.rng.uniform(0.01, 0.12))
             rows.append([k, act, ch, round(100 * ch / act, 2)])
     else:
-        i, tpl = c.t(["Signups by acquisition channel this month?", "Where are our new signups coming from?"],
-                     ["De onde vêm os novos cadastros deste mês?"])
+        i, tpl = c.t(["Which acquisition source is bringing in the most new accounts this month, and how well do they activate?",
+                      "Split this month's new accounts by acquisition source."],
+                     ["Qual fonte de aquisição trouxe mais contas novas este mês, e quantas ativaram?"])
         keys, sql = c.rng.sample(CHANNELS, c.rng.randint(4, 6)), "SELECT channel, COUNT(*) AS signups, AVG(activated)::numeric(5,3) AS activation_rate FROM signups WHERE month = date_trunc('month', now()) GROUP BY channel"
         cols = ["channel", "signups", "activation_rate"]
         rows = [[k, c.rng.randint(50, 6000), round(c.rng.uniform(0.12, 0.71), 3)] for k in keys]
@@ -552,12 +575,12 @@ def gen_database_query(c):
 
 
 def gen_local_places(c):
-    city = c.rng.choice(list(CITIES))
+    city = c.city()
     cat = c.rng.choice(list(PLACES))
     hood = c.rng.choice(["downtown", "the old town", "near the main station", "by the university", "near the waterfront"])
     i, tpl = c.t(["Any good {cat} spots {hood} in {city} open now?", "Find me a {cat} {hood} in {city}.",
                   "Where can I find a {cat} in {city}, {hood}?"],
-                 ["Tem algum lugar bom de {cat} em {city}, {hood}?", "Me acha um {cat} em {city}."])
+                 ["Tem algum lugar bom de {cat} em {city}, {hood}?", "Preciso de {cat} {hood} em {city}."])
     places = []
     for name in c.rng.sample(PLACES[cat], c.rng.randint(4, 6)):
         pid = f"pl_{c.rng.randint(100000, 999999)}"
@@ -568,7 +591,9 @@ def gen_local_places(c):
                        "website": f"https://places.example.com/{pid}"})
     places.sort(key=lambda p: -p["rating"])
     facts = [p["name"] for p in places[:3]]
-    return (tpl.format(cat=cat, hood=hood, city=city),
+    hood = {"downtown": "no centro", "the old town": "no centro histórico", "near the main station": "perto da estação",
+            "by the university": "perto da universidade", "near the waterfront": "perto da orla"}[hood] if c.lang == "pt" else hood
+    return (tpl.format(cat=CATEGORY_PT[cat] if c.lang == "pt" else cat, hood=hood, city=city),
             [("search_places", {"query": cat, "near": f"{hood}, {city}", "open_now": True}, {"results": places})],
             facts, None)
 
@@ -690,7 +715,7 @@ def gen_package_tracking(c):
     i, tpl = c.t(["Where's my package? {carrier} tracking {num}.", "Track {num} ({carrier}) — when will it arrive?",
                   "Can you check on shipment {num}?"],
                  ["Cadê minha encomenda? Rastreio {num} ({carrier}).", "Rastreia {num} pra mim, quando chega?"])
-    route = c.rng.sample(list(CITIES), 4)
+    route = c.city(4)
     steps = ["Label created", "Picked up", "Departed facility", "Arrived at facility", "In transit", "Out for delivery"]
     n_ev = c.rng.randint(4, 6)
     events, t = [], c.today - timedelta(days=n_ev - 1)
@@ -703,7 +728,7 @@ def gen_package_tracking(c):
     result = {"tracking_number": num, "carrier": carrier, "status": status, "eta": eta.isoformat(),
               "eta_window": f"{wd(eta)} {eta.isoformat()}, {c.rng.randint(8, 12):02d}:00-{c.rng.randint(14, 20):02d}:00",
               "weight_kg": c.r2(0.2, 14, 1), "events": events[::-1]}
-    facts = [events[-1]["location"], f"{wd(eta)}"]
+    facts = [events[-1]["location"]] + ([f"{eta.day}"] if eta.day > 10 else [])
     return tpl.format(carrier=carrier, num=num), [("track_package", {"tracking_number": num, "carrier": carrier}, result)], facts, None
 
 
@@ -773,7 +798,7 @@ def gen_how_to_guide(c):
 
 
 def gen_travel_itinerary(c):
-    city = c.rng.choice(list(CITIES))
+    city = c.city()
     n = c.rng.randint(2, 5)
     who_en, who_pt = c.rng.choice(TRIP_WHO)
     int_en, int_pt = c.rng.choice(TRIP_INTERESTS)
@@ -924,8 +949,8 @@ def gen_quiz_flashcards(c):
 
 
 def gen_text_only(c):
-    city = c.rng.choice(list(CITIES))
-    i, tpl = c.t(["thanks, that's exactly what I needed for {city}!", "good morning! quick one: is {n} a prime number?",
+    city = c.city()
+    i, tpl = c.t(["cheers, the {city} plan is perfect, nothing else for now", "good morning! quick one: is {n} a prime number?",
                   "what's the capital of {country}?", "translate 'see you at the station at {h}' into Spanish",
                   "make this sound more polite: 'send me the file today'", "tell me a one-line joke about {topic}",
                   "how do you spell 'necessary' — one c or two?", "what does the acronym {acr} stand for?",

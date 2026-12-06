@@ -5,7 +5,7 @@ EVAL_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PY=${GENUI_EVAL_PYTHON:-python3}
 DEPS=${GENUI_EVAL_DEPS:-$EVAL_DIR/.deps}
 STAMP="$DEPS/.requirements.sha"
-WANT=$(cat "$EVAL_DIR/requirements.txt" | "$PY" -c "import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())")
+WANT=$("$PY" -c "import hashlib,sys; print(sys.version_info[:2], hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$EVAL_DIR/requirements.txt")
 if [ "$(cat "$STAMP" 2>/dev/null)" != "$WANT" ]; then
   rm -rf "$DEPS"
   if command -v uv >/dev/null 2>&1; then

@@ -151,9 +151,11 @@ def score_item(verdict, item, resp, config, families, classes):
                  url_fidelity=url_fidelity(verdict, item))
         parts = [m[k] for k in ("valid", "fidelity", "coverage", "component_fit", "url_fidelity") if m[k] is not None]
         m["quality"] = sum(parts) / len(parts)
-        m["ui_score"] = m["quality"]
+        # the same without component_fit: the training data was filtered with these component classes
+        no_fit = [m[k] for k in ("valid", "fidelity", "coverage", "url_fidelity") if m[k] is not None]
+        m["ui_score"], m["ui_score_no_fit"] = m["quality"], sum(no_fit) / len(no_fit)
     else:
-        m["ui_score"] = 0.0 if want_ui else float(not has_code)
+        m["ui_score"] = m["ui_score_no_fit"] = 0.0 if want_ui else float(not has_code)
     return m
 
 
@@ -175,6 +177,7 @@ def summarize(rows):
     out = {
         "n": len(rows), "api_errors": sum(m["api_error"] for _, m, _ in rows),
         "ui_score": mean(scores), "ui_score_ci95": bootstrap_ci(scores),
+        "ui_score_no_fit": mean([m["ui_score_no_fit"] for _, m, _ in rows]),
         "ui_score_seen": mean([m["ui_score"] for it, m, _ in rows if not it["reserved"]]),
         "ui_score_reserved": mean([m["ui_score"] for it, m, _ in rows if it["reserved"]]),
         "ui_score_by_group": {g: mean([m["ui_score"] for it, m, _ in rows if it["group"] == g]) for g in ("tool", "no_tool", "text")},
@@ -236,6 +239,7 @@ def markdown(summary):
         lines.append(f"| {name} | " + " | ".join(vals) + " |")
 
     row("UI Score (all items)", lambda s: s["ui_score"])
+    row("UI Score without component fit", lambda s: s["ui_score_no_fit"])
     row("UI Score, seen families", lambda s: s["ui_score_seen"])
     row("UI Score, reserved families", lambda s: s["ui_score_reserved"])
     row("Mode conformity (protocol)", lambda s: s["mode_conformity"])
@@ -271,7 +275,7 @@ async def main_async(args):
     unknown = set(configs) - set(SYSTEMS)
     if unknown:
         raise SystemExit(f"unknown configs {sorted(unknown)}; choose from {sorted(SYSTEMS)}")
-    out_dir = Path(args.out_dir or HERE / "runs" / args.label / f"seed{args.seed}")
+    out_dir = Path(args.out_dir or Path(args.out_root) / args.label / f"seed{args.seed}")
     out_dir.mkdir(parents=True, exist_ok=True)
     items = load_jsonl(args.items) if args.items else generate(args.seed, args.per_family, args.reserved_mult, args.text_mult)
     if args.limit:
@@ -315,7 +319,8 @@ def main():
     ap.add_argument("--server-url", default=os.environ.get("VLLM_SERVER_URL"))
     ap.add_argument("--api-key-env", default="VLLM_API_KEY")
     ap.add_argument("--model", default=os.environ.get("VLLM_MODEL"), help="served model name (default: first listed)")
-    ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--out-root", default=str(HERE / "runs"), help="outputs go to <out-root>/<label>/seed<seed>/")
+    ap.add_argument("--out-dir", default=None, help="exact output folder (overrides --out-root)")
     ap.add_argument("--items", default=None, help="score a frozen item file instead of generating from --seed")
     ap.add_argument("--per-family", type=int, default=12)
     ap.add_argument("--reserved-mult", type=int, default=2)

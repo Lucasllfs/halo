@@ -25,15 +25,8 @@ def ngrams(text, n):
     return {" ".join(toks[i:i + n]) for i in range(len(toks) - n + 1)}
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--train", nargs="+", required=True)
-    ap.add_argument("--eval", nargs="+", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--jaccard-flag", type=float, default=0.5)
-    args = ap.parse_args()
-    train = [json.loads(l) for p in args.train for l in Path(p).read_text().splitlines() if l.strip()]
-    evals = [json.loads(l) for p in args.eval for l in Path(p).read_text().splitlines() if l.strip()]
+def report(train, evals, jaccard_flag=0.5):
+    """Exact matches, 8-gram share and nearest 5-gram Jaccard of each eval item against the training rows."""
     train_text = [text_of(r) for r in train]
     exact = {t.strip().lower() for t in train_text}
     train_8 = set().union(*(ngrams(t, 8) for t in train_text)) if train_text else set()
@@ -55,15 +48,29 @@ def main():
         rec = {"id": e.get("id"), "exact": t.strip().lower() in exact,
                "share_8grams_in_train": round(len(e8 & train_8) / len(e8), 4) if e8 else 0.0,
                "nearest_jaccard_5gram": round(best, 4), "nearest_train_id": train[best_i].get("id") if best_i is not None else None}
-        flagged += rec["exact"] or best >= args.jaccard_flag
+        flagged += rec["exact"] or best >= jaccard_flag
         items.append(rec)
-    report = {"train_rows": len(train), "eval_items": len(evals), "flagged": flagged,
-              "exact_matches": sum(r["exact"] for r in items),
-              "max_nearest_jaccard": max((r["nearest_jaccard_5gram"] for r in items), default=0.0),
-              "mean_share_8grams": round(sum(r["share_8grams_in_train"] for r in items) / max(1, len(items)), 4),
-              "items": items}
-    Path(args.out).write_text(json.dumps(report, indent=1))
-    print(json.dumps({k: v for k, v in report.items() if k != "items"}, indent=1))
+    return {"train_rows": len(train), "eval_items": len(evals), "flagged": flagged,
+            "exact_matches": sum(r["exact"] for r in items),
+            "max_nearest_jaccard": max((r["nearest_jaccard_5gram"] for r in items), default=0.0),
+            "mean_share_8grams": round(sum(r["share_8grams_in_train"] for r in items) / max(1, len(items)), 4),
+            "items": items}
+
+
+def load_rows(paths):
+    return [json.loads(l) for p in paths for l in Path(p).read_text().splitlines() if l.strip()]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--train", nargs="+", required=True)
+    ap.add_argument("--eval", nargs="+", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--jaccard-flag", type=float, default=0.5)
+    args = ap.parse_args()
+    rep = report(load_rows(args.train), load_rows(args.eval), args.jaccard_flag)
+    Path(args.out).write_text(json.dumps(rep, indent=1))
+    print(json.dumps({k: v for k, v in rep.items() if k != "items"}, indent=1))
 
 
 if __name__ == "__main__":
