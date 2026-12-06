@@ -1,10 +1,11 @@
-"""Sample assistant turns for scenarios from a model on OpenRouter (pinned provider, no fallbacks).
+"""Sample assistant turns for scenarios from an OpenAI-compatible endpoint: OpenRouter with a pinned
+provider and no fallbacks (default), or a vLLM server (--base-url http://host:8000/v1).
 
 Builds the chat for each scenario (system prompt, user request, and the tool call + results when the
 scenario has them), asks for N samples, and appends every sample with usage and cost to a JSONL.
 Resumable (skips (scenario, sample_idx) already written) and stops at a USD cap.
 
-  python sample_openrouter.py --scenarios s.jsonl --system ../prompt/openui_system_prompt.txt \
+  python sample_responses.py --scenarios s.jsonl --system ../prompt/openui_system_prompt.txt \
       --out runs/sample_pilot/none.jsonl --n-samples 4 --reasoning-effort none --cap-usd 1
 """
 
@@ -19,16 +20,19 @@ from pathlib import Path
 
 import httpx
 
-URL = "https://openrouter.ai/api/v1/chat/completions"
+OPENROUTER = "https://openrouter.ai/api/v1"
 
 
 def build_messages(sc, system_text):
-    """Chat up to the turn the model must write: the final UI/text answer."""
+    """Chat up to the turn the model must write: the final UI/text answer (or the tool call when the
+    scenario is cut before its tool results with stop_before_tools)."""
     msgs = []
+    system_text = system_text or sc.get("system", "")
     if system_text:
         msgs.append({"role": "system", "content": system_text})
+    msgs.extend(sc.get("history") or [])
     msgs.append({"role": "user", "content": sc["user_request"]})
-    if sc.get("tool_calls"):
+    if sc.get("tool_calls") and not sc.get("stop_before_tools"):
         msgs.append({"role": "assistant", "content": "", "tool_calls": [
             {"id": c["id"], "type": "function",
              "function": {"name": c["function"]["name"], "arguments": json.dumps(c["function"]["arguments"], ensure_ascii=False)}}
@@ -46,16 +50,20 @@ async def one(client, args, sc, idx, system_text, sem, state):
         body = {
             "model": args.model, "messages": build_messages(sc, system_text),
             "temperature": args.temperature, "top_p": args.top_p, "max_tokens": args.max_tokens,
-            "reasoning": {"effort": args.reasoning_effort}, "usage": {"include": True},
-            "provider": {"order": [args.provider], "allow_fallbacks": False},
             "seed": args.seed * 1000 + idx,
         }
+        if args.base_url == OPENROUTER:
+            body.update({"reasoning": {"effort": args.reasoning_effort}, "usage": {"include": True},
+                         "provider": {"order": [args.provider], "allow_fallbacks": False}})
+        else:
+            body.update({"reasoning_effort": args.reasoning_effort,
+                         "chat_template_kwargs": {"reasoning_effort": args.reasoning_effort}})
         if sc.get("tools"):
             body["tools"] = sc["tools"]
         delay, t0 = 2.0, time.time()
         for attempt in range(6):
             try:
-                resp = await client.post(URL, json=body)
+                resp = await client.post(args.base_url + "/chat/completions", json=body)
                 if resp.status_code in (408, 429, 500, 502, 503, 504, 529):
                     raise httpx.HTTPStatusError(f"retryable {resp.status_code}", request=resp.request, response=resp)
                 data = resp.json()
@@ -76,7 +84,7 @@ async def one(client, args, sc, idx, system_text, sem, state):
             usage = data.get("usage") or {}
             rec.update({
                 "provider": data.get("provider"), "finish_reason": data["choices"][0].get("finish_reason"),
-                "content": msg.get("content") or "", "reasoning": msg.get("reasoning") or "",
+                "content": msg.get("content") or "", "reasoning": msg.get("reasoning") or msg.get("reasoning_content") or "",
                 "tool_calls": msg.get("tool_calls"),
                 "prompt_tokens": usage.get("prompt_tokens", 0), "completion_tokens": usage.get("completion_tokens", 0),
                 "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0),
@@ -106,7 +114,7 @@ async def main_async(args):
     todo = [(sc, i) for sc in scenarios for i in range(args.n_samples) if (sc["id"], i) not in done]
     print(f"todo={len(todo)} spent=${state['usd']:.4f}", flush=True)
     sem = asyncio.Semaphore(args.concurrency)
-    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "X-Title": "genui-data"}
+    headers = {"Authorization": f"Bearer {os.environ.get(args.api_key_env, 'EMPTY')}", "X-Title": "genui-data"}
     async with httpx.AsyncClient(headers=headers, timeout=args.timeout) as client:
         await asyncio.gather(*(one(client, args, sc, i, system_text, sem, state) for sc, i in todo))
     print(json.dumps({"usd": round(state["usd"], 5), "capped": state["stop"]}), flush=True)
@@ -118,6 +126,8 @@ def main():
     ap.add_argument("--system", default="", help="system prompt file (empty = no system message)")
     ap.add_argument("--system-label", default="full_prompt")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--base-url", default=OPENROUTER)
+    ap.add_argument("--api-key-env", default="OPENROUTER_API_KEY")
     ap.add_argument("--model", default="thinkingmachines/inkling-2-mini")
     ap.add_argument("--provider", default="primeintellect/fp4")
     ap.add_argument("--n-samples", type=int, default=4)
@@ -131,8 +141,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--cap-usd", type=float, required=True)
     args = ap.parse_args()
-    if "OPENROUTER_API_KEY" not in os.environ:
-        sys.exit("OPENROUTER_API_KEY is not set (source the repo .env)")
+    if args.base_url == OPENROUTER and args.api_key_env not in os.environ:
+        sys.exit(f"{args.api_key_env} is not set (source the repo .env)")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     asyncio.run(main_async(args))
 

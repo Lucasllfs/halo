@@ -1,8 +1,9 @@
 // OpenUI Lang validator: reads JSONL {id, text} on stdin, writes one JSON verdict per line.
 // Usage: node openui_validate.mjs --schema <library_schema.json> [--root Card]
+// An item may carry "base": the previous program; the response is then an edit patch merged into it.
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { createParser, isElementNode } from "@openuidev/lang-core";
+import { createParser, isElementNode, mergeStatements } from "@openuidev/lang-core";
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : dflt; };
@@ -44,7 +45,7 @@ function walk(node, components, literals) {
   }
 }
 
-function validate(text, program = false) {
+function validate(text, program = false, base = null) {
   const { prose, blocks } = splitResponse(text ?? "");
   const codeBlocks = blocks.filter((b) => b.tag.startsWith("openui") || STATEMENT.test(b.code));
   const bareProgram = codeBlocks.length === 0 && text.split("\n").some((l) => /^\s*root\s*=/.test(l));
@@ -58,7 +59,9 @@ function validate(text, program = false) {
   if (!hasCode) return out;
   let res;
   try {
-    res = parser.parse(codeBlocks.length ? codeBlocks.map((b) => b.code).join("\n") : text);
+    const code = codeBlocks.length ? codeBlocks.map((b) => b.code).join("\n") : text;
+    out.merged = base ? mergeStatements(base, code) : null;
+    res = parser.parse(out.merged ?? code);
   } catch (e) {
     out.fatal = true;
     out.errors.push({ code: "parse-exception", message: String(e?.message ?? e) });
@@ -85,5 +88,5 @@ const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
 for await (const line of rl) {
   if (!line.trim()) continue;
   const item = JSON.parse(line);
-  process.stdout.write(JSON.stringify({ id: item.id ?? null, ...validate(item.text ?? "", item.program === true) }) + "\n");
+  process.stdout.write(JSON.stringify({ id: item.id ?? null, ...validate(item.text ?? "", item.program === true, item.base ?? null) }) + "\n");
 }

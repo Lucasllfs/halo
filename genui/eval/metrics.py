@@ -8,7 +8,9 @@ from pathlib import Path
 import yaml
 
 FAMILIES_PATH = Path(__file__).resolve().parent.parent / "data" / "families.yaml"
-NUM_RE = re.compile(r"(?<![\w.])[-+−]?\d[\d,]*(?:\.\d+)?")
+NUM_RE = re.compile(r"(?<![\d.,])[-+−]?\d[\d.,]*\d|(?<![\d.,])[-+−]?\d")
+WORD_RE = re.compile(r"[A-Z][A-Za-z0-9&'.-]+|[a-z]*\d[a-z]+")
+YEAR_RANGE = (1900, 2100)
 
 
 def load_taxonomy(path=FAMILIES_PATH):
@@ -16,17 +18,38 @@ def load_taxonomy(path=FAMILIES_PATH):
     return {f["id"]: f for f in data["families"]}, data["component_classes"]
 
 
-def _numbers_in(text):
+def _parse_number(tok):
+    """All plausible readings of a numeric token (US 1,234.5 and BR/EU 1.234,5 formats)."""
+    tok = tok.replace("−", "-").lstrip("+")
+    sign = -1 if tok.startswith("-") else 1
+    body = tok.lstrip("-")
     out = []
-    for m in NUM_RE.finditer(str(text)):
-        tok = m.group(0).replace("−", "-").replace(",", "")
+    has_dot, has_comma = "." in body, "," in body
+    if has_dot and has_comma:
+        dec = "." if body.rfind(".") > body.rfind(",") else ","
+        thou = "," if dec == "." else "."
+        cands = [(body.replace(thou, "").replace(dec, "."), len(body) - body.rfind(dec) - 1)]
+    elif has_comma:
+        cands = [(body.replace(",", ""), 0)] if re.fullmatch(r"\d{1,3}(,\d{3})+", body) else []
+        if re.fullmatch(r"\d+,\d+", body):
+            cands.append((body.replace(",", "."), len(body.split(",")[1])))
+    elif has_dot:
+        cands = [(body, len(body.split(".")[-1]))] if body.count(".") == 1 else []
+        if re.fullmatch(r"\d{1,3}(\.\d{3})+", body):
+            cands.append((body.replace(".", ""), 0))
+    else:
+        cands = [(body, 0)]
+    for text, decimals in cands:
         try:
-            val = float(tok)
+            out.append((sign * float(text), decimals))
         except ValueError:
-            continue
-        decimals = len(tok.split(".")[1]) if "." in tok else 0
-        out.append((val, decimals))
+            pass
     return out
+
+
+def _numbers_in(text):
+    """List of readings per numeric token: [[(value, decimals), ...], ...]."""
+    return [r for r in (_parse_number(m.group(0)) for m in NUM_RE.finditer(str(text))) if r]
 
 
 def _walk_values(obj):
@@ -41,9 +64,7 @@ def _walk_values(obj):
         yield obj
 
 
-def source_numbers(scenario):
-    """Every number the answer may legitimately show: tool results, the request and today's date."""
-    vals = []
+def _tool_payloads(scenario):
     for res in scenario.get("tool_results") or []:
         content = res.get("content")
         if isinstance(content, str):
@@ -51,58 +72,130 @@ def source_numbers(scenario):
                 content = json.loads(content)
             except json.JSONDecodeError:
                 pass
+        yield content
+
+
+def _column_aggregates(obj, out):
+    """Sums and means of each numeric field across a list of records (table totals)."""
+    if isinstance(obj, dict):
+        for v in obj.values():
+            _column_aggregates(v, out)
+    elif isinstance(obj, list):
+        recs = [x for x in obj if isinstance(x, dict)]
+        if len(recs) >= 2:
+            keys = {k for r in recs for k, v in r.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+            for k in keys:
+                vals = [r[k] for r in recs if isinstance(r.get(k), (int, float)) and not isinstance(r.get(k), bool)]
+                out.extend([sum(vals), sum(vals) / len(vals)])
+        nums = [x for x in obj if isinstance(x, (int, float)) and not isinstance(x, bool)]
+        if len(nums) >= 2:
+            out.extend([sum(nums), sum(nums) / len(nums), max(nums) - min(nums)])
+        for x in obj:
+            _column_aggregates(x, out)
+
+
+def source_numbers(scenario):
+    """(direct, derived): numbers the answer may show as-is, and simple derivations of them."""
+    direct = []
+    for content in _tool_payloads(scenario):
         for v in _walk_values(content):
             if isinstance(v, bool):
                 continue
             if isinstance(v, (int, float)):
-                vals.append(float(v))
+                direct.append(float(v))
             else:
-                vals.extend(x for x, _ in _numbers_in(v))
-    vals.extend(x for x, _ in _numbers_in(scenario.get("user_request", "")))
-    vals.extend(x for x, _ in _numbers_in(scenario.get("today", "")))
-    return vals
+                direct.extend(x for reads in _numbers_in(v) for x, _ in reads)
+    for field in ("user_request", "today"):
+        direct.extend(x for reads in _numbers_in(scenario.get(field, "")) for x, _ in reads)
+    derived = []
+    for content in _tool_payloads(scenario):
+        _column_aggregates(content, derived)
+    uniq = sorted(set(direct))[:400]
+    for i, a in enumerate(uniq):
+        for b in uniq[i + 1:]:
+            derived.extend([a + b, b - a, a - b])
+            if a:
+                derived.extend([b / a, 100 * (b - a) / a, 100 * b / a])
+            if b:
+                derived.extend([a / b, 100 * (a - b) / b, 100 * a / b])
+    return direct, derived
 
 
-def _supported(val, decimals, sources):
+def _matches(val, decimals, pool):
     tol = 0.5 * 10 ** (-decimals) + 1e-9
-    for s in sources:
-        # same value, a rounding of it, or the same value shown in other units (x100 for %, /1000 for k, /1e6 for M)
+    for s in pool:
+        # the same value, a rounding of it, or the same value shown in other units (%, k, M, B)
         for scale in (1, 100, 0.01, 0.001, 1e-6, 1e-9):
             if abs(val - s * scale) <= max(tol, abs(s * scale) * 1e-6):
                 return True
     return False
 
 
+def _ui_numbers(verdict):
+    for lit in verdict.get("literals", []):
+        if isinstance(lit, str) and lit.startswith(("http://", "https://")):
+            continue
+        if isinstance(lit, bool):
+            continue
+        if isinstance(lit, (int, float)):
+            text = repr(lit)
+            yield [(float(lit), len(text.split(".")[1]) if "." in text and not float(lit).is_integer() else 0)]
+        else:
+            yield from _numbers_in(lit)
+
+
 def numeric_fidelity(verdict, scenario, small_int=10):
-    """Share of numbers in the UI that come from the sources. None when the UI shows no checkable number."""
-    sources = source_numbers(scenario)
-    checked, unsupported = 0, []
-    texts = [lit for lit in verdict.get("literals", []) if not (isinstance(lit, str) and lit.startswith(("http://", "https://")))]
-    for lit in texts:
-        nums = [(float(lit), 0 if float(lit).is_integer() else len(repr(lit).split(".")[1]))] if isinstance(lit, (int, float)) else _numbers_in(lit)
-        for val, dec in nums:
-            if dec == 0 and abs(val) <= small_int:
-                continue  # counts, ordinals, list positions
-            checked += 1
-            if not _supported(val, dec, sources):
-                unsupported.append(val)
+    """(strict, derived_ok, unsupported): share of UI numbers found in the sources as-is, the share found
+    as-is or as a simple derivation, and the numbers found in neither. (None, None, []) with nothing to check."""
+    direct, derived = source_numbers(scenario)
+    checked = strict_hits = loose_hits = 0
+    unsupported = []
+    for reads in _ui_numbers(verdict):
+        val, dec = reads[0]
+        if dec == 0 and (abs(val) <= small_int or YEAR_RANGE[0] <= val <= YEAR_RANGE[1]):
+            continue  # counts, ordinals, list positions, years
+        checked += 1
+        if any(_matches(v, d, direct) for v, d in reads):
+            strict_hits += 1
+            loose_hits += 1
+        elif any(_matches(v, d, derived) for v, d in reads):
+            loose_hits += 1
+        else:
+            unsupported.append(val)
     if checked == 0:
-        return None, []
-    return 1 - len(unsupported) / checked, unsupported
+        return None, None, []
+    return strict_hits / checked, loose_hits / checked, unsupported
 
 
-def _norm(s):
-    return re.sub(r"[\s,$€£R]+", "", str(s).lower().replace("−", "-"))
+def _fact_atoms(fact):
+    nums = [reads for reads in _numbers_in(fact)
+            if not (reads[0][1] == 0 and (abs(reads[0][0]) <= 10 or YEAR_RANGE[0] <= reads[0][0] <= YEAR_RANGE[1]))]
+    words = {w.lower().strip(".") for w in WORD_RE.findall(fact) if len(w) > 1}
+    return nums, words
 
 
-def fact_coverage(verdict, scenario):
-    """Share of required_facts found verbatim (normalized) in the UI literals or prose. Tool families only."""
+def fact_coverage(verdict, scenario, atom_share=0.75):
+    """Share of required_facts covered: a fact counts when >= atom_share of its atoms (numbers, with
+    rounding tolerance, and capitalized names) appear in the UI or its prose. Tool families only."""
     facts = scenario.get("required_facts") or []
     if not facts or scenario.get("group") != "tool":
         return None
-    hay = _norm(" ".join(str(x) for x in verdict.get("literals", [])) + " " + verdict.get("prose", ""))
-    hits = sum(1 for f in facts if _norm(f) and _norm(f) in hay)
-    return hits / len(facts)
+    ui_vals = [r for reads in _ui_numbers(verdict) for r in reads]
+    ui_vals += [r for reads in _numbers_in(verdict.get("prose", "")) for r in reads]
+    hay = " ".join(str(x) for x in verdict.get("literals", [])).lower() + " " + verdict.get("prose", "").lower()
+    covered = 0
+    for fact in facts:
+        nums, words = _fact_atoms(fact)
+        atoms = len(nums) + len(words)
+        if atoms == 0:
+            covered += 1
+            continue
+        hits = sum(1 for w in words if w in hay)
+        for reads in nums:
+            if any(abs(v - u) <= max(0.5 * 10 ** (-min(d, du)), abs(v) * 0.005) for v, d in reads for u, du in ui_vals):
+                hits += 1
+        covered += hits / atoms >= atom_share
+    return covered / len(facts)
 
 
 def component_fit(verdict, family, classes):
@@ -128,9 +221,9 @@ def score(verdict, scenario, family, classes):
     m = {"mode_ok": mode_ok(verdict, scenario), "valid": verdict["valid"], "strict_valid": verdict["strict_valid"],
          "fenced": verdict["fenced"]}
     if scenario.get("expected_mode", "ui") == "ui":
-        fid, unsupported = numeric_fidelity(verdict, scenario) if scenario.get("group") == "tool" else (None, [])
-        m.update(fidelity=fid, unsupported_numbers=unsupported[:20], coverage=fact_coverage(verdict, scenario),
-                 component_fit=component_fit(verdict, family, classes))
+        strict, fid, unsupported = numeric_fidelity(verdict, scenario) if scenario.get("group") == "tool" else (None, None, [])
+        m.update(fidelity_strict=strict, fidelity=fid, unsupported_numbers=unsupported[:20],
+                 coverage=fact_coverage(verdict, scenario), component_fit=component_fit(verdict, family, classes))
         parts = [float(m["mode_ok"] and m["valid"])] + [m[k] for k in ("fidelity", "coverage", "component_fit") if m[k] is not None]
     else:
         parts = [float(m["mode_ok"])]

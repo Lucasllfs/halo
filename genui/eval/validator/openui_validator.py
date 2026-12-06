@@ -25,12 +25,15 @@ def find_node() -> str:
     return str(executable.ROOT_DIR / "bin" / "node")
 
 
-def validate_many(texts, schema=DEFAULT_SCHEMA, root="Card", timeout=600, program=False):
+def validate_many(texts, schema=DEFAULT_SCHEMA, root="Card", timeout=600, program=False, bases=None):
     """Validate model responses; returns one verdict dict per text, in order.
 
     program=True parses each text as a bare program (no chat-response code detection).
+    bases: optional previous program per text; the response is then merged into it as an edit patch.
     """
-    payload = "".join(json.dumps({"id": i, "text": t or "", "program": program}) + "\n" for i, t in enumerate(texts))
+    bases = bases or [None] * len(texts)
+    payload = "".join(json.dumps({"id": i, "text": t or "", "program": program, "base": b}) + "\n"
+                      for i, (t, b) in enumerate(zip(texts, bases)))
     env = {**os.environ, "OPENUI_TELEMETRY_DISABLED": "1", "DO_NOT_TRACK": "1"}
     proc = subprocess.run(
         [find_node(), str(BUNDLE), "--schema", str(schema), "--root", root],

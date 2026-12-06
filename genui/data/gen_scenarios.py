@@ -186,10 +186,8 @@ def check_scenario(sc, job, fam_by_id):
             return "tool family without tools/calls/results"
         names = {t.get("function", {}).get("name") for t in sc["tools"] if isinstance(t, dict)}
         if job["tool_mode"] == "canonical":
-            canon = {t["function"]["name"] for t in fam_by_id[job["family"]]["tools"]}
-            if names != canon:
-                sc["tools"] = fam_by_id[job["family"]]["tools"]
-                names = canon
+            sc["tools"] = fam_by_id[job["family"]]["tools"]
+            names = {t["function"]["name"] for t in sc["tools"]}
         call_ids = set()
         for call in sc["tool_calls"]:
             fn = call.get("function", {}) if isinstance(call, dict) else {}
