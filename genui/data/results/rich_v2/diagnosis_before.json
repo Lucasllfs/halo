@@ -1,0 +1,505 @@
+{
+ "inputs": [
+  "runs/sft_v0/train.jsonl"
+ ],
+ "kinds": [
+  "ui"
+ ],
+ "ui_rows": 5141,
+ "lines_median": 28,
+ "tokens_median": 985,
+ "distinct_components_median": 12,
+ "context_with_image": 0.1721,
+ "tool_context_with_image": 0.2726,
+ "answers_using_image": 0.0356,
+ "uses_image_when_context_has_image": 0.2068,
+ "component_share": {
+  "Card": 1.0,
+  "CardHeader": 0.9975,
+  "TextContent": 0.7954,
+  "Icon": 0.6166,
+  "IconText": 0.6012,
+  "InlineHeader": 0.5909,
+  "FollowUpBlock": 0.5898,
+  "FollowUpItem": 0.5898,
+  "Table": 0.5386,
+  "Col": 0.5386,
+  "BoldText": 0.4468,
+  "SnippetCardBlock": 0.4309,
+  "SnippetCardItem": 0.4307,
+  "Series": 0.3027,
+  "Button": 0.2731,
+  "TextCallout": 0.263,
+  "ListBlock": 0.262,
+  "ListItem": 0.262,
+  "Buttons": 0.2112,
+  "LineChart": 0.1513,
+  "SectionItem": 0.1474,
+  "SectionBlock": 0.1463,
+  "Callout": 0.1393,
+  "BarChart": 0.134,
+  "MetricIndicatorInline": 0.1297,
+  "OverviewCardItem": 0.1117,
+  "OverviewCardBlock": 0.1115,
+  "EntityList": 0.1083,
+  "CompositeCardItem": 0.0992,
+  "CompositeCardBlock": 0.0969,
+  "Text": 0.0856,
+  "Steps": 0.0848,
+  "StepsItem": 0.0848,
+  "TagBlock": 0.0774,
+  "ContextCardItem": 0.0533,
+  "ContextCardBlock": 0.0514,
+  "HorizontalBarChart": 0.05,
+  "Form": 0.0286,
+  "FormControl": 0.0286,
+  "Tabs": 0.0257,
+  "TabItem": 0.0257,
+  "Select": 0.0247,
+  "SelectItem": 0.0247,
+  "TextArea": 0.0214,
+  "Chips": 0.0185,
+  "ChipItem": 0.0185,
+  "PieChart": 0.0161,
+  "Input": 0.016,
+  "Slider": 0.0119,
+  "Tag": 0.0119,
+  "VisualCardBlock": 0.0119,
+  "VisualCardItem": 0.0119,
+  "ImageTextLarge": 0.0115,
+  "DatePicker": 0.0086,
+  "OptionCards": 0.0084,
+  "OptionCard": 0.0084,
+  "CodeBlock": 0.0078,
+  "ImageText": 0.0066,
+  "AreaChart": 0.0064,
+  "MarkDownRenderer": 0.0043,
+  "MetricIndicatorWithStrikethrough": 0.0025,
+  "ScatterChart": 0.0021,
+  "ScatterSeries": 0.0021,
+  "Point": 0.0021,
+  "RadarChart": 0.0018,
+  "RadioGroup": 0.001,
+  "RadioItem": 0.001,
+  "Accordion": 0.0006,
+  "AccordionItem": 0.0006,
+  "SingleStackedBarChart": 0.0004,
+  "CheckBoxGroup": 0.0004,
+  "CheckBoxItem": 0.0004,
+  "ImageBlock": 0.0002,
+  "Carousel": 0.0002,
+  "SwitchGroup": 0.0002,
+  "SwitchItem": 0.0002,
+  "Image": 0.0,
+  "ImageGallery": 0.0,
+  "Separator": 0.0,
+  "RadialChart": 0.0,
+  "IconButton": 0.0,
+  "EditableTable": 0.0,
+  "Slice": 0.0,
+  "Label": 0.0
+ },
+ "components_under_1pct": [
+  "Accordion",
+  "AccordionItem",
+  "AreaChart",
+  "Carousel",
+  "CheckBoxGroup",
+  "CheckBoxItem",
+  "CodeBlock",
+  "DatePicker",
+  "EditableTable",
+  "IconButton",
+  "Image",
+  "ImageBlock",
+  "ImageGallery",
+  "ImageText",
+  "Label",
+  "MarkDownRenderer",
+  "MetricIndicatorWithStrikethrough",
+  "OptionCard",
+  "OptionCards",
+  "Point",
+  "RadarChart",
+  "RadialChart",
+  "RadioGroup",
+  "RadioItem",
+  "ScatterChart",
+  "ScatterSeries",
+  "Separator",
+  "SingleStackedBarChart",
+  "Slice",
+  "SwitchGroup",
+  "SwitchItem"
+ ],
+ "by_family": {
+  "calendar_agenda": {
+   "n": 238,
+   "lines_median": 15.0,
+   "tokens_median": 601.0,
+   "distinct_components_median": 8.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.57,
+    "FollowUpBlock": 0.55,
+    "FollowUpItem": 0.55,
+    "ListBlock": 0.5
+   }
+  },
+  "comparison": {
+   "n": 252,
+   "lines_median": 22.0,
+   "tokens_median": 884.5,
+   "distinct_components_median": 11.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "Col": 1.0,
+    "Table": 1.0,
+    "CardHeader": 0.99,
+    "TextContent": 0.99,
+    "FollowUpBlock": 0.71
+   }
+  },
+  "concept_explainer": {
+   "n": 213,
+   "lines_median": 22,
+   "tokens_median": 870,
+   "distinct_components_median": 11,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.98,
+    "InlineHeader": 0.73,
+    "FollowUpBlock": 0.65,
+    "FollowUpItem": 0.65
+   }
+  },
+  "currency_crypto": {
+   "n": 222,
+   "lines_median": 29.0,
+   "tokens_median": 1013.5,
+   "distinct_components_median": 13.0,
+   "context_with_image": 0.0045,
+   "answers_using_image": 0.0045,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Icon": 0.87,
+    "IconText": 0.87,
+    "TextContent": 0.76,
+    "InlineHeader": 0.73
+   }
+  },
+  "database_query": {
+   "n": 163,
+   "lines_median": 30,
+   "tokens_median": 968,
+   "distinct_components_median": 13,
+   "context_with_image": 0.0061,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Col": 0.87,
+    "Table": 0.87,
+    "Icon": 0.82,
+    "IconText": 0.82
+   }
+  },
+  "expense_tracker": {
+   "n": 167,
+   "lines_median": 29,
+   "tokens_median": 968,
+   "distinct_components_median": 14,
+   "context_with_image": 0.018,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Icon": 0.94,
+    "IconText": 0.94,
+    "Col": 0.9,
+    "Table": 0.9
+   }
+  },
+  "fitness_health": {
+   "n": 214,
+   "lines_median": 30.0,
+   "tokens_median": 1054.5,
+   "distinct_components_median": 14.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Icon": 0.95,
+    "IconText": 0.95,
+    "Series": 0.92,
+    "SnippetCardItem": 0.74
+   }
+  },
+  "flight_search": {
+   "n": 194,
+   "lines_median": 21.0,
+   "tokens_median": 863.5,
+   "distinct_components_median": 10.5,
+   "context_with_image": 0.0412,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.94,
+    "Col": 0.92,
+    "Table": 0.92,
+    "Button": 0.58
+   }
+  },
+  "hotel_search": {
+   "n": 255,
+   "lines_median": 30,
+   "tokens_median": 1148,
+   "distinct_components_median": 13,
+   "context_with_image": 0.9804,
+   "answers_using_image": 0.2745,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.99,
+    "Button": 0.9,
+    "Icon": 0.77,
+    "CompositeCardItem": 0.75
+   }
+  },
+  "how_to_guide": {
+   "n": 285,
+   "lines_median": 19,
+   "tokens_median": 779,
+   "distinct_components_median": 9,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 0.99,
+    "TextContent": 0.93,
+    "StepsItem": 0.86,
+    "Steps": 0.86,
+    "InlineHeader": 0.63
+   }
+  },
+  "inbox_messages": {
+   "n": 166,
+   "lines_median": 12.0,
+   "tokens_median": 511.0,
+   "distinct_components_median": 7.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 0.99,
+    "FollowUpBlock": 0.57,
+    "FollowUpItem": 0.57,
+    "ListBlock": 0.52,
+    "ListItem": 0.52
+   }
+  },
+  "info_collection_form": {
+   "n": 130,
+   "lines_median": 36.0,
+   "tokens_median": 1079.0,
+   "distinct_components_median": 16.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Button": 1.0,
+    "Form": 1.0,
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Buttons": 1.0,
+    "FormControl": 1.0
+   }
+  },
+  "local_places": {
+   "n": 181,
+   "lines_median": 27,
+   "tokens_median": 946,
+   "distinct_components_median": 12,
+   "context_with_image": 0.4696,
+   "answers_using_image": 0.1381,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.97,
+    "Icon": 0.68,
+    "FollowUpBlock": 0.62,
+    "FollowUpItem": 0.62
+   }
+  },
+  "news_feed": {
+   "n": 244,
+   "lines_median": 29.0,
+   "tokens_median": 1309.5,
+   "distinct_components_median": 11.0,
+   "context_with_image": 0.8238,
+   "answers_using_image": 0.1107,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.89,
+    "FollowUpBlock": 0.7,
+    "FollowUpItem": 0.7,
+    "ListBlock": 0.62
+   }
+  },
+  "planning_calculator": {
+   "n": 319,
+   "lines_median": 28,
+   "tokens_median": 1045,
+   "distinct_components_median": 13,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.91,
+    "Icon": 0.78,
+    "IconText": 0.78,
+    "Col": 0.72
+   }
+  },
+  "product_search": {
+   "n": 235,
+   "lines_median": 35,
+   "tokens_median": 1281,
+   "distinct_components_median": 14,
+   "context_with_image": 0.9787,
+   "answers_using_image": 0.2511,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.98,
+    "Button": 0.9,
+    "CompositeCardItem": 0.86,
+    "CompositeCardBlock": 0.85
+   }
+  },
+  "project_tasks": {
+   "n": 297,
+   "lines_median": 23,
+   "tokens_median": 763,
+   "distinct_components_median": 10,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Col": 0.81,
+    "Table": 0.81,
+    "FollowUpBlock": 0.73,
+    "FollowUpItem": 0.73
+   }
+  },
+  "stock_market": {
+   "n": 252,
+   "lines_median": 27.0,
+   "tokens_median": 912.0,
+   "distinct_components_median": 12.5,
+   "context_with_image": 0.004,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 0.99,
+    "Icon": 0.88,
+    "IconText": 0.88,
+    "TextContent": 0.73,
+    "SnippetCardItem": 0.69
+   }
+  },
+  "text_summary": {
+   "n": 243,
+   "lines_median": 29,
+   "tokens_median": 1020,
+   "distinct_components_median": 11,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.79,
+    "InlineHeader": 0.77,
+    "ListBlock": 0.66,
+    "ListItem": 0.66
+   }
+  },
+  "travel_itinerary": {
+   "n": 270,
+   "lines_median": 40.0,
+   "tokens_median": 1515.0,
+   "distinct_components_median": 15.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "TextContent": 0.98,
+    "ListBlock": 0.81,
+    "ListItem": 0.81,
+    "InlineHeader": 0.73
+   }
+  },
+  "user_data_viz": {
+   "n": 182,
+   "lines_median": 31.0,
+   "tokens_median": 1096.0,
+   "distinct_components_median": 15.0,
+   "context_with_image": 0.0,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Icon": 0.89,
+    "IconText": 0.89,
+    "Series": 0.87,
+    "SnippetCardItem": 0.83
+   }
+  },
+  "weather_forecast": {
+   "n": 234,
+   "lines_median": 29.0,
+   "tokens_median": 1049.5,
+   "distinct_components_median": 13.0,
+   "context_with_image": 0.0043,
+   "answers_using_image": 0.0,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 1.0,
+    "Col": 0.74,
+    "Table": 0.74,
+    "TextContent": 0.71,
+    "Icon": 0.67
+   }
+  },
+  "web_search": {
+   "n": 185,
+   "lines_median": 31,
+   "tokens_median": 1145,
+   "distinct_components_median": 12,
+   "context_with_image": 0.5622,
+   "answers_using_image": 0.0054,
+   "top_components": {
+    "Card": 1.0,
+    "CardHeader": 0.99,
+    "TextContent": 0.96,
+    "InlineHeader": 0.63,
+    "Icon": 0.63,
+    "IconText": 0.62
+   }
+  }
+ }
+}
