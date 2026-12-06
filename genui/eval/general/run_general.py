@@ -260,7 +260,7 @@ async def main_async(args):
             bargs.max_tokens = MAX_TOKENS[b]
             print(f"[general {args.label} seed {args.seed}] {b} ({len(items[b])} prompts)", flush=True)
             summary["timings"][b] = await sample_config(bargs, client, model, "none", items[b], out_dir / f"responses_{b}.jsonl")
-    ensure_nltk_data(out_dir.parent / "nltk_data")
+    ensure_nltk_data(Path(os.environ.get("GENUI_EVAL_DEPS", HERE.parent / ".deps")) / "nltk_data")
     for b in benches:
         resp = {r["item_id"]: r for r in load_jsonl(out_dir / f"responses_{b}.jsonl") if "error" not in r}
         res, per_item = grade(b, items[b], resp)
