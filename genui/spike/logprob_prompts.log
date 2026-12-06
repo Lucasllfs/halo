@@ -1,0 +1,24 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lucas-limalfss/main/ap-CGwO7hNOh3f5dnY5Tq4H4F
+✓ Created objects.
+├── ✓ Uploaded /Users/lucas/Downloads/post-training 
+│   Competition/halo-private/genui/train/modal_halo.py
+├── ✓ Uploaded /Users/lucas/Downloads/post-training 
+│   Competition/halo-private/genui/tools
+├── ✓ Uploaded /Users/lucas/Downloads/post-training 
+│   Competition/halo-private/genui/train
+├── ✓ Created Function prep_check.
+├── ✓ Created Function verify_names.
+├── ✓ Created Function train.
+├── ✓ Created Function download_model.
+├── ✓ Created Function hf_logprobs.
+└── ✓ Created Function logprob_prompts.
+{
+ "items": 20,
+ "tokens": 34028,
+ "assistant_tokens": 18738
+}
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-06T15:41:19-0300 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/lucas-limalfss/main/ap-CGwO7hNOh3f5dnY5Tq4H4F

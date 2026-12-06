@@ -1,0 +1,42 @@
+== files mentioning conv_mix
+/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/loop.py
+/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/model.py
+/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/allreduce.py
+/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/conv_mix.py
+/usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/sconv.py
+=== /usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/loop.py
+276:            mlp_in = layer.attn_sconv.conv_mix(attn_reduced, *mix_args, owner=owner)
+309:            outputs = layer.mlp_sconv.conv_mix(
+=== /usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/model.py
+328:        # (reduce-scatter, then `conv_mix`), also in profile runs (no
+336:        conv_mix = workspace is not None and has_cache
+337:        if conv_mix and sp is None:
+386:            if sp is not None or conv_mix:
+398:                    mlp_in = layer.attn_sconv.conv_mix(
+408:                    mlp_in = layer.attn_sconv.conv_mix(attn_reduced, *mix_args)
+426:            if sp is None and not conv_mix:
+451:                inputs = layer.mlp_sconv.conv_mix(
+473:                inputs = layer.mlp_sconv.conv_mix(
+=== /usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/allreduce.py
+75:            or not hasattr(torch.ops._C, "inkling2_allreduce_conv_mix")
+86:        supported = torch.cuda.get_device_capability(device)[0] in (9, 10)
+145:def all_reduce_conv_mix(
+203:    torch.ops._C.inkling2_allreduce_conv_mix(
+=== /usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/ops/conv_mix.py
+15:def conv_mix(
+92:        if current_platform.is_device_capability_family(120):
+124:        torch.ops._C.inkling2_conv_mix(*args, out)
+131:    torch.ops._C.inkling2_seq_parallel_conv_mix(
+=== /usr/local/lib/python3.14/dist-packages/vllm/models/inkling2/nvidia/sconv.py
+24:from .ops.allreduce import Inkling2AllReduceWorkspace, all_reduce_conv_mix
+25:from .ops.conv_mix import conv_mix as fused_conv_mix
+148:    def conv_mix(
+179:        return fused_conv_mix(
+229:        return all_reduce_conv_mix(
+== inkling model files
+== csrc build arch hints
+Name: vllm
+Version: 0.1.dev25855+g7cb5dae22.cu130
+Summary: A high-throughput and memory-efficient inference and serving engine for LLMs
+torch 2.14.0+cu130 arch_list ['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+Hint: Stream ended. Run `hf jobs inspect 6b15af105f905d9800621e72` to check the final status (e.g. COMPLETED or ERROR).

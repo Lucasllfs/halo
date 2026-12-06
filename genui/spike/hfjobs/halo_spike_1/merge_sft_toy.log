@@ -1,0 +1,4 @@
+$ /usr/bin/python /genui/tools/merge_attn_lora.py merge --base /mnt/halo/models/Inkling-2-Mini-fcd43a42 --adapter /mnt/halo/runs/spike/sft_toy/checkpoint-20 --out /mnt/halo/merged/sft_toy --base-revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 --name-map /mnt/halo/runs/spike/attn_name_map.json
+{"out": "/mnt/halo/merged/sft_toy", "tensors_changed": 120, "scaling": 2.0, "elements_changed": 329850307}
+
+[genui] exit=0 wall_s=20.3

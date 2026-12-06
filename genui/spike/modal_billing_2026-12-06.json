@@ -1,0 +1,72 @@
+[
+  {
+    "object_id": "ap-CGwO7hNOh3f5dnY5Tq4H4F",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.00158331"
+  },
+  {
+    "object_id": "ap-EhPfepzFvTxKrA63uTuzeL",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.01925829"
+  },
+  {
+    "object_id": "ap-GIhCaC6tz41H0fTEjywPYa",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.00279175"
+  },
+  {
+    "object_id": "ap-ISfiLo2U8p6looKkJMWUVh",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.01947698"
+  },
+  {
+    "object_id": "ap-KbI0UQ63dRDsdxgsR3H4IY",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.01256419"
+  },
+  {
+    "object_id": "ap-OPh5U2prI4lVKBElEhJWeV",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.00118022"
+  },
+  {
+    "object_id": "ap-UvWsvkg9uXKHvL9s9IxiLc",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.00110600"
+  },
+  {
+    "object_id": "ap-cgNNGcng10ujT96SqzPRZA",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.02970933"
+  },
+  {
+    "object_id": "ap-l80kf6VLAf8pXy19s5Kz63",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.02134945"
+  },
+  {
+    "object_id": "ap-zjSQIZI4wzcl9yALrIgyv8",
+    "description": "genui-halo",
+    "environment": "main",
+    "interval_start": "2026-12-06T00:00:00",
+    "cost": "0.00643173"
+  }
+]

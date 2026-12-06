@@ -1,0 +1,3 @@
+$ /usr/bin/python /genui/tools/merge_attn_lora.py zero --adapter /mnt/halo/runs/spike/sft_toy/checkpoint-20 --out /mnt/halo/merged/sft_toy_zero_adapter
+
+[genui] exit=0 wall_s=0.5

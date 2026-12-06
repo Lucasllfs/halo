@@ -63,7 +63,9 @@ A 3,055 s/passo, uma época do SFT v0 leva cerca de 81 min de H200, ou ~US$ 6,7 
 O bake achou um bug real nos dados, já corrigido em `data/assemble_sft.py`:
 - **Causa:** cada tipo de linha tinha colunas diferentes (`followup_type` e `source` só em algumas). O loader tipa a coluna pelas primeiras linhas e quebra.
 - **Correção:** toda linha agora leva todas as colunas, com o vazio do próprio tipo.
-- O `train.jsonl` do S0 não foi reescrito. Rodar o `assemble_sft` de novo hoje dá 36 linhas de UI a mais, porque a outra sessão mexeu no `eval/metrics.py`. O S3 remonta o conjunto quando for treinar.
+- Com o `eval/` commitado, o `assemble_sft` corrigido reproduz o `train.jsonl` do S0 linha a linha (8.752 linhas, 0 diferenças além das colunas vazias acrescentadas).
+- Com a cópia de trabalho atual do `eval/`, onde outra sessão mudou `metrics.py` e o validador sem commitar, ele dá 36 linhas de UI a mais.
+- O `train.jsonl` do S0 não foi reescrito. O S3 remonta o conjunto quando for treinar, já com as amostras novas da seção 6.
 
 ## 2. Merge do LoRA (`tools/merge_attn_lora.py`)
 
@@ -172,18 +174,92 @@ Primeiro pedido de cada variante:
 
 Os ids dos pedidos estão em `spike/inputs/`.
 
-Um SFT LoRA processa 2.666 tokens/s num H200. Gerar no vLLM em Blackwell rende 406 tokens de saída/s com o prompt longo do professor. Rejection sampling em escala sai caro em tempo de GPU (seção 6).
+Um SFT LoRA processa 2.666 tokens/s num H200. Gerar no vLLM em Blackwell rende 406 tokens de saída/s nesse teste curto com o prompt longo do professor. Numa fila longa, com o cache do prefixo quente, a amostragem da seção 6 chegou a ~4.580 pedidos/h.
 
 ## 6. Amostragem pós-GO
 
-PENDENTE_AMOSTRAGEM
+Feita depois do GO, no base servido como na seção 3 (`tools/serve_and_sample.py` + `data/sample_responses.py --base-url http://localhost:8000/v1`), numa RTX PRO 6000. O H200 não serve o modelo, e o custo por hora da RTX é 55% do H200.
+
+**Conjuntos** (`data/runs/sampling_s1/`, montados de `runs/samples` e `runs/clean`):
+- **(a) `retry2_pending.jsonl`:** os 547 cenários sem aprovação cuja segunda tentativa o S0 não chegou a fazer (o teto da chave estourou). 470 do grupo tool, 77 de texto.
+- **(b) `one_pass.jsonl`:** os 6.364 cenários com exatamente uma amostra aprovada no S0, embaralhados com seed 5. Assim, se o deadline cortar, o recorte é aleatório.
+- **(c) `replay_ext1.jsonl`:** 946 prompts novos de replay sem gatilho.
+  - Gerados pelo mesmo `build_replay.py` com `--scale 1.6` e só os ids que o S0 não tinha: 766 do smoltalk e 180 tool calls nativas.
+  - Respondidos pelo próprio base em esforço high.
+  - Meta: levar o replay de 13,9% para ~20% do conjunto (resultado na rodada cheia).
+
+**Parâmetros:** os do S0 (professor `teacher_prompt_v1`, esforço low, temperatura 0,8, top-p 0,95, `max_tokens` 8000), com seeds novas: 21, 22 e 23. Planos em `train/sampling/s1_pilot.json` e `train/sampling/s1_full.json`.
+
+### Piloto de 50 (`spike/hfjobs/samp_pilot_1.log`)
+
+Pontuação feita com a régua do S0: `analyze_samples.py`, `eval/metrics.py` e o validador na versão commitada pelo S0 (último commit em `genui/eval`: `4976ba8d`). A cópia de trabalho do `eval/` está sendo alterada por outra sessão.
+
+| Conjunto | Pedidos | Tempo | Resultado | Fonte |
+|---|---|---|---|---|
+| (a) retry2, 50 cenários | 50 | 104,3 s | **36%** aprovadas (18/50); 11 respostas chamaram a tool de novo em vez de responder | `data/runs/sampling_s1/out_pilot/teacher_v1_retry2_low_local.scored.jsonl` |
+| (b) N=4, 50 cenários | 200 | 377,4 s | **81%** das amostras aprovadas; 98% dos cenários com ao menos uma nova aprovada | `…/teacher_v1_onepass_n4_low_local.scored.jsonl` |
+| (c) replay high | 50 | 138,4 s | 46 `stop`, 4 cortadas em 8.000 tokens, 2 sem conteúdo; raciocínio mediano de 628 tokens | `…/replay_ext1_high_local.jsonl` |
+
+- **Ritmo das ondas de 50:** 1.300 a 1.900 pedidos/h.
+- **Ritmo com fila cheia:** com 64 pedidos rodando, o vLLM gerou 1.400–1.740 tokens/s e usou só 19–28% do KV cache (`data/runs/sampling_s1/out_pilot/vllm.log`).
+- A rodada cheia foi lançada com concorrência 160 (professor) e 128 (replay), e o KV cache saturou: 93–99% de uso e geração de ~60–600 tokens/s (`spike/hfjobs/samp_full_1.log`). Cancelei depois de ~15 min e relancei com 64 em tudo. O progresso no bucket foi aproveitado: a nova rodada começou com 175 dos 547 cenários de (a) já feitos.
+
+### Rodada cheia
+
+Job `6b15bb02` (`spike/hfjobs/samp_full_1b.log`, relatório em `data/runs/sampling_s1/out_full/report_1796586262.json`): concorrência 64 e deadline suave de 150 min. O vLLM subiu em 332,0 s. A ordem foi (a), (c) e depois (b), que rodou até o deadline (rc −15 é o SIGTERM do deadline, como previsto). Pontuação com a mesma régua do piloto, em `data/runs/sampling_s1/out_full/*.summary.json` e `*.scored.jsonl`.
+
+**(a) Segunda tentativa nos 547 cenários sem aprovação.** 372 nesta rodada, em 629,4 s (~2.130 pedidos/h).
+- **172 de 547 aprovadas (31,4%)**, 171 delas com `finish_reason=stop`: 135 do grupo tool (28,7% de 470) e 37 de texto (48,1% de 77).
+- 160 das 547 respostas chamaram a tool de novo em vez de responder, mesmo com o resultado da tool já no histórico. Esses cenários são difíceis para o base e ficam para o SFT ou a preferência resolver.
+
+**(c) Replay novo, sem gatilho, esforço high.** 946 pedidos (896 nesta rodada, em 712,5 s, ~4.530 pedidos/h). Um id aparece duas vezes na lista de entrada, porque o smoltalk repete um prompt (bug abaixo).
+- `finish_reason`: 741 `stop`, 159 `tool_calls` e 46 cortadas em 8.000 tokens.
+- Aproveitáveis pelas regras do S0, com o filtro corrigido: **884 de 945**. São 719 respostas de texto, 144 tool calls nativas válidas e 21 respostas em texto a prompts de tool. Saem 46 cortadas e 15 tool calls inválidas.
+
+**(b) N=4 nos cenários com só uma aprovada.** 9.526 amostras em 2.383 dos 6.364 cenários (37,4%; 2.381 com as quatro amostras), num recorte aleatório pelo embaralhamento. 9.326 nesta rodada, em 7.325,2 s (~4.580 pedidos/h). Os cenários: 1.249 tool, 750 no_tool e 384 texto.
+- **83,3% das amostras aprovadas; 97,1% dos cenários ganharam ao menos uma nova aprovada.**
+- Aprovadas novas por cenário (com `stop`): 0 em 74, 1 em 138, 2 em 214, 3 em 486 e 4 em 1.471.
+- Para o SFT, cada um desses cenários passa a ter até 5 candidatas, e o `assemble_sft` escolhe a melhor por `ui_score`.
+- Para a rodada 2: 838 cenários têm ao mesmo tempo uma amostra nova aprovada e uma reprovada. São pares de preferência do mesmo cenário, gerados pelo próprio base.
+- Os 3.981 cenários restantes podem ser completados depois com o mesmo plano: o job retoma do bucket.
+
+**Dois bugs do S0 no replay do `data/assemble_sft.py`, corrigidos:**
+- **Tool calls descartadas.** O filtro exigia `finish_reason == "stop"`, mas toda resposta com tool call nativa termina em `tool_calls`. Com isso, o ramo que aceita tool calls nunca rodava, e o SFT v0 ficou **sem nenhuma tool call nativa no replay**: as 262 respostas assim foram descartadas. Agora o filtro aceita `stop` e `tool_calls`.
+- **Linhas duplicadas.** O smoltalk repete alguns prompts, e o id é um hash do prompt. O SFT v0 tem 10 linhas de replay duplicadas. O `build_replay.py` agora deduplica por id, mantendo a primeira cópia, e o `assemble_sft.py` usa uma resposta por id.
+- **Efeito no SFT v0**, remontado com o `eval/` commitado (fora do repo, para medir): de 9.242 para **9.484 linhas**. O replay vai de 1.280 para 1.522 (16,0%), com **252 tool calls nativas** e 0 ids duplicados. As outras partes não mudam. O `train.jsonl` do S0 não foi reescrito.
+
+**Replay depois da S1 (estimativa):**
+- Conta: SFT v0 corrigido (9.484) + 884 replays novos + 171 primeiras respostas novas de (a) = 10.539 linhas, com 2.406 de replay, ou **~22,8%**.
+- É uma estimativa: o filtro de temas reservados ainda tira algumas linhas.
+- Passa um pouco da meta de 20%. O S3 decide se usa todo o replay ou uma amostra.
+
+**Para o S3 incluir estas amostras:**
+- O `assemble_sft.py` hoje lê só `runs/samples/*_low_flex.jsonl` e `runs/replay/{prompts,responses_high_flex}.jsonl`.
+- As amostras da S1 estão em `data/runs/sampling_s1/` (prompts em `retry2_pending.jsonl`, `one_pass.jsonl` e `replay_ext1.jsonl`; respostas em `out_full/*_local.jsonl`, com sufixo `_local`). Também estão no dataset privado `Lucasllfs/inkling-ui-data`, em `samples/s1_local/` (`data/upload_hf.py --only sampling_s1`).
+- O S3 precisa apontar o assemble para elas.
 
 ## Custos
 
-PENDENTE_CUSTOS
+Detalhe por job em `COSTS.md` (seção S1). As horas vêm da API do HF Jobs, ao preço de tabela de 06/dez (`tools/hfjobs_costs.py`, saída em `spike/hfjobs_costs.json`).
+
+| Plataforma | Uso | US$ (tabela) |
+|---|---|---|
+| HF Jobs, H200 | 0,2243 h: SFT, merge e logprobs; DPO/GRPO; teste do vLLM | 1,1215 |
+| HF Jobs, RTX PRO 6000 | 3,4490 h: serving, medições e amostragem | 9,4847 |
+| HF Jobs, CPU | sondas das imagens | 0,0006 |
+| Modal, CPU e memória | download do modelo, checagens (`spike/modal_billing_2026-12-06.json`) | 0,1155 |
+| **Total** | | **10,72** |
+
+- **Amostragem (piloto + rodada cancelada + rodada cheia):** 3,03 h de RTX PRO 6000, US$ 8,32. O teto era 3 h de H200 (US$ 15).
+- Em horas, a amostragem passou o teto em 0,03 h. Em dólares, ficou em 55% dele.
+- A rodada cancelada custou US$ 0,69.
+- Nenhum gasto de API: todas as respostas vieram do base servido na nossa GPU.
 
 ## Pendências e avisos
 
 - **Token do Modal:** foi colado no chat desta sessão, que vira trajetória pública. Revogue-o e gere outro (`modal token new` ou pelo painel) antes de publicar as trajetórias.
 - **Modal:** GPU bloqueada até o cartão ser aceito. Quando liberar, os lançadores `train/modal_halo.py` e `tools/modal_vllm.py` rodam as mesmas tarefas, mas o vLLM do Inkling precisa de **Blackwell** (B200 no Modal), não de H200.
 - Preferência com histórico de tool: ver a seção 4.
+- **S3:** incluir as amostras da S1 no `assemble_sft` (seção 6), decidir o tamanho do replay e decidir sobre raciocínio nos alvos: 20 passos sem raciocínio já zeraram o raciocínio no chat comum (seção 3).
+- **N=4:** 3.981 dos 6.364 cenários ficaram sem as amostras extras. Para completar, basta relançar `tools/hfjobs.py sample --tag samp_full_1 --plan train/sampling/s1_full.json`. Pelo ritmo medido, isso daria ~3,5 h de RTX PRO 6000 (~US$ 9,6).
+- **`eval/`:** a pontuação desta sessão usou a versão commitada. Se a outra sessão mudar a régua, vale repontuar os `*.jsonl` de `data/runs/sampling_s1/out_full/` com o `analyze_samples.py` novo, sem gerar nada de novo.

@@ -1,0 +1,295 @@
+++ df -P -B1
+++ awk 'NR>1 && $6 !~ "^/(proc|sys|dev|etc|outputs|genui)" {print $4" "$6}'
+++ sort -rn
+++ head -1
+++ cut '-d ' -f2
++ W=/
++ mkdir -p //genui-work /mnt
++ ln -sfn //genui-work /mnt/halo
++ echo '[genui] work dir //genui-work'
+[genui] work dir //genui-work
++ df -h /
++ tail -1
+overlay          14T  3.7T   11T  27% /
++ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
++ mkdir -p /mnt/halo/runs/spike/vllm_base_rtx6000_1
++ python3 -c 'import httpx'
++ python3 -c 'from huggingface_hub import snapshot_download as s; s('\''thinkingmachines/Inkling-2-Mini'\'', revision='\''fcd43a4241eb71e9f56f5f4d4bb125438cc613d9'\'', local_dir='\''/mnt/halo/models/Inkling-2-Mini-fcd43a42'\'', max_workers=16)'
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B /  639MB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  98.0B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 6.97kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 6.97kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 20.7kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 23.4kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 91.3kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 91.8kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  147kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  256kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  259kB / 20.2GB            [A
+Downloading bytes:           |  247MB,   ???B/s  [A
+Reconstructing (incomplete total...):   1%|▏         |  286MB / 20.2GB,   ???B/s  [A
+Downloading bytes: ▎         |  687MB,  225MB/s  [A
+Reconstructing (incomplete total...):   3%|▎         |  688MB / 20.2GB,  260MB/s  [A
+Fetching 15 files:  93%|█████████▎| 14/15 [00:02<00:00,  5.57it/s][A
+Downloading bytes: ▋         | 1.32GB,  345MB/s  [A
+Reconstructing (incomplete total...):   7%|▋         | 1.34GB / 20.2GB,  339MB/s  [A
+Downloading bytes: █▏        | 2.31GB,  473MB/s  [A
+Reconstructing (incomplete total...):  12%|█▏        | 2.42GB / 20.2GB,  457MB/s  [A
+Downloading bytes: █▋        | 3.37GB,  673MB/s  [A
+Reconstructing (incomplete total...):  19%|█▉        | 3.88GB / 20.2GB,  691MB/s  [A
+Downloading bytes: ██▎       | 4.76GB,  811MB/s  [A
+Reconstructing (incomplete total...):  26%|██▋       | 5.35GB / 20.2GB,  931MB/s  [A
+Downloading bytes: ███       | 6.25GB, 1.01GB/s  [A
+Reconstructing (incomplete total...):  34%|███▍      | 6.83GB / 20.2GB, 1.10GB/s  [A
+Downloading bytes: ███▋      | 7.55GB, 1.16GB/s  [A
+Downloading bytes: ████▍     | 9.00GB, 1.20GB/s  [A
+Reconstructing (incomplete total...):  40%|████      | 8.10GB / 20.2GB, 1.05GB/s  [A
+Downloading bytes: █████▎    | 10.6GB, 1.28GB/s  [A
+Downloading bytes: ██████▏   | 12.4GB, 1.38GB/s  [A
+Downloading bytes: ███████   | 14.2GB, 1.49GB/s  [A
+Reconstructing (incomplete total...):  49%|████▉     | 9.91GB / 20.2GB,  948MB/s  [A
+Downloading bytes: ███████▊  | 15.8GB, 1.59GB/s  [A
+Reconstructing (incomplete total...):  65%|██████▌   | 13.2GB / 20.2GB,  721MB/s  [A
+Downloading bytes: ████████▋ | 17.5GB, 1.58GB/s  [A
+Downloading bytes: █████████▍| 19.1GB, 1.55GB/s  [A
+Reconstructing (incomplete total...):  78%|███████▊  | 15.8GB / 20.2GB, 1.16GB/s  [A
+Reconstructing (incomplete total...):  91%|█████████ | 18.4GB / 20.2GB, 1.20GB/s  [A
+Reconstructing (incomplete total...): 100%|██████████| 20.2GB / 20.2GB, 1.24GB/s  [AFetching 15 files: 100%|██████████| 15/15 [00:19<00:00,  1.29s/it]
+
+Downloading bytes: ██████████| 19.4GB, 1.35GB/s  [A
+Download complete: ██████████| 19.4GB, 1.35GB/s  [A
+Reconstruction complete: 100%|██████████| 20.2GB / 20.2GB, 1.27GB/s               [ADownload complete: ██████████| 19.4GB, 1.35GB/s  
+Reconstruction complete: 100%|██████████| 20.2GB / 20.2GB, 1.27GB/s  
++ python3 /genui/tools/vllm_session.py --spec /genui/train/spike/vllm_base_session.json --out-dir /mnt/halo/runs/spike/vllm_base_rtx6000_1 --image vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc --set MODEL_DIR=/mnt/halo/models/Inkling-2-Mini-fcd43a42 --set MERGED_DIR=/mnt/halo/merged/sft_toy --set GENUI=/genui --set OUT=/mnt/halo/runs/spike/vllm_base_rtx6000_1
+{"smoke": {"chat": {"content": "A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.", "reasoning": "The user asks for a two-sentence explanation of a mixture-of-experts model. Need answer concise. Need ensure exactly two sentences. Define: neural network with multiple expert subnetworks and a gating/router that selects subset for each input. Mention sparse activation/efficiency. Two sentences only. No extra. Ensure no semicolons? Fine.\n\nDraft: \"A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.\" That's two sentences. Good.", "tool_calls": null, "finish_reason": "stop", "usage": {"prompt_tokens": 29, "total_tokens": 249, "completion_tokens": 220, "completion_tokens_details": {"reasoning_tokens": 150}}, "latency_s": 3.94}, "tool_call": {"content": null, "reasoning": "The user asks weather in Lisbon right now. Need use get_weather tool. Need call.", "tool_calls": [{"id": "chatcmpl-tool-a127a9b2403ca04e", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\":\"Lisbon\"}"}}], "finish_reason": "tool_calls", "usage": {"prompt_tokens": 110, "total_tokens": 165, "completion_tokens": 55, "completion_tokens_details": {"reasoning_tokens": 20}}, "latency_s": 0.42}, "ui_trigger": {"content": "- **Python**: fastest to write, great ecosystem, easy for data/scripting; slower runtime and distribution/packaging is messier for end users.\n- **Go**: excellent default for CLIs \u2014 simple syntax, fast compiles, single static binaries, good concurrency; less expressive, GC, fewer \u201ctype-level\u201d guarantees.\n- **Rust**: best performance/safety and strong correctness guarantees; single binaries too, but steeper learning curve, slower compiles, more boilerplate.\n\n**Rule of thumb:** choose **Go** for most production CLIs, **Python** for rapid prototypes/data-heavy tools, **Rust** for performance-critical or safety-sensitive tools.", "reasoning": "The user asks compare Python, Go, Rust for a CLI tool. Need answer likely with openui-lang block if interface helps. Need decide. We can provide concise comparison and maybe an openui-lang block with a table/cards. Need know openui-lang syntax? Not provided. We can use a simple block? The instruction says when an interface helps, answer with an openui-lang block. We can include a markdown comparison plus an openui-lang block? Need be careful not invent invalid syntax. Since no schema given, maybe just answer text. But system says OpenUI mode: when
+{"logprobs": {"prompts": 20, "out": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_logprobs_base.json", "phase_wall_s": 82.0}}
+{"ttft_prefix_on": {"official_prompt": {"first_ttft_s": 4.5865, "median_ttft_s": 0.0761, "p90_ttft_s": 0.083, "n": 21, "median_prompt_tokens": 16729}, "trigger": {"first_ttft_s": 4.1844, "median_ttft_s": 0.0433, "p90_ttft_s": 0.0494, "n": 21, "median_prompt_tokens": 87}, "none": {"first_ttft_s": 4.1382, "median_ttft_s": 0.0417, "p90_ttft_s": 0.0505, "n": 21, "median_prompt_tokens": 66}, "phase_wall_s": 22.4}}
+{"throughput_teacher_low_c64": {"requests": 192, "concurrency": 64, "wall_s": 430.3, "prompt_tokens": 3375461, "completion_tokens": 174797, "output_tok_per_s": 406.3, "requests_per_hour": 1606, "ttft_median_s": 4.791, "errors": 0, "error_samples": [], "phase_wall_s": 430.6}}
+{"ttft_prefix_off": {"official_prompt": {"first_ttft_s": 0.9224, "median_ttft_s": 0.8084, "p90_ttft_s": 0.8167, "n": 21, "median_prompt_tokens": 16729}, "trigger": {"first_ttft_s": 0.0969, "median_ttft_s": 0.043, "p90_ttft_s": 0.0478, "n": 21, "median_prompt_tokens": 87}, "none": {"first_ttft_s": 0.0962, "median_ttft_s": 0.0414, "p90_ttft_s": 0.0465, "n": 21, "median_prompt_tokens": 66}, "phase_wall_s": 21.5}}
+{
+ "image": "vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc",
+ "servers": [
+  {
+   "label": "base_prefix_caching_on",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_0_inkling-2-mini.log",
+   "phases": {
+    "smoke": {
+     "chat": {
+      "content": "A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.",
+      "reasoning": "The user asks for a two-sentence explanation of a mixture-of-experts model. Need answer concise. Need ensure exactly two sentences. Define: neural network with multiple expert subnetworks and a gating/router that selects subset for each input. Mention sparse activation/efficiency. Two sentences only. No extra. Ensure no semicolons? Fine.\n\nDraft: \"A mixture-of-experts model is a neural network that contains several specialized subnetworks (\u201cexperts\u201d) and a gating/router that chooses which expert or small subset handles each input. This lets the model scale capacity while activating only part of the network per example, improving efficiency and specialization.\" That's two sentences. Good.",
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 29,
+       "total_tokens": 249,
+       "completion_tokens": 220,
+       "completion_tokens_details": {
+        "reasoning_tokens": 150
+       }
+      },
+      "latency_s": 3.94
+     },
+     "tool_call": {
+      "content": null,
+      "reasoning": "The user asks weather in Lisbon right now. Need use get_weather tool. Need call.",
+      "tool_calls": [
+       {
+        "id": "chatcmpl-tool-a127a9b2403ca04e",
+        "type": "function",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\":\"Lisbon\"}"
+        }
+       }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+       "prompt_tokens": 110,
+       "total_tokens": 165,
+       "completion_tokens": 55,
+       "completion_tokens_details": {
+        "reasoning_tokens": 20
+       }
+      },
+      "latency_s": 0.42
+     },
+     "ui_trigger": {
+      "content": "- **Python**: fastest to write, great ecosystem, easy for data/scripting; slower runtime and distribution/packaging is messier for end users.\n- **Go**: excellent default for CLIs \u2014 simple syntax, fast compiles, single static binaries, good concurrency; less expressive, GC, fewer \u201ctype-level\u201d guarantees.\n- **Rust**: best performance/safety and strong correctness guarantees; single binaries too, but steeper learning curve, slower compiles, more boilerplate.\n\n**Rule of thumb:** choose **Go** for most production CLIs, **Python** for rapid prototypes/data-heavy tools, **Rust** for performance-critical or safety-sensitive tools.",
+      "reasoning": "The user asks compare Python, Go, Rust for a CLI tool. Need answer likely with openui-lang block if interface helps. Need decide. We can provide concise comparison and maybe an openui-lang block with a table/cards. Need know openui-lang syntax? Not provided. We can use a simple block? The instruction says when an interface helps, answer with an openui-lang block. We can include a markdown comparison plus an openui-lang block? Need be careful not invent invalid syntax. Since no schema given, maybe just answer text. But system says OpenUI mode: when an interface helps, answer with an openui-lang block. We can create a simple UI block using generic tags? Risk. Better provide a clear comparison in text; interface not necessary. But instruction says answer with openui-lang block when interface helps. A comparison table is helpful. I can include a fenced ```openui-lang block with a table-like structure. Need syntax unknown. Avoid hallucinating exact schema? Could use markdown table inside block? Hmm.\n\nNeed final only. Provide concise comparison: Python fastest dev, easy, slower, packaging/distribution harder; Go single static binary, fast compile, good CLI, less expressive, GC; Rust performance/safety, single binary, steeper learning, slower compile, best for robust/perf-critical. Recommendation: Go for most CLIs, Python for rapid/data, Rust for performance/safety.\n\nInclude openui-lang block maybe with simple JSON-ish? Since no schema, maybe not. The user didn't ask for UI. I'll answer text only.",
+      "tool_calls": null,
+      "finish_reason": "stop",
+      "usage": {
+       "prompt_tokens": 47,
+       "total_tokens": 556,
+       "completion_tokens": 509,
+       "completion_tokens_details": {
+        "reasoning_tokens": 346
+       }
+      },
+      "latency_s": 3.7
+     },
+     "phase_wall_s": 8.3
+    },
+    "logprobs": {
+     "prompts": 20,
+     "out": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_logprobs_base.json",
+     "phase_wall_s": 82.0
+    },
+    "ttft_prefix_on": {
+     "official_prompt": {
+      "first_ttft_s": 4.5865,
+      "median_ttft_s": 0.0761,
+      "p90_ttft_s": 0.083,
+      "n": 21,
+      "median_prompt_tokens": 16729
+     },
+     "trigger": {
+      "first_ttft_s": 4.1844,
+      "median_ttft_s": 0.0433,
+      "p90_ttft_s": 0.0494,
+      "n": 21,
+      "median_prompt_tokens": 87
+     },
+     "none": {
+      "first_ttft_s": 4.1382,
+      "median_ttft_s": 0.0417,
+      "p90_ttft_s": 0.0505,
+      "n": 21,
+      "median_prompt_tokens": 66
+     },
+     "phase_wall_s": 22.4
+    },
+    "throughput_teacher_low_c64": {
+     "requests": 192,
+     "concurrency": 64,
+     "wall_s": 430.3,
+     "prompt_tokens": 3375461,
+     "completion_tokens": 174797,
+     "output_tok_per_s": 406.3,
+     "requests_per_hour": 1606,
+     "ttft_median_s": 4.791,
+     "errors": 0,
+     "error_samples": [],
+     "phase_wall_s": 430.6
+    }
+   },
+   "startup_s": 328.9
+  },
+  {
+   "label": "base_prefix_caching_off",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--no-enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_rtx6000_1/vllm_1_inkling-2-mini.log",
+   "phases": {
+    "ttft_prefix_off": {
+     "official_prompt": {
+      "first_ttft_s": 0.9224,
+      "median_ttft_s": 0.8084,
+      "p90_ttft_s": 0.8167,
+      "n": 21,
+      "median_prompt_tokens": 16729
+     },
+     "trigger": {
+      "first_ttft_s": 0.0969,
+      "median_ttft_s": 0.043,
+      "p90_ttft_s": 0.0478,
+      "n": 21,
+      "median_prompt_tokens": 87
+     },
+     "none": {
+      "first_ttft_s": 0.0962,
+      "median_ttft_s": 0.0414,
+      "p90_ttft_s": 0.0465,
+      "n": 21,
+      "median_prompt_tokens": 66
+     },
+     "phase_wall_s": 21.5
+    }
+   },
+   "startup_s": 60.4
+  },
+  {
+   "label": "base_dspark",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching",
+    "
++ rc=0
++ mkdir -p /outputs/vllm_base_rtx6000_1
++ cp -r /mnt/halo/runs/spike/vllm_base_rtx6000_1/. /outputs/vllm_base_rtx6000_1/
++ echo '[genui] copied to /outputs/vllm_base_rtx6000_1 rc=0'
++ exit 0
+[genui] copied to /outputs/vllm_base_rtx6000_1 rc=0
+Hint: Stream ended. Run `hf jobs inspect 6b15af7edccc34da945a938b` to check the final status (e.g. COMPLETED or ERROR).

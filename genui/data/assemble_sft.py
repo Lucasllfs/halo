@@ -169,9 +169,13 @@ def main():
 
     # replay without trigger
     replay_items = {r["id"]: r for r in load(runs / "replay" / "prompts.jsonl")}
+    replay_seen = set()
     for s in load(runs / "replay" / "responses_high_flex.jsonl"):
         item = replay_items.get(s["scenario_id"])
-        if "error" in s or item is None or s.get("finish_reason") != "stop":
+        if s["scenario_id"] in replay_seen:
+            continue
+        replay_seen.add(s["scenario_id"])
+        if "error" in s or item is None or s.get("finish_reason") not in ("stop", "tool_calls"):
             continue
         msgs = ([{"role": "system", "content": item["system"]}] if item["system"] else []) + item["history"] + [
             {"role": "user", "content": item["user_request"]}]

@@ -88,6 +88,10 @@ def main():
     for subset, (fname, count) in SOURCES.items():
         rows += from_smoltalk(subset, fname, round(count * args.scale), rng, args.cache_dir)
     rows += from_scenarios(args.scenarios, round(args.tool_calls * args.scale), rng)
+    unique = {}  # smoltalk repeats some prompts verbatim; the first copy stays
+    for r in rows:
+        unique.setdefault(r["id"], r)
+    rows = list(unique.values())
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as fh:
         for r in rows:

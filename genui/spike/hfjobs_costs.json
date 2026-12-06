@@ -1,0 +1,153 @@
+{
+ "jobs": [
+  {
+   "id": "6b15abfadccc34da945a872a",
+   "name": "python-3-12-slim-ea9bfc4c",
+   "flavor": "cpu-basic",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:40:10.448000+00:00",
+   "finished": "2026-12-06 18:40:10.521000+00:00",
+   "hours": 0.0,
+   "usd_list": 0.0
+  },
+  {
+   "id": "6b15ace75f905d98006216e4",
+   "name": "genui-probe-vllm-image",
+   "flavor": "cpu-basic",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:45:59.725000+00:00",
+   "finished": "2026-12-06 18:46:04.999000+00:00",
+   "hours": 0.0015,
+   "usd_list": 0.0
+  },
+  {
+   "id": "6b15ada4dccc34da945a8cb8",
+   "name": "genui-vllm_base_1",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:47:04.626000+00:00",
+   "finished": "2026-12-06 18:49:28.758000+00:00",
+   "hours": 0.04,
+   "usd_list": 0.2002
+  },
+  {
+   "id": "6b15ada2dccc34da945a8cb4",
+   "name": "genui-halo_spike_1",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:47:05.187000+00:00",
+   "finished": "2026-12-06 18:55:06.863000+00:00",
+   "hours": 0.1338,
+   "usd_list": 0.669
+  },
+  {
+   "id": "6b15ae9a5f905d9800621ccf",
+   "name": "genui-arch-probe",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:52:28.789000+00:00",
+   "finished": "2026-12-06 18:52:47.202000+00:00",
+   "hours": 0.0051,
+   "usd_list": 0.0002
+  },
+  {
+   "id": "6b15ae985f905d9800621cc8",
+   "name": "genui-arch-probe",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:53:20.453000+00:00",
+   "finished": "2026-12-06 18:53:51.997000+00:00",
+   "hours": 0.0088,
+   "usd_list": 0.0003
+  },
+  {
+   "id": "6b15af105f905d9800621e72",
+   "name": "genui-src-probe",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:54:27.700000+00:00",
+   "finished": "2026-12-06 18:54:38.799000+00:00",
+   "hours": 0.0031,
+   "usd_list": 0.0001
+  },
+  {
+   "id": "6b15af7edccc34da945a938b",
+   "name": "genui-vllm_base_rtx6000_1",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:54:59.637000+00:00",
+   "finished": "2026-12-06 19:12:30.132000+00:00",
+   "hours": 0.2918,
+   "usd_list": 0.8025
+  },
+  {
+   "id": "6b15b010dccc34da945a968d",
+   "name": "genui-halo_pref_2",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-06 18:57:28.134000+00:00",
+   "finished": "2026-12-06 19:00:29.764000+00:00",
+   "hours": 0.0505,
+   "usd_list": 0.2523
+  },
+  {
+   "id": "6b15b1c95f905d9800622f6b",
+   "name": "genui-vllm_merged_rtx6000_1",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-06 19:04:47.719000+00:00",
+   "finished": "2026-12-06 19:12:36.162000+00:00",
+   "hours": 0.1301,
+   "usd_list": 0.3578
+  },
+  {
+   "id": "6b15b3745f905d980062353f",
+   "name": "genui-samp_pilot_1",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-06 19:11:53.985000+00:00",
+   "finished": "2026-12-06 19:28:05.648000+00:00",
+   "hours": 0.2699,
+   "usd_list": 0.7422
+  },
+  {
+   "id": "6b15b79bdccc34da945aba05",
+   "name": "genui-samp_full_1",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-06 19:29:38.141000+00:00",
+   "finished": "2026-12-06 19:44:45+00:00",
+   "hours": 0.2519,
+   "usd_list": 0.6927
+  },
+  {
+   "id": "6b15bb02dccc34da945ac656",
+   "name": "genui-samp_full_1",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-06 19:44:09.011000+00:00",
+   "finished": "2026-12-06 22:14:27.939000+00:00",
+   "hours": 2.5053,
+   "usd_list": 6.8895
+  }
+ ],
+ "by_flavor": {
+  "rtx-pro-6000": {
+   "hours": 3.449,
+   "usd_list": 9.4847
+  },
+  "h200": {
+   "hours": 0.2243,
+   "usd_list": 1.1215
+  },
+  "cpu-upgrade": {
+   "hours": 0.017,
+   "usd_list": 0.0006
+  },
+  "cpu-basic": {
+   "hours": 0.0015,
+   "usd_list": 0.0
+  }
+ },
+ "total_usd_list": 10.6067
+}

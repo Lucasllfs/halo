@@ -1,0 +1,170 @@
+++ df -P -B1
+++ awk 'NR>1 && $6 !~ "^/(proc|sys|dev|etc|outputs|genui)" {print $4" "$6}'
+++ sort -rn
+++ head -1
+++ cut '-d ' -f2
++ W=/
++ mkdir -p //genui-work /mnt
++ ln -sfn //genui-work /mnt/halo
+[genui] work dir //genui-work
++ echo '[genui] work dir //genui-work'
++ df -h /
++ tail -1
+overlay          12T  1.2T   10T  11% /
++ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+NVIDIA H200, 143771 MiB
++ mkdir -p /mnt/halo/runs/spike/vllm_base_1
++ python3 -c 'import httpx'
++ python3 -c 'from huggingface_hub import snapshot_download as s; s('\''thinkingmachines/Inkling-2-Mini'\'', revision='\''fcd43a4241eb71e9f56f5f4d4bb125438cc613d9'\'', local_dir='\''/mnt/halo/models/Inkling-2-Mini-fcd43a42'\'', max_workers=16)'
+
+Downloading bytes:           |  0.00B            [A
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s][A
+Reconstructing (incomplete total...):   0%|          |  0.00B /  636MB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  0.00B / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 6.87kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 9.16kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 77.1kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 77.1kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 78.1kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 91.3kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 91.4kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          | 94.1kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  149kB / 20.2GB            [A
+Reconstructing (incomplete total...):   0%|          |  151kB / 20.2GB            [A
+Downloading bytes:           |  160MB,   ???B/s  [A
+Reconstructing (incomplete total...):   0%|          | 96.8MB / 20.2GB,   ???B/s  [A
+Downloading bytes: ▎         |  580MB,  159MB/s  [A
+Fetching 15 files:  93%|█████████▎| 14/15 [00:02<00:00,  6.90it/s][A
+Reconstructing (incomplete total...):   4%|▍         |  762MB / 20.2GB, 87.5MB/s  [A
+Downloading bytes: ▌         | 1.06GB,  312MB/s  [A
+Reconstructing (incomplete total...):   7%|▋         | 1.34GB / 20.2GB,  351MB/s  [A
+Downloading bytes: ▉         | 1.91GB,  387MB/s  [A
+Reconstructing (incomplete total...):  12%|█▏        | 2.42GB / 20.2GB,  425MB/s  [A
+Downloading bytes: █▍        | 2.98GB,  570MB/s  [A
+Reconstructing (incomplete total...):  19%|█▊        | 3.76GB / 20.2GB,  658MB/s  [A
+Downloading bytes: ██        | 4.20GB,  747MB/s  [A
+Reconstructing (incomplete total...):  25%|██▍       | 4.95GB / 20.2GB,  886MB/s  [A
+Downloading bytes: ██▊       | 5.72GB,  907MB/s  [A
+Reconstructing (incomplete total...):  33%|███▎      | 6.62GB / 20.2GB,  985MB/s  [A
+Downloading bytes: ███▋      | 7.33GB, 1.10GB/s  [A
+Reconstructing (incomplete total...):  40%|████      | 8.17GB / 20.2GB, 1.20GB/s  [A
+Downloading bytes: ████▌     | 9.15GB, 1.26GB/s  [A
+Reconstructing (incomplete total...):  54%|█████▍    | 10.9GB / 20.2GB, 1.13GB/s  [A
+Downloading bytes: █████▋    | 11.4GB, 1.43GB/s  [A
+Reconstructing (incomplete total...):  65%|██████▍   | 13.1GB / 20.2GB, 1.57GB/s  [A
+Downloading bytes: ██████▊   | 13.8GB, 1.67GB/s  [A
+Reconstructing (incomplete total...):  78%|███████▊  | 15.8GB / 20.2GB, 1.72GB/s  [A
+Downloading bytes: ████████  | 16.3GB, 1.87GB/s  [A
+Reconstructing (incomplete total...):  92%|█████████▏| 18.6GB / 20.2GB, 2.01GB/s  [A
+Downloading bytes: █████████▍| 19.1GB, 2.06GB/s  [AFetching 15 files: 100%|██████████| 15/15 [00:14<00:00,  1.01it/s]
+
+Downloading bytes: ██████████| 19.4GB, 2.25GB/s  [A
+Download complete: ██████████| 19.4GB, 2.25GB/s  [A
+Reconstruction complete: 100%|██████████| 20.2GB / 20.2GB, 2.20GB/s               [ADownload complete: ██████████| 19.4GB, 2.25GB/s  
+Reconstruction complete: 100%|██████████| 20.2GB / 20.2GB, 2.20GB/s  
++ python3 /genui/tools/vllm_session.py --spec /genui/train/spike/vllm_base_session.json --out-dir /mnt/halo/runs/spike/vllm_base_1 --image vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc --set MODEL_DIR=/mnt/halo/models/Inkling-2-Mini-fcd43a42 --set MERGED_DIR=/mnt/halo/merged/sft_toy --set GENUI=/genui --set OUT=/mnt/halo/runs/spike/vllm_base_1
+{
+ "image": "vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc",
+ "servers": [
+  {
+   "label": "base_prefix_caching_on",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_1/vllm_0_inkling-2-mini.log",
+   "phases": {},
+   "error": "RuntimeError: vllm exited with 1 before becoming healthy"
+  },
+  {
+   "label": "base_prefix_caching_off",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--no-enable-prefix-caching"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_1/vllm_1_inkling-2-mini.log",
+   "phases": {},
+   "error": "RuntimeError: vllm exited with 1 before becoming healthy"
+  },
+  {
+   "label": "base_dspark",
+   "cmd": [
+    "vllm",
+    "serve",
+    "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+    "--served-model-name",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--reasoning-parser",
+    "inkling",
+    "--tool-call-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "65536",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--seed",
+    "0",
+    "--enable-prefix-caching",
+    "--speculative-config",
+    "{\"method\": \"dspark\", \"num_speculative_tokens\": 7, \"draft_sample_method\": \"probabilistic\"}"
+   ],
+   "log": "/mnt/halo/runs/spike/vllm_base_1/vllm_2_inkling-2-mini.log",
+   "phases": {},
+   "error": "RuntimeError: vllm exited with 1 before becoming healthy"
+  }
+ ]
+}
++ rc=0
++ mkdir -p /outputs/vllm_base_1
++ cp -r /mnt/halo/runs/spike/vllm_base_1/. /outputs/vllm_base_1/
++ echo '[genui] copied to /outputs/vllm_base_1 rc=0'
++ exit 0
+[genui] copied to /outputs/vllm_base_1 rc=0
+Hint: Stream ended. Run `hf jobs inspect 6b15ada4dccc34da945a8cb8` to check the final status (e.g. COMPLETED or ERROR).

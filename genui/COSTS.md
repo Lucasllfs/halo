@@ -45,3 +45,39 @@ Private dataset `Lucasllfs/inkling-ui-data` (202 MB): storage only, no compute.
 ### Session total
 
 US$ 26.52 in API spend (Nebius 17.05 + OpenRouter 9.47). No GPU time.
+
+## Session S1 (06 Dec 2026): Inkling 2 Mini spike and sampling
+
+GPU ran on Hugging Face Jobs (account `Lucasllfs`), since Modal refused GPU functions until a payment method is accepted. Hours are each job's started-to-finished time from the Jobs API, priced at the flavor's list price from `hf jobs hardware` on 06 Dec (h200 US$ 5.00/h, rtx-pro-6000 US$ 2.75/h, cpu-upgrade US$ 0.03/h, cpu-basic US$ 0.01/h): `python genui/tools/hfjobs_costs.py --since 2026-12-06 --end 6b15b79bdccc34da945aba05=2026-12-06T19:44:45+00:00 > genui/spike/hfjobs_costs.json`. The cancelled job has no end time in the API; its end is the last line of its log (`genui/spike/hfjobs/samp_full_1.log`). List price is an estimate; the HF billing page is the invoice.
+
+| Job | Flavor | Purpose | Status | Hours | US$ (list) |
+|---|---|---|---|---|---|
+| `python-3-12-slim-ea9bfc4c` (`6b15abfa`) | cpu-basic | HF Jobs access check | COMPLETED | 0.0000 | 0.0000 |
+| `genui-probe-vllm-image` (`6b15ace7`) | cpu-basic | vLLM image probe | COMPLETED | 0.0015 | 0.0000 |
+| `genui-vllm_base_1` (`6b15ada4`) | h200 | vLLM base on H200 (fails: Blackwell-only kernels) | COMPLETED | 0.0400 | 0.2002 |
+| `genui-halo_spike_1` (`6b15ada2`) | h200 | SFT toy + merge tests + HF log-probs | COMPLETED | 0.1338 | 0.6690 |
+| `genui-arch-probe` (`6b15ae9a`) | cpu-upgrade | CUDA arch probe of the vLLM images | COMPLETED | 0.0051 | 0.0002 |
+| `genui-arch-probe` (`6b15ae98`) | cpu-upgrade | CUDA arch probe of the vLLM images | COMPLETED | 0.0088 | 0.0003 |
+| `genui-src-probe` (`6b15af10`) | cpu-upgrade | vLLM model source probe | COMPLETED | 0.0031 | 0.0001 |
+| `genui-vllm_base_rtx6000_1` (`6b15af7e`) | rtx-pro-6000 | vLLM base: smoke, TTFT, throughput, DSpark | COMPLETED | 0.2918 | 0.8025 |
+| `genui-halo_pref_2` (`6b15b010`) | h200 | DPO + offline GRPO toy runs | COMPLETED | 0.0505 | 0.2523 |
+| `genui-vllm_merged_rtx6000_1` (`6b15b1c9`) | rtx-pro-6000 | vLLM merged: smoke + log-probs | COMPLETED | 0.1301 | 0.3578 |
+| `genui-samp_pilot_1` (`6b15b374`) | rtx-pro-6000 | sampling pilot (50 per set) | COMPLETED | 0.2699 | 0.7422 |
+| `genui-samp_full_1` (`6b15b79b`) | rtx-pro-6000 | sampling at concurrency 160, cancelled (KV cache full) | CANCELED | 0.2519 | 0.6927 |
+| `genui-samp_full_1` (`6b15bb02`) | rtx-pro-6000 | sampling, full run | COMPLETED | 2.5053 | 6.8895 |
+
+By flavor: rtx-pro-6000 3.4490 h, US$ 9.4847; h200 0.2243 h, US$ 1.1215; CPU 0.0185 h, US$ 0.0006.
+
+Sampling (pilot + cancelled + full run): 3.0271 h of RTX PRO 6000, US$ 8.3244, against a cap of 3 h of H200 (US$ 15.00).
+
+### Modal
+
+CPU and memory only (model download to the Volume, name checks, dataset bake checks): US$ 0.1155 over 10 app runs, from `modal billing report --for today --json` (`genui/spike/modal_billing_2026-12-06.json`). Volume storage is not in that report.
+
+### HuggingFace storage
+
+Private bucket `hf://buckets/Lucasllfs/genui-runs` (job outputs: logs, samples and the toy SFT adapter; the merged checkpoint stayed on the job disk): storage only.
+
+### Session total
+
+US$ 10.72 at list price: HF Jobs 10.6067 + Modal 0.1155. No API spend: every sample came from the base model served on our own GPU.

@@ -86,6 +86,7 @@ def verify_names() -> dict:
     import re
 
     import merge_attn_lora as mal
+
     from halo.trainers.grpo.rollout.adapter_sync import _build_hub_respeller
 
     model = build_meta_model()

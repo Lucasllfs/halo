@@ -1,0 +1,4 @@
+$ /usr/bin/python /genui/tools/merge_attn_lora.py verify --base /mnt/halo/models/Inkling-2-Mini-fcd43a42 --adapter /mnt/halo/runs/spike/sft_toy/checkpoint-20 --merged /mnt/halo/merged/sft_toy --name-map /mnt/halo/runs/spike/attn_name_map.json
+{"ok": true, "identical_tensors": 1178, "folded_tensors": 120, "identical_files": 13, "problems": []}
+
+[genui] exit=0 wall_s=39.3

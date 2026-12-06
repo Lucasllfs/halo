@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from vllm_session import PORT, tee_output, wait_healthy, vllm_command  # noqa: E402
+from vllm_session import PORT, tee_output, vllm_command, wait_healthy  # noqa: E402
 
 SAMPLER = HERE.parent / "data" / "sample_responses.py"
 

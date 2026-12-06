@@ -1,0 +1,84 @@
+✓ Initialized. View run at 
+https://modal.com/apps/lucas-limalfss/main/ap-cgNNGcng10ujT96SqzPRZA
+Building image im-9eVzzXJxHhf2pAUvJlGR8z
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install 'huggingface_hub[hf_xet]==2.6.0'
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting huggingface_hub==2.6.0 (from huggingface_hub[hf_xet]==2.6.0)
+  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in ./usr/local/lib/python3.12/site-packages (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0) (26.3)
+Collecting pyyaml>=5.1 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->huggingface_hub==2.6.0->huggingface_hub[hf_xet]==2.6.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 852.7 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 806.6 MB/s  0:00:00
+Downloading httpx2-2.18.0-py3-none-any.whl (99 kB)
+Downloading httpcore2-2.18.0-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 876.1 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, truststore, tqdm, pyyaml, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+
+Successfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.0 httpx2-2.18.0 huggingface_hub-2.6.0 idna-3.21 pyyaml-6.0.4 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.23s
+
+Built image im-9eVzzXJxHhf2pAUvJlGR8z in 4.26s
+
+
+✓ Created objects.
+├── ✓ Uploaded /Users/lucas/Downloads/post-training 
+│   Competition/halo-private/genui/train/modal_halo.py
+└── ✓ Created Function download_model.
+
+[1AFetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 15 files:   7%|▋         | 1/15 [00:00<00:02,  5.80it/s]
+[1AFetching 15 files:  33%|███▎      | 5/15 [00:00<00:00, 20.02it/s]
+[1AFetching 15 files:  60%|██████    | 9/15 [00:00<00:00, 26.75it/s]
+[1AFetching 15 files:  80%|████████  | 12/15 [00:01<00:00, 10.02it/s]
+[1AFetching 15 files:  87%|████████▋ | 13/15 [00:19<00:00, 10.02it/s]
+[1AFetching 15 files:  93%|█████████▎| 14/15 [02:03<00:16, 16.07s/it]
+[1AFetching 15 files: 100%|██████████| 15/15 [02:06<00:00, 13.97s/it]
+[1AFetching 15 files: 100%|██████████| 15/15 [02:06<00:00,  8.43s/it]
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/lucas-limalfss/main/ap-cgNNGcng10ujT96SqzPRZA

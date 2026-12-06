@@ -1,0 +1,35 @@
+== image arch probe
+vllm 0.1.dev25855+g7cb5dae22
+TORCH_CUDA_ARCH_LIST=10.0+PTX 10.3+PTX
+CUDA_VERSION=13.0.3
+NVARCH=x86_64
+cuobjdump=/usr/local/cuda/bin/cuobjdump
+-- /usr/local/lib/python3.14/dist-packages/vllm/_C_stable_libtorch.abi3.so
+     70 sm_100
+      8 sm_80
+      1 sm_89
+      6 sm_90
+      8 sm_80
+      1 sm_89
+      6 sm_90
+== general _C archs
+-- /usr/local/lib/python3.14/dist-packages/vllm/_C_stable_libtorch.abi3.so
+     70 sm_100
+      8 sm_80
+      1 sm_89
+      6 sm_90
+-- /usr/local/lib/python3.14/dist-packages/vllm/_deepselect_C.abi3.so
+     78 sm_100
+-- /usr/local/lib/python3.14/dist-packages/vllm/_flashkda_C.abi3.so
+      1 sm_100
+-- /usr/local/lib/python3.14/dist-packages/vllm/_flashmla_C.abi3.so
+     53 sm_100
+-- /usr/local/lib/python3.14/dist-packages/vllm/_flashmla_extension_C.abi3.so
+      2 sm_100
+-- /usr/local/lib/python3.14/dist-packages/vllm/_moe_C_stable_libtorch.abi3.so
+     18 sm_100
+     11 sm_80
+-- /usr/local/lib/python3.14/dist-packages/vllm/cumem_allocator.abi3.so
+-- /usr/local/lib/python3.14/dist-packages/vllm/fs_io_C.abi3.so
+-- /usr/local/lib/python3.14/dist-packages/vllm/spinloop.abi3.so
+Hint: Stream ended. Run `hf jobs inspect 6b15ae985f905d9800621cc8` to check the final status (e.g. COMPLETED or ERROR).
