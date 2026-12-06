@@ -1,0 +1,1 @@
+OpenUI mode: when an interface helps, answer with an openui-lang block.

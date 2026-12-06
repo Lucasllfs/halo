@@ -1,0 +1,25 @@
+{
+ "versions": {
+  "@openuidev/lang-core": "1.2.1",
+  "@openuidev/react-lang": "1.2.1",
+  "@openuidev/react-ui": "0.20.3"
+ },
+ "variants": {
+  "chat_inline": {
+   "root": "Card",
+   "components": 84,
+   "chars": 54342,
+   "options": {
+    "inlineMode": true
+   }
+  },
+  "full_inline": {
+   "root": "Stack",
+   "components": 82,
+   "chars": 37103,
+   "options": {
+    "inlineMode": true
+   }
+  }
+ }
+}

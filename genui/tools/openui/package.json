@@ -1,0 +1,18 @@
+{
+  "name": "genui-openui-tools",
+  "private": true,
+  "type": "module",
+  "description": "Pinned OpenUI packages: frozen system prompt, library JSON schema and the bundled validator.",
+  "dependencies": {
+    "@openuidev/lang-core": "1.2.1",
+    "@openuidev/react-headless": "0.20.3",
+    "@openuidev/react-lang": "1.2.1",
+    "@openuidev/react-ui": "0.20.3",
+    "esbuild": "0.25.11",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tsx": "4.20.6",
+    "zod": "4.1.12",
+    "zustand": "4.5.7"
+  }
+}
