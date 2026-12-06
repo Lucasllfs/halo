@@ -11,6 +11,7 @@ FAMILIES_PATH = Path(__file__).resolve().parent.parent / "data" / "families.yaml
 NUM_RE = re.compile(r"(?<!\d)(?<!\d[.,])[-+−]?\d[\d.,]*\d|(?<!\d)(?<!\d[.,])[-+−]?\d")
 WORD_RE = re.compile(r"[A-Z][A-Za-z0-9&'.-]+|[a-z]*\d[a-z]+")
 YEAR_RANGE = (1900, 2100)
+SINGLE_COMMA = re.compile(r"\d+,\d+")
 NUMBER_FORMS = re.compile(r"\d{1,3}(,\d{3})+(\.\d+)?|\d{1,3}(\.\d{3})+(,\d+)?|\d+([.,]\d+)?")
 
 
@@ -56,9 +57,16 @@ def _split_token(tok):
     return [p for p in tok.split(",") if p]
 
 
-def _numbers_in(text):
-    """List of readings per numeric token: [[(value, decimals), ...], ...]."""
-    toks = [p for m in NUM_RE.finditer(str(text)) for p in _split_token(m.group(0))]
+def _numbers_in(text, csv_cells=False):
+    """List of readings per numeric token: [[(value, decimals), ...], ...]. With csv_cells (source text), a token
+    like '21,6705' also yields its two comma-separated cells after its decimal-comma reading: in a pasted CSV
+    line '2026-10-21,6705' the comma separates fields."""
+    toks = []
+    for m in NUM_RE.finditer(str(text)):
+        parts = _split_token(m.group(0))
+        toks += parts
+        if csv_cells and len(parts) == 1 and SINGLE_COMMA.fullmatch(m.group(0).replace("−", "-").lstrip("+-")):
+            toks += m.group(0).split(",")
     return [r for r in (_parse_number(t) for t in toks) if r]
 
 
@@ -106,7 +114,7 @@ def _column_aggregates(obj, out):
 
 def _text_table_aggregates(text, out):
     """Column sums, means and ranges of pasted tables: runs of lines holding numbers, columns aligned from the right."""
-    rows = [[reads[0][0] for reads in _numbers_in(line)] for line in str(text).splitlines()]
+    rows = [[reads[0][0] for reads in _numbers_in(line, csv_cells=True)] for line in str(text).splitlines()]
     run = []
     for row in rows + [[]]:
         if row:
@@ -129,9 +137,9 @@ def source_numbers(scenario):
             if isinstance(v, (int, float)):
                 direct.append(float(v))
             else:
-                direct.extend(x for reads in _numbers_in(v) for x, _ in reads)
+                direct.extend(x for reads in _numbers_in(v, csv_cells=True) for x, _ in reads)
     for field in ("user_request", "today"):
-        direct.extend(x for reads in _numbers_in(scenario.get(field, "")) for x, _ in reads)
+        direct.extend(x for reads in _numbers_in(scenario.get(field, ""), csv_cells=True) for x, _ in reads)
     derived = []
     for content in _tool_payloads(scenario):
         _column_aggregates(content, derived)
@@ -201,11 +209,23 @@ def _fact_atoms(fact):
     return nums, words
 
 
+def _number_shown(v, d, ui_vals):
+    """A fact number appears in the UI as-is, rounded, or rescaled to another unit (%, k, M, B)."""
+    for scale in (1, 100, 0.01, 0.001, 1e-6, 1e-9):
+        target = v * scale
+        for u, du in ui_vals:
+            dec = du if scale != 1 else min(d, du)
+            if abs(target - u) <= max(0.5 * 10 ** (-dec), abs(target) * 0.005):
+                return True
+    return False
+
+
 def fact_coverage(verdict, scenario, atom_share=0.75):
     """Share of required_facts covered: a fact counts when >= atom_share of its atoms (numbers, with
-    rounding tolerance, and capitalized names) appear in the UI or its prose. Tool families only."""
+    rounding and unit-scale tolerance, and capitalized names) appear in the UI or its prose. Tool families,
+    and any item whose facts are written as checkable atoms (facts_checkable, the programmatic eval)."""
     facts = scenario.get("required_facts") or []
-    if not facts or scenario.get("group") != "tool":
+    if not facts or not (scenario.get("group") == "tool" or scenario.get("facts_checkable")):
         return None
     ui_vals = [r for reads in _ui_numbers(verdict) for r in reads]
     ui_vals += [r for reads in _numbers_in(verdict.get("prose", "")) for r in reads]
@@ -219,7 +239,7 @@ def fact_coverage(verdict, scenario, atom_share=0.75):
             continue
         hits = sum(1 for w in words if w in hay)
         for reads in nums:
-            if any(abs(v - u) <= max(0.5 * 10 ** (-min(d, du)), abs(v) * 0.005) for v, d in reads for u, du in ui_vals):
+            if any(_number_shown(v, d, ui_vals) for v, d in reads):
                 hits += 1
         covered += hits / atoms >= atom_share
     return covered / len(facts)

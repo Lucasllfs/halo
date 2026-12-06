@@ -12,17 +12,17 @@ DEFAULT_SCHEMA = HERE.parent.parent / "prompt" / "openui_library_schema.json"
 
 
 def find_node() -> str:
-    """Node from $NODE_BIN, then PATH, then the nodejs-wheel-binaries package."""
+    """Node from $NODE_BIN, then the pinned nodejs-wheel-binaries package when installed, then PATH."""
     if os.environ.get("NODE_BIN"):
         return os.environ["NODE_BIN"]
-    found = shutil.which("node")
-    if found:
-        return found
     try:
         from nodejs_wheel import executable  # noqa: PLC0415  (optional pip-installed Node)
-    except ImportError as exc:
-        raise RuntimeError("No Node.js found: install Node 18+ or `pip install nodejs-wheel-binaries`.") from exc
-    return str(executable.ROOT_DIR / "bin" / "node")
+    except ImportError:
+        found = shutil.which("node")
+        if found:
+            return found
+        raise RuntimeError("No Node.js found: install Node 18+ or `pip install nodejs-wheel-binaries`.") from None
+    return str(Path(executable.ROOT_DIR) / "bin" / "node")
 
 
 def validate_many(texts, schema=DEFAULT_SCHEMA, root="Card", timeout=600, program=False, bases=None):

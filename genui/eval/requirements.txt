@@ -1,0 +1,9 @@
+# Pinned dependencies of the eval (run_eval.sh and run_general.sh install them with pip --target into genui/eval/.deps).
+httpx==0.29.0
+pyyaml==6.0.4
+nodejs-wheel-binaries==24.19.0
+huggingface_hub==0.36.0
+pyarrow==26.0.1
+langdetect==1.0.9
+nltk==3.10.4
+immutabledict==4.3.1
