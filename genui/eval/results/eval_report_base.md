@@ -41,3 +41,33 @@
 | completion_tokens_mean | 789 | 678 | 292 | 198 |
 | api_errors | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
 
+## base_v2: UI eval, seeds [0, 1, 2] (mean ± sd across seeds)
+
+| Metric | teacher_v2 |
+|---|---|
+| UI Score (all items) | 0.895 ± 0.012 |
+| UI Score without component fit | 0.910 ± 0.008 |
+| UI Score, seen families | 0.889 ± 0.011 |
+| UI Score, reserved families | 0.914 ± 0.020 |
+| Mode conformity (protocol) | 0.941 ± 0.011 |
+| UI items answered with UI | 0.937 ± 0.012 |
+| Text items answered as text | 1.000 ± 0.000 |
+| OpenUI in any answer | 0.880 ± 0.011 |
+| Given UI: n | 349 |
+| Given UI: quality | 0.948 ± 0.008 |
+| Given UI: valid | 0.980 ± 0.005 |
+| Given UI: strict valid | 0.946 ± 0.011 |
+| Given UI: numeric fidelity | 0.982 ± 0.004 |
+| Given UI: numeric fidelity, as-is only | 0.930 ± 0.002 |
+| Given UI: fact coverage | 0.969 ± 0.002 |
+| Given UI: component fit | 0.924 ± 0.015 |
+| Given UI: URL fidelity | 0.992 ± 0.014 |
+| Given UI: quality, seen | 0.955 ± 0.006 |
+| Given UI: quality, reserved | 0.930 ± 0.014 |
+| Called a tool instead of answering | 0.043 ± 0.012 |
+| Hit max_tokens | 0.001 ± 0.001 |
+| Prompt tokens, median | 37,611 |
+| Completion tokens, median | 859 |
+| Latency under load, s, median | 61.435 ± 5.515 |
+| API errors | 0.000 ± 0.000 |
+

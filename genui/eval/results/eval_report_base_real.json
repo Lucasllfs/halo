@@ -1,0 +1,1102 @@
+{
+ "base_real": {
+  "ui_seeds": [
+   0,
+   1,
+   2
+  ],
+  "general_seeds": [],
+  "ui": {
+   "none": {
+    "UI Score (all items)": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score without component fit": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score, seen families": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score, reserved families": null,
+    "Mode conformity (protocol)": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "UI items answered with UI": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Text items answered as text": null,
+    "OpenUI in any answer": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: n": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    },
+    "Given UI: quality": null,
+    "Given UI: valid": null,
+    "Given UI: strict valid": null,
+    "Given UI: numeric fidelity": null,
+    "Given UI: numeric fidelity, as-is only": null,
+    "Given UI: fact coverage": null,
+    "Given UI: component fit": null,
+    "Given UI: URL fidelity": null,
+    "Given UI: quality, seen": null,
+    "Given UI: quality, reserved": null,
+    "Called a tool instead of answering": {
+     "mean": 0.2822,
+     "sd": 0.0214,
+     "n_seeds": 3,
+     "values": [
+      0.3067,
+      0.2667,
+      0.2733
+     ]
+    },
+    "Hit max_tokens": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Prompt tokens, median": {
+     "mean": 1963.5,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      1963.5,
+      1963.5,
+      1963.5
+     ]
+    },
+    "Completion tokens, median": {
+     "mean": 297.5,
+     "sd": 2.5,
+     "n_seeds": 3,
+     "values": [
+      297.5,
+      300.0,
+      295.0
+     ]
+    },
+    "Latency under load, s, median": {
+     "mean": 36.1683,
+     "sd": 31.4334,
+     "n_seeds": 3,
+     "values": [
+      72.16499999999999,
+      22.2,
+      14.14
+     ]
+    },
+    "API errors": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "trigger": {
+    "UI Score (all items)": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score without component fit": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score, seen families": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "UI Score, reserved families": null,
+    "Mode conformity (protocol)": {
+     "mean": 0.0378,
+     "sd": 0.0154,
+     "n_seeds": 3,
+     "values": [
+      0.02,
+      0.0467,
+      0.0467
+     ]
+    },
+    "UI items answered with UI": {
+     "mean": 0.0378,
+     "sd": 0.0154,
+     "n_seeds": 3,
+     "values": [
+      0.02,
+      0.0467,
+      0.0467
+     ]
+    },
+    "Text items answered as text": null,
+    "OpenUI in any answer": {
+     "mean": 0.0378,
+     "sd": 0.0154,
+     "n_seeds": 3,
+     "values": [
+      0.02,
+      0.0467,
+      0.0467
+     ]
+    },
+    "Given UI: n": {
+     "mean": 5.6667,
+     "sd": 2.3094,
+     "n_seeds": 3,
+     "values": [
+      3,
+      7,
+      7
+     ]
+    },
+    "Given UI: quality": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: valid": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: strict valid": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: numeric fidelity": null,
+    "Given UI: numeric fidelity, as-is only": null,
+    "Given UI: fact coverage": {
+     "mean": 0.6079,
+     "sd": 0.2426,
+     "n_seeds": 3,
+     "values": [
+      0.3333,
+      0.7929,
+      0.6976
+     ]
+    },
+    "Given UI: component fit": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: URL fidelity": null,
+    "Given UI: quality, seen": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Given UI: quality, reserved": null,
+    "Called a tool instead of answering": {
+     "mean": 0.2289,
+     "sd": 0.0342,
+     "n_seeds": 3,
+     "values": [
+      0.2667,
+      0.22,
+      0.2
+     ]
+    },
+    "Hit max_tokens": {
+     "mean": 0.0022,
+     "sd": 0.0039,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0067,
+      0.0
+     ]
+    },
+    "Prompt tokens, median": {
+     "mean": 1984.5,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      1984.5,
+      1984.5,
+      1984.5
+     ]
+    },
+    "Completion tokens, median": {
+     "mean": 311.5,
+     "sd": 7.8581,
+     "n_seeds": 3,
+     "values": [
+      303.0,
+      313.0,
+      318.5
+     ]
+    },
+    "Latency under load, s, median": {
+     "mean": 25.1383,
+     "sd": 11.6256,
+     "n_seeds": 3,
+     "values": [
+      37.894999999999996,
+      22.38,
+      15.14
+     ]
+    },
+    "API errors": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "official": {
+    "UI Score (all items)": {
+     "mean": 0.6065,
+     "sd": 0.0068,
+     "n_seeds": 3,
+     "values": [
+      0.6119,
+      0.6087,
+      0.5988
+     ]
+    },
+    "UI Score without component fit": {
+     "mean": 0.6181,
+     "sd": 0.0084,
+     "n_seeds": 3,
+     "values": [
+      0.6257,
+      0.6194,
+      0.6091
+     ]
+    },
+    "UI Score, seen families": {
+     "mean": 0.6065,
+     "sd": 0.0068,
+     "n_seeds": 3,
+     "values": [
+      0.6119,
+      0.6087,
+      0.5988
+     ]
+    },
+    "UI Score, reserved families": null,
+    "Mode conformity (protocol)": {
+     "mean": 0.6867,
+     "sd": 0.0177,
+     "n_seeds": 3,
+     "values": [
+      0.68,
+      0.6733,
+      0.7067
+     ]
+    },
+    "UI items answered with UI": {
+     "mean": 0.6867,
+     "sd": 0.0177,
+     "n_seeds": 3,
+     "values": [
+      0.68,
+      0.6733,
+      0.7067
+     ]
+    },
+    "Text items answered as text": null,
+    "OpenUI in any answer": {
+     "mean": 0.6867,
+     "sd": 0.0177,
+     "n_seeds": 3,
+     "values": [
+      0.68,
+      0.6733,
+      0.7067
+     ]
+    },
+    "Given UI: n": {
+     "mean": 103,
+     "sd": 2.6458,
+     "n_seeds": 3,
+     "values": [
+      102,
+      101,
+      106
+     ]
+    },
+    "Given UI: quality": {
+     "mean": 0.8838,
+     "sd": 0.0317,
+     "n_seeds": 3,
+     "values": [
+      0.8999,
+      0.9041,
+      0.8473
+     ]
+    },
+    "Given UI: valid": {
+     "mean": 0.9617,
+     "sd": 0.0322,
+     "n_seeds": 3,
+     "values": [
+      0.9804,
+      0.9802,
+      0.9245
+     ]
+    },
+    "Given UI: strict valid": {
+     "mean": 0.7807,
+     "sd": 0.0474,
+     "n_seeds": 3,
+     "values": [
+      0.8137,
+      0.802,
+      0.7264
+     ]
+    },
+    "Given UI: numeric fidelity": {
+     "mean": 0.996,
+     "sd": 0.0018,
+     "n_seeds": 3,
+     "values": [
+      0.9954,
+      0.9946,
+      0.998
+     ]
+    },
+    "Given UI: numeric fidelity, as-is only": {
+     "mean": 0.877,
+     "sd": 0.0158,
+     "n_seeds": 3,
+     "values": [
+      0.8704,
+      0.8656,
+      0.895
+     ]
+    },
+    "Given UI: fact coverage": {
+     "mean": 0.7666,
+     "sd": 0.012,
+     "n_seeds": 3,
+     "values": [
+      0.7776,
+      0.7683,
+      0.7538
+     ]
+    },
+    "Given UI: component fit": {
+     "mean": 0.8512,
+     "sd": 0.0093,
+     "n_seeds": 3,
+     "values": [
+      0.8431,
+      0.8614,
+      0.8491
+     ]
+    },
+    "Given UI: URL fidelity": {
+     "mean": 0.9949,
+     "sd": 0.0009,
+     "n_seeds": 3,
+     "values": [
+      0.9938,
+      0.9956,
+      0.9952
+     ]
+    },
+    "Given UI: quality, seen": {
+     "mean": 0.8838,
+     "sd": 0.0317,
+     "n_seeds": 3,
+     "values": [
+      0.8999,
+      0.9041,
+      0.8473
+     ]
+    },
+    "Given UI: quality, reserved": null,
+    "Called a tool instead of answering": {
+     "mean": 0.1267,
+     "sd": 0.0176,
+     "n_seeds": 3,
+     "values": [
+      0.14,
+      0.1333,
+      0.1067
+     ]
+    },
+    "Hit max_tokens": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Prompt tokens, median": {
+     "mean": 18626.5,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      18626.5,
+      18626.5,
+      18626.5
+     ]
+    },
+    "Completion tokens, median": {
+     "mean": 1073.3333,
+     "sd": 4.5369,
+     "n_seeds": 3,
+     "values": [
+      1077.5,
+      1074.0,
+      1068.5
+     ]
+    },
+    "Latency under load, s, median": {
+     "mean": 56.235,
+     "sd": 8.5118,
+     "n_seeds": 3,
+     "values": [
+      65.975,
+      50.225,
+      52.504999999999995
+     ]
+    },
+    "API errors": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "teacher": {
+    "UI Score (all items)": {
+     "mean": 0.6406,
+     "sd": 0.0156,
+     "n_seeds": 3,
+     "values": [
+      0.6272,
+      0.6577,
+      0.6368
+     ]
+    },
+    "UI Score without component fit": {
+     "mean": 0.6541,
+     "sd": 0.014,
+     "n_seeds": 3,
+     "values": [
+      0.6415,
+      0.6691,
+      0.6516
+     ]
+    },
+    "UI Score, seen families": {
+     "mean": 0.6406,
+     "sd": 0.0156,
+     "n_seeds": 3,
+     "values": [
+      0.6272,
+      0.6577,
+      0.6368
+     ]
+    },
+    "UI Score, reserved families": null,
+    "Mode conformity (protocol)": {
+     "mean": 0.7333,
+     "sd": 0.024,
+     "n_seeds": 3,
+     "values": [
+      0.7267,
+      0.76,
+      0.7133
+     ]
+    },
+    "UI items answered with UI": {
+     "mean": 0.7333,
+     "sd": 0.024,
+     "n_seeds": 3,
+     "values": [
+      0.7267,
+      0.76,
+      0.7133
+     ]
+    },
+    "Text items answered as text": null,
+    "OpenUI in any answer": {
+     "mean": 0.7333,
+     "sd": 0.024,
+     "n_seeds": 3,
+     "values": [
+      0.7267,
+      0.76,
+      0.7133
+     ]
+    },
+    "Given UI: n": {
+     "mean": 110,
+     "sd": 3.6056,
+     "n_seeds": 3,
+     "values": [
+      109,
+      114,
+      107
+     ]
+    },
+    "Given UI: quality": {
+     "mean": 0.8737,
+     "sd": 0.0165,
+     "n_seeds": 3,
+     "values": [
+      0.8631,
+      0.8654,
+      0.8927
+     ]
+    },
+    "Given UI: valid": {
+     "mean": 0.9488,
+     "sd": 0.0201,
+     "n_seeds": 3,
+     "values": [
+      0.9358,
+      0.9386,
+      0.972
+     ]
+    },
+    "Given UI: strict valid": {
+     "mean": 0.7577,
+     "sd": 0.0305,
+     "n_seeds": 3,
+     "values": [
+      0.7248,
+      0.7632,
+      0.785
+     ]
+    },
+    "Given UI: numeric fidelity": {
+     "mean": 0.9981,
+     "sd": 0.0019,
+     "n_seeds": 3,
+     "values": [
+      0.998,
+      0.9962,
+      1.0
+     ]
+    },
+    "Given UI: numeric fidelity, as-is only": {
+     "mean": 0.9416,
+     "sd": 0.0101,
+     "n_seeds": 3,
+     "values": [
+      0.9507,
+      0.9308,
+      0.9434
+     ]
+    },
+    "Given UI: fact coverage": {
+     "mean": 0.7819,
+     "sd": 0.0089,
+     "n_seeds": 3,
+     "values": [
+      0.7913,
+      0.781,
+      0.7735
+     ]
+    },
+    "Given UI: component fit": {
+     "mean": 0.8452,
+     "sd": 0.0147,
+     "n_seeds": 3,
+     "values": [
+      0.8303,
+      0.8596,
+      0.8458
+     ]
+    },
+    "Given UI: URL fidelity": {
+     "mean": 0.9964,
+     "sd": 0.0011,
+     "n_seeds": 3,
+     "values": [
+      0.9977,
+      0.9957,
+      0.9958
+     ]
+    },
+    "Given UI: quality, seen": {
+     "mean": 0.8737,
+     "sd": 0.0165,
+     "n_seeds": 3,
+     "values": [
+      0.8631,
+      0.8654,
+      0.8927
+     ]
+    },
+    "Given UI: quality, reserved": null,
+    "Called a tool instead of answering": {
+     "mean": 0.2044,
+     "sd": 0.0301,
+     "n_seeds": 3,
+     "values": [
+      0.2067,
+      0.1733,
+      0.2333
+     ]
+    },
+    "Hit max_tokens": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Prompt tokens, median": {
+     "mean": 18811.5,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      18811.5,
+      18811.5,
+      18811.5
+     ]
+    },
+    "Completion tokens, median": {
+     "mean": 1048.3333,
+     "sd": 73.1648,
+     "n_seeds": 3,
+     "values": [
+      1118.5,
+      1054.0,
+      972.5
+     ]
+    },
+    "Latency under load, s, median": {
+     "mean": 52.51,
+     "sd": 7.0434,
+     "n_seeds": 3,
+     "values": [
+      60.15,
+      51.105000000000004,
+      46.275000000000006
+     ]
+    },
+    "API errors": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "teacher_v2": {
+    "UI Score (all items)": {
+     "mean": 0.7138,
+     "sd": 0.0209,
+     "n_seeds": 3,
+     "values": [
+      0.7267,
+      0.6897,
+      0.725
+     ]
+    },
+    "UI Score without component fit": {
+     "mean": 0.7171,
+     "sd": 0.0188,
+     "n_seeds": 3,
+     "values": [
+      0.729,
+      0.6954,
+      0.7268
+     ]
+    },
+    "UI Score, seen families": {
+     "mean": 0.7138,
+     "sd": 0.0209,
+     "n_seeds": 3,
+     "values": [
+      0.7267,
+      0.6897,
+      0.725
+     ]
+    },
+    "UI Score, reserved families": null,
+    "Mode conformity (protocol)": {
+     "mean": 0.7689,
+     "sd": 0.0253,
+     "n_seeds": 3,
+     "values": [
+      0.7867,
+      0.74,
+      0.78
+     ]
+    },
+    "UI items answered with UI": {
+     "mean": 0.7689,
+     "sd": 0.0253,
+     "n_seeds": 3,
+     "values": [
+      0.7867,
+      0.74,
+      0.78
+     ]
+    },
+    "Text items answered as text": null,
+    "OpenUI in any answer": {
+     "mean": 0.7689,
+     "sd": 0.0253,
+     "n_seeds": 3,
+     "values": [
+      0.7867,
+      0.74,
+      0.78
+     ]
+    },
+    "Given UI: n": {
+     "mean": 115.3333,
+     "sd": 3.7859,
+     "n_seeds": 3,
+     "values": [
+      118,
+      111,
+      117
+     ]
+    },
+    "Given UI: quality": {
+     "mean": 0.9284,
+     "sd": 0.0043,
+     "n_seeds": 3,
+     "values": [
+      0.9237,
+      0.9321,
+      0.9295
+     ]
+    },
+    "Given UI: valid": {
+     "mean": 0.9798,
+     "sd": 0.0046,
+     "n_seeds": 3,
+     "values": [
+      0.9746,
+      0.982,
+      0.9829
+     ]
+    },
+    "Given UI: strict valid": {
+     "mean": 0.9422,
+     "sd": 0.0094,
+     "n_seeds": 3,
+     "values": [
+      0.9492,
+      0.9459,
+      0.9316
+     ]
+    },
+    "Given UI: numeric fidelity": {
+     "mean": 0.9932,
+     "sd": 0.0041,
+     "n_seeds": 3,
+     "values": [
+      0.996,
+      0.995,
+      0.9885
+     ]
+    },
+    "Given UI: numeric fidelity, as-is only": {
+     "mean": 0.9455,
+     "sd": 0.0106,
+     "n_seeds": 3,
+     "values": [
+      0.9363,
+      0.943,
+      0.9571
+     ]
+    },
+    "Given UI: fact coverage": {
+     "mean": 0.8276,
+     "sd": 0.0119,
+     "n_seeds": 3,
+     "values": [
+      0.8201,
+      0.8414,
+      0.8214
+     ]
+    },
+    "Given UI: component fit": {
+     "mean": 0.929,
+     "sd": 0.009,
+     "n_seeds": 3,
+     "values": [
+      0.9364,
+      0.9189,
+      0.9316
+     ]
+    },
+    "Given UI: URL fidelity": {
+     "mean": 0.9978,
+     "sd": 0.0009,
+     "n_seeds": 3,
+     "values": [
+      0.9988,
+      0.9977,
+      0.997
+     ]
+    },
+    "Given UI: quality, seen": {
+     "mean": 0.9284,
+     "sd": 0.0043,
+     "n_seeds": 3,
+     "values": [
+      0.9237,
+      0.9321,
+      0.9295
+     ]
+    },
+    "Given UI: quality, reserved": null,
+    "Called a tool instead of answering": {
+     "mean": 0.1578,
+     "sd": 0.0277,
+     "n_seeds": 3,
+     "values": [
+      0.1267,
+      0.18,
+      0.1667
+     ]
+    },
+    "Hit max_tokens": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "Prompt tokens, median": {
+     "mean": 39143.5,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      39143.5,
+      39143.5,
+      39143.5
+     ]
+    },
+    "Completion tokens, median": {
+     "mean": 1126.1667,
+     "sd": 11.5902,
+     "n_seeds": 3,
+     "values": [
+      1139.5,
+      1118.5,
+      1120.5
+     ]
+    },
+    "Latency under load, s, median": {
+     "mean": 71.1783,
+     "sd": 4.6351,
+     "n_seeds": 3,
+     "values": [
+      76.525,
+      68.29499999999999,
+      68.715
+     ]
+    },
+    "API errors": {
+     "mean": 0,
+     "sd": 0.0,
+     "n_seeds": 3,
+     "values": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "general": {},
+  "timings": {
+   "0": {
+    "none": {
+     "requests": 150,
+     "wall_s": 209.6
+    },
+    "trigger": {
+     "requests": 150,
+     "wall_s": 126.2
+    },
+    "official": {
+     "requests": 150,
+     "wall_s": 165.6
+    },
+    "teacher": {
+     "requests": 150,
+     "wall_s": 154.8
+    },
+    "teacher_v2": {
+     "requests": 150,
+     "wall_s": 196.4
+    },
+    "scoring_s": 3.1
+   },
+   "1": {
+    "none": {
+     "requests": 150,
+     "wall_s": 72.0
+    },
+    "trigger": {
+     "requests": 150,
+     "wall_s": 119.8
+    },
+    "official": {
+     "requests": 150,
+     "wall_s": 134.6
+    },
+    "teacher": {
+     "requests": 150,
+     "wall_s": 128.6
+    },
+    "teacher_v2": {
+     "requests": 150,
+     "wall_s": 173.3
+    },
+    "scoring_s": 3.2
+   },
+   "2": {
+    "none": {
+     "requests": 150,
+     "wall_s": 47.3
+    },
+    "trigger": {
+     "requests": 150,
+     "wall_s": 46.3
+    },
+    "official": {
+     "requests": 150,
+     "wall_s": 140.4
+    },
+    "teacher": {
+     "requests": 150,
+     "wall_s": 124.7
+    },
+    "teacher_v2": {
+     "requests": 150,
+     "wall_s": 172.9
+    },
+    "scoring_s": 2.9
+   }
+  },
+  "general_timings": {}
+ }
+}

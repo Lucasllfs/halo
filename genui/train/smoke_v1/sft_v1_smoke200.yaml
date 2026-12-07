@@ -1,0 +1,46 @@
+# S3 follow-up to the smoke test: 200 steps instead of 20, same config otherwise, to tell a format bug from
+# too little training (at 20 steps no new UI passed the validator). Base: 20 steps of the S1 toy config (train/spike/sft_toy.yaml) on the v1 train file.
+# Not a real run. Differences from S1: the v1 data, no test split, and train_on_last_assistant_only, so that history
+# turns (tool calls and earlier answers, which carry no reasoning) are context and only the final turn trains.
+model_name_or_path: /mnt/halo/models/Inkling-2-Mini-fcd43a42
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- /mnt/halo/data/sft_v1/train.jsonl
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+train_on_last_assistant_only: true
+dataset_num_proc: 8
+
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 2.0e-04
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 2
+max_steps: 200
+seed: 42
+
+output_dir: /mnt/halo/runs/sft_v1_smoke200
+save_strategy: steps
+save_steps: 200
+save_only_model: true
+save_total_limit: 1
+eval_strategy: "no"
+logging_steps: 5
+include_num_input_tokens_seen: all
+report_to: none

@@ -1,0 +1,297 @@
+{
+ "label": "base_real",
+ "seed": 2,
+ "model": "inkling-2-mini",
+ "server": "http://localhost:8000/v1",
+ "generator": "eval-items-v3",
+ "n_items": 150,
+ "n_seen": 150,
+ "n_reserved": 0,
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "reasoning_effort": "low",
+  "max_tokens": 8192
+ },
+ "timings": {
+  "none": {
+   "requests": 150,
+   "wall_s": 47.3
+  },
+  "trigger": {
+   "requests": 150,
+   "wall_s": 46.3
+  },
+  "official": {
+   "requests": 150,
+   "wall_s": 140.4
+  },
+  "teacher": {
+   "requests": 150,
+   "wall_s": 124.7
+  },
+  "teacher_v2": {
+   "requests": 150,
+   "wall_s": 172.9
+  },
+  "scoring_s": 2.9
+ },
+ "ttft_probe": {},
+ "configs": {
+  "none": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.0,
+   "ui_score_ci95": [
+    0.0,
+    0.0
+   ],
+   "ui_score_no_fit": 0.0,
+   "ui_score_seen": 0.0,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.0,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 1.0,
+   "mode_ui_items_answered_ui": 0.0,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.0,
+   "called_tool_rate": 0.2733,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 0,
+    "quality": null,
+    "valid": null,
+    "strict_valid": null,
+    "fidelity": null,
+    "fidelity_strict": null,
+    "coverage": null,
+    "component_fit": null,
+    "url_fidelity": null
+   },
+   "given_ui_seen": null,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 1783.1267,
+    "prompt_median": 1963.5,
+    "completion_mean": 298.62,
+    "completion_median": 295.0,
+    "reasoning_median": 30.5,
+    "latency_median_s": 14.14
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.0,
+    "local_places": 0.0,
+    "news_feed": 0.0,
+    "product_search": 0.0,
+    "web_search": 0.0
+   }
+  },
+  "trigger": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.0,
+   "ui_score_ci95": [
+    0.0,
+    0.0
+   ],
+   "ui_score_no_fit": 0.0,
+   "ui_score_seen": 0.0,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.0,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 0.0467,
+   "mode_ui_items_answered_ui": 0.0467,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.0467,
+   "called_tool_rate": 0.2,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 7,
+    "quality": 0.0,
+    "valid": 0.0,
+    "strict_valid": 0.0,
+    "fidelity": null,
+    "fidelity_strict": null,
+    "coverage": 0.6976,
+    "component_fit": 0.0,
+    "url_fidelity": null
+   },
+   "given_ui_seen": 0.0,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 1804.1267,
+    "prompt_median": 1984.5,
+    "completion_mean": 329.4067,
+    "completion_median": 318.5,
+    "reasoning_median": 44.0,
+    "latency_median_s": 15.14
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.0,
+    "local_places": 0.0,
+    "news_feed": 0.0,
+    "product_search": 0.0,
+    "web_search": 0.0
+   }
+  },
+  "official": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.5988,
+   "ui_score_ci95": [
+    0.5281,
+    0.6702
+   ],
+   "ui_score_no_fit": 0.6091,
+   "ui_score_seen": 0.5988,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.5988,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 0.7067,
+   "mode_ui_items_answered_ui": 0.7067,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.7067,
+   "called_tool_rate": 0.1067,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 106,
+    "quality": 0.8473,
+    "valid": 0.9245,
+    "strict_valid": 0.7264,
+    "fidelity": 0.998,
+    "fidelity_strict": 0.895,
+    "coverage": 0.7538,
+    "component_fit": 0.8491,
+    "url_fidelity": 0.9952
+   },
+   "given_ui_seen": 0.8473,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 18446.1267,
+    "prompt_median": 18626.5,
+    "completion_mean": 971.06,
+    "completion_median": 1068.5,
+    "reasoning_median": 37.5,
+    "latency_median_s": 52.504999999999995
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.8305,
+    "local_places": 0.8307,
+    "news_feed": 0.7494,
+    "product_search": 0.6971,
+    "web_search": 0.2089
+   }
+  },
+  "teacher": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.6368,
+   "ui_score_ci95": [
+    0.5702,
+    0.7073
+   ],
+   "ui_score_no_fit": 0.6516,
+   "ui_score_seen": 0.6368,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.6368,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 0.7133,
+   "mode_ui_items_answered_ui": 0.7133,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.7133,
+   "called_tool_rate": 0.2333,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 107,
+    "quality": 0.8927,
+    "valid": 0.972,
+    "strict_valid": 0.785,
+    "fidelity": 1.0,
+    "fidelity_strict": 0.9434,
+    "coverage": 0.7735,
+    "component_fit": 0.8458,
+    "url_fidelity": 0.9958
+   },
+   "given_ui_seen": 0.8927,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 18631.1267,
+    "prompt_median": 18811.5,
+    "completion_mean": 866.3733,
+    "completion_median": 972.5,
+    "reasoning_median": 38.0,
+    "latency_median_s": 46.275000000000006
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.8764,
+    "local_places": 0.7309,
+    "news_feed": 0.6714,
+    "product_search": 0.7229,
+    "web_search": 0.3949
+   }
+  },
+  "teacher_v2": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.725,
+   "ui_score_ci95": [
+    0.6605,
+    0.7878
+   ],
+   "ui_score_no_fit": 0.7268,
+   "ui_score_seen": 0.725,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.725,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 0.78,
+   "mode_ui_items_answered_ui": 0.78,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.78,
+   "called_tool_rate": 0.1667,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 117,
+    "quality": 0.9295,
+    "valid": 0.9829,
+    "strict_valid": 0.9316,
+    "fidelity": 0.9885,
+    "fidelity_strict": 0.9571,
+    "coverage": 0.8214,
+    "component_fit": 0.9316,
+    "url_fidelity": 0.997
+   },
+   "given_ui_seen": 0.9295,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 38963.1267,
+    "prompt_median": 39143.5,
+    "completion_mean": 976.4533,
+    "completion_median": 1120.5,
+    "reasoning_median": 32.0,
+    "latency_median_s": 68.715
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.9662,
+    "local_places": 0.7535,
+    "news_feed": 0.7698,
+    "product_search": 0.834,
+    "web_search": 0.4947
+   }
+  }
+ }
+}

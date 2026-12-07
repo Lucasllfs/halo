@@ -1,0 +1,482 @@
+{
+ "requests": 25,
+ "groups": {
+  "chat_high": {
+   "n": 6,
+   "with_reasoning": 6,
+   "reasoning_chars": [
+    947,
+    1068,
+    1082,
+    2630,
+    997,
+    3495
+   ],
+   "target_reasoning_chars": [
+    1117,
+    777,
+    1133,
+    2979,
+    5096,
+    2161
+   ],
+   "with_ui_code": 0,
+   "valid_ui": 0,
+   "tool_call": 0,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  },
+  "chat_low": {
+   "n": 3,
+   "with_reasoning": 3,
+   "reasoning_chars": [
+    292,
+    773,
+    145
+   ],
+   "target_reasoning_chars": [
+    808,
+    2083,
+    1452
+   ],
+   "with_ui_code": 0,
+   "valid_ui": 0,
+   "tool_call": 0,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  },
+  "chat_toolcall": {
+   "n": 2,
+   "with_reasoning": 2,
+   "reasoning_chars": [
+    997,
+    1515
+   ],
+   "target_reasoning_chars": [
+    1365,
+    1264
+   ],
+   "with_ui_code": 0,
+   "valid_ui": 0,
+   "tool_call": 2,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  },
+  "ui": {
+   "n": 8,
+   "with_reasoning": 8,
+   "reasoning_chars": [
+    227,
+    111,
+    193,
+    1123,
+    32,
+    119,
+    905,
+    59
+   ],
+   "target_reasoning_chars": [
+    116,
+    154,
+    194,
+    1076,
+    177,
+    136,
+    1203,
+    117
+   ],
+   "with_ui_code": 8,
+   "valid_ui": 0,
+   "tool_call": 0,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  },
+  "text": {
+   "n": 2,
+   "with_reasoning": 2,
+   "reasoning_chars": [
+    300,
+    528
+   ],
+   "target_reasoning_chars": [
+    363,
+    232
+   ],
+   "with_ui_code": 2,
+   "valid_ui": 0,
+   "tool_call": 0,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 1
+  },
+  "toolcall": {
+   "n": 2,
+   "with_reasoning": 2,
+   "reasoning_chars": [
+    235,
+    221
+   ],
+   "target_reasoning_chars": [
+    104,
+    230
+   ],
+   "with_ui_code": 0,
+   "valid_ui": 0,
+   "tool_call": 2,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  },
+  "followup": {
+   "n": 2,
+   "with_reasoning": 2,
+   "reasoning_chars": [
+    736,
+    196
+   ],
+   "target_reasoning_chars": [
+    645,
+    67
+   ],
+   "with_ui_code": 1,
+   "valid_ui": 1,
+   "tool_call": 0,
+   "finish_length": 0,
+   "errors": 0,
+   "citing_rules": 0
+  }
+ },
+ "items": [
+  {
+   "id": "chat_high:replay-smol-magpie-ultra-e6473dd42b99",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 947,
+   "target_reasoning_chars": 1117,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1153,
+   "citations": []
+  },
+  {
+   "id": "chat_high:replay-self-oss-instruct-c9ba698539df",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 1068,
+   "target_reasoning_chars": 777,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1211,
+   "citations": []
+  },
+  {
+   "id": "chat_high:replay-numina-cot-100k-aafbc915a9f1",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 1082,
+   "target_reasoning_chars": 1133,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 453,
+   "citations": []
+  },
+  {
+   "id": "chat_high:replay-smol-magpie-ultra-83b0aad236e7",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 2630,
+   "target_reasoning_chars": 2979,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 2359,
+   "citations": []
+  },
+  {
+   "id": "chat_high:replay-smol-magpie-ultra-908ca1858e71",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 997,
+   "target_reasoning_chars": 5096,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 3126,
+   "citations": []
+  },
+  {
+   "id": "chat_high:replay-systemchats-30k-7c737a995852",
+   "group": "chat_high",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 3495,
+   "target_reasoning_chars": 2161,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1168,
+   "citations": []
+  },
+  {
+   "id": "chat_low:replay-smol-magpie-ultra-6afac5279be6",
+   "group": "chat_low",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 292,
+   "target_reasoning_chars": 808,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 74,
+   "citations": []
+  },
+  {
+   "id": "chat_low:replay-self-oss-instruct-d3cbc00636e1",
+   "group": "chat_low",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 773,
+   "target_reasoning_chars": 2083,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1256,
+   "citations": []
+  },
+  {
+   "id": "chat_low:replay-smol-magpie-ultra-da8a0e72f28c",
+   "group": "chat_low",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 145,
+   "target_reasoning_chars": 1452,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1195,
+   "citations": []
+  },
+  {
+   "id": "chat_toolcall:replay-toolcall-news_feed-0b0c68c0ae98",
+   "group": "chat_toolcall",
+   "error": null,
+   "finish_reason": "tool_calls",
+   "reasoning_chars": 997,
+   "target_reasoning_chars": 1365,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 1,
+   "content_chars": 0,
+   "citations": []
+  },
+  {
+   "id": "chat_toolcall:replay-toolcall-calendar_agenda-3ecba5e6848f",
+   "group": "chat_toolcall",
+   "error": null,
+   "finish_reason": "tool_calls",
+   "reasoning_chars": 1515,
+   "target_reasoning_chars": 1264,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 1,
+   "content_chars": 0,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-product_search-d7d200aa2f04",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 227,
+   "target_reasoning_chars": 116,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1652,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-hotel_search-real-c12430f66eb6",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 111,
+   "target_reasoning_chars": 154,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1748,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-web_search-real-a1f0513a1a9d",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 193,
+   "target_reasoning_chars": 194,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1808,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-user_data_viz-038b3179e132",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 1123,
+   "target_reasoning_chars": 1076,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 2745,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-inbox_messages-b7b5641939c0-rich",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 32,
+   "target_reasoning_chars": 177,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 733,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-hotel_search-real-f8c16ab4b53b",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 119,
+   "target_reasoning_chars": 136,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 2015,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-fitness_health-4c8ecf8b6413-rich",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 905,
+   "target_reasoning_chars": 1203,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 4240,
+   "citations": []
+  },
+  {
+   "id": "ui:ui-stock_market-2ecec5c85a1c-rich",
+   "group": "ui",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 59,
+   "target_reasoning_chars": 117,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 1219,
+   "citations": []
+  },
+  {
+   "id": "text:text-text_only-2e8ef821048a",
+   "group": "text",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 300,
+   "target_reasoning_chars": 363,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 854,
+   "citations": []
+  },
+  {
+   "id": "text:text-text_only-a77830e2b5bd",
+   "group": "text",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 528,
+   "target_reasoning_chars": 232,
+   "has_code": true,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 951,
+   "citations": [
+    "mode says"
+   ]
+  },
+  {
+   "id": "toolcall:toolcall-stock_market-10e4f1e911a6",
+   "group": "toolcall",
+   "error": null,
+   "finish_reason": "tool_calls",
+   "reasoning_chars": 235,
+   "target_reasoning_chars": 104,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 3,
+   "content_chars": 0,
+   "citations": []
+  },
+  {
+   "id": "toolcall:toolcall-currency_crypto-de4d080c7067",
+   "group": "toolcall",
+   "error": null,
+   "finish_reason": "tool_calls",
+   "reasoning_chars": 221,
+   "target_reasoning_chars": 230,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 2,
+   "content_chars": 0,
+   "citations": []
+  },
+  {
+   "id": "followup:fu-expense_tracker-4c661969589a-edit",
+   "group": "followup",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 736,
+   "target_reasoning_chars": 645,
+   "has_code": true,
+   "valid_ui": true,
+   "tool_calls": 0,
+   "content_chars": 708,
+   "citations": []
+  },
+  {
+   "id": "followup:fu-user_data_viz-7691377b0e4a-question",
+   "group": "followup",
+   "error": null,
+   "finish_reason": "stop",
+   "reasoning_chars": 196,
+   "target_reasoning_chars": 67,
+   "has_code": false,
+   "valid_ui": false,
+   "tool_calls": 0,
+   "content_chars": 95,
+   "citations": []
+  }
+ ]
+}
