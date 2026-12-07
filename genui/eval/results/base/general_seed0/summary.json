@@ -1,0 +1,111 @@
+{
+ "label": "base",
+ "seed": 0,
+ "server": "http://localhost:8000/v1",
+ "data": {
+  "ifeval": [
+   "google/IFEval",
+   "966cd89545d6b6acfd7638bc708b98261ca58e84"
+  ],
+  "mmlu": [
+   "TIGER-Lab/MMLU-Pro",
+   "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+  ],
+  "gsm8k": [
+   "openai/gsm8k",
+   "740312add88f781978c0658806c59bc2815b9866"
+  ],
+  "bfcl": [
+   "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+   "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+  ]
+ },
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "reasoning_effort": "low",
+  "max_tokens": {
+   "ifeval": 4096,
+   "mmlu": 4096,
+   "gsm8k": 3072,
+   "bfcl": 2048
+  },
+  "system": null
+ },
+ "timings": {
+  "ifeval": {
+   "requests": 541,
+   "wall_s": 175.3
+  },
+  "mmlu": {
+   "requests": 500,
+   "wall_s": 169.8
+  },
+  "gsm8k": {
+   "requests": 500,
+   "wall_s": 67.5
+  },
+  "bfcl": {
+   "requests": 300,
+   "wall_s": 63.4
+  }
+ },
+ "benches": {
+  "ifeval": {
+   "score": 0.9187,
+   "prompt_strict": 0.9187,
+   "prompt_loose": 0.9279,
+   "instruction_strict": 0.9341,
+   "instruction_loose": 0.9412,
+   "ci95": [
+    0.8965,
+    0.9409
+   ],
+   "n": 541,
+   "api_errors": 0,
+   "finish_length": 0.0148,
+   "completion_tokens_mean": 782.0333
+  },
+  "mmlu": {
+   "score": 0.834,
+   "ci95": [
+    0.804,
+    0.866
+   ],
+   "n": 500,
+   "api_errors": 0,
+   "finish_length": 0.024,
+   "completion_tokens_mean": 675.47
+  },
+  "gsm8k": {
+   "score": 0.974,
+   "ci95": [
+    0.96,
+    0.988
+   ],
+   "n": 500,
+   "api_errors": 0,
+   "finish_length": 0.0,
+   "completion_tokens_mean": 298.116
+  },
+  "bfcl": {
+   "score": 0.86,
+   "ci95": [
+    0.8167,
+    0.9
+   ],
+   "by_part": {
+    "simple": 0.88,
+    "multiple": 0.9,
+    "parallel": 0.8,
+    "parallel_multiple": 0.84,
+    "irrelevance": 0.86
+   },
+   "n": 300,
+   "api_errors": 0,
+   "finish_length": 0.0,
+   "completion_tokens_mean": 197.8533
+  }
+ },
+ "model": "inkling-2-mini"
+}

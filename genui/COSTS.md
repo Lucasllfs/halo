@@ -87,3 +87,16 @@ US$ 10.72 at list price: HF Jobs 10.6067 + Modal 0.1155. No API spend: every sam
 Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens × the prices `/v1/models` listed): query writing US$ 0.0815, enrichment US$ 0.4982, required facts US$ 0.0024, design pilots US$ 2.2294; total **US$ 2.81**. One minimal test call is not in the ledger.
 
 Firecrawl: **287 credits** (`runs/rich_v2/firecrawl_ledger.jsonl`); balance 10,715 by `/v2/team/credit-usage`.
+
+## Session S2 (06 Dec 2026): eval baselines
+
+Runtimes from `hf jobs ps -a` at list price:
+
+| Job | Flavor | What | h | US$ |
+|---|---|---|---|---|
+| `genui-eval_base_s0` (`6b15e371`) | rtx-pro-6000 | cancelled after ~5 min (items regenerated) | ~0.086 | ~0.24 |
+| `genui-eval_base_s0` (`6b15e4df`) | rtx-pro-6000 | base, seed 0, UI eval + general | 0.517 | 1.42 |
+| `genui-eval_base_s12` (`6b15ece2`) | rtx-pro-6000 | base, seeds 1–2 | 0.812 | 2.23 |
+| `genui-hopper-probe` (`6b15e509`) | h200 | vLLM nightly on H200 | 0.040 | 0.20 |
+
+OpenRouter (dev pilots, deepinfra/fp4): US$ 0.0248 (key usage 9.4790 → 9.5038). S2 total ≈ US$ 4.12.
