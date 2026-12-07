@@ -75,6 +75,8 @@ def main() -> None:
                    "--concurrency", str(entry.get("concurrency", 64))]
             if entry.get("system"):
                 cmd += ["--system", str(inputs / entry["system"])]
+            if not entry.get("declare_tools", True):
+                cmd += ["--no-tool-declarations"]
             if entry.get("limit"):
                 cmd += ["--limit", str(entry["limit"])]
             remaining = deadline - time.time()

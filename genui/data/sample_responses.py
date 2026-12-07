@@ -58,7 +58,8 @@ async def one(client, args, sc, idx, system_text, sem, state):
         else:
             body.update({"reasoning_effort": args.reasoning_effort,
                          "chat_template_kwargs": {"reasoning_effort": args.reasoning_effort}})
-        if sc.get("tools"):
+        # the chat template writes tools before the system prompt, so per-scenario tools defeat prefix caching
+        if sc.get("tools") and not args.no_tool_declarations:
             body["tools"] = sc["tools"]
         delay, t0 = 2.0, time.time()
         for attempt in range(6):
@@ -76,7 +77,7 @@ async def one(client, args, sc, idx, system_text, sem, state):
                 delay = min(delay * 2, 60)
         rec = {"scenario_id": sc["id"], "family": sc["family"], "sample_idx": idx, "model": args.model,
                "provider_requested": args.provider, "reasoning_effort": args.reasoning_effort,
-               "system": args.system_label, "seconds": round(time.time() - t0, 1)}
+               "system": args.system_label, "tools_declared": "tools" in body, "seconds": round(time.time() - t0, 1)}
         if "error" in data or not data.get("choices"):
             rec["error"] = data.get("error", data)
         else:
@@ -140,6 +141,8 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=8000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--no-tool-declarations", action="store_true",
+                    help="keep the tool call and results in the history but do not send the tools field")
     ap.add_argument("--concurrency", type=int, default=16)
     ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--cap-usd", type=float, required=True)

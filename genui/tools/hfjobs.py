@@ -147,8 +147,9 @@ def sample_script(tag: str, plan: str, deadline_min: float) -> str:
     return f"""set -x
 {WORKDIR}
 {FETCH}
-VLLM_API_KEY=EMPTY python3 /genui/tools/serve_and_sample.py --model {MODEL_DIR} --plan /genui/{plan} \\
-  --inputs /genui/inputs --work /mnt/halo/samples/{tag} --sync-to /outputs/{tag} --deadline-min {deadline_min}
+cp -r /genui /mnt/halo/genui  # a later submission re-syncs /genui; this job keeps its own copy
+VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MODEL_DIR} --plan /mnt/halo/genui/{plan} \\
+  --inputs /mnt/halo/genui/inputs --work /mnt/halo/samples/{tag} --sync-to /outputs/{tag} --deadline-min {deadline_min}
 """
 
 
