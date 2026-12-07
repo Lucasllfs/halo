@@ -32,7 +32,8 @@ from metrics import component_fit, fact_coverage, load_taxonomy, numeric_fidelit
 from openui_validator import validate_many  # noqa: E402
 from sample_responses import build_messages  # noqa: E402
 
-SYSTEMS = {"none": None, "trigger": "trigger.txt", "official": "openui_system_prompt.txt", "teacher": "teacher_prompt_v1.txt"}
+SYSTEMS = {"none": None, "trigger": "trigger.txt", "official": "openui_system_prompt.txt", "teacher": "teacher_prompt_v1.txt",
+           "teacher_v2": "teacher_prompt_v2.txt"}
 RETRYABLE = (408, 429, 500, 502, 503, 504)
 BOOTSTRAP = 1000
 
