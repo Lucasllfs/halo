@@ -228,7 +228,8 @@ def main():
     ap.add_argument("--out", default="runs/sft_v1")
     ap.add_argument("--rewrites", default="runs/sft_v1/reasoning_rewrites.jsonl")
     ap.add_argument("--eval-real", default="../eval/real/items.jsonl")
-    ap.add_argument("--exclude", help="JSON list of row ids to leave out (rows flagged by the contamination reports)")
+    ap.add_argument("--exclude", default="results/sft_v1/excluded_scenarios.json",
+                    help="JSON list of scenario ids to leave out (flagged by the contamination reports)")
     ap.add_argument("--max-length", type=int, default=8192)
     ap.add_argument("--seed", type=int, default=31)
     ap.add_argument("--pairs", default="runs/pairs_v1.jsonl")
@@ -345,7 +346,7 @@ def main():
 
     # eval-only things stay out of every row, replay included; so does any URL of the real eval items
     real_urls = set().union(*(urls_of(json.loads(l)) for l in Path(args.eval_real).read_text().splitlines() if l.strip()))
-    excluded = set(json.loads(Path(args.exclude).read_text())) if args.exclude else set()
+    excluded = set(json.loads(Path(args.exclude).read_text())) if Path(args.exclude).exists() else set()
     dropped = defaultdict(list)
     kept, seen_messages = [], set()
     for r in rows:
@@ -358,7 +359,7 @@ def main():
             dropped["url_of_a_real_eval_item"].append(r["id"])
         elif digest in seen_messages:
             dropped["duplicate"].append(r["id"])
-        elif r["id"] in excluded:
+        elif r["scenario_id"] in excluded:
             dropped["flagged_by_contamination_report"].append(r["id"])
         else:
             seen_messages.add(digest)

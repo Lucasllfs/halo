@@ -1,0 +1,153 @@
+{
+ "rows": 12199,
+ "by_split": {
+  "train": 11561,
+  "validation": 638
+ },
+ "by_kind": {
+  "text": 976,
+  "ui": 7238,
+  "toolcall": 671,
+  "followup": 911,
+  "replay": 2403
+ },
+ "by_stage": {
+  "S0": 6233,
+  "S1": 2110,
+  "S2.5": 3856
+ },
+ "by_kind_stage": {
+  "followup|S0": 911,
+  "replay|S0": 1522,
+  "replay|S1": 881,
+  "text|S0": 646,
+  "text|S1": 330,
+  "toolcall|S0": 671,
+  "ui|S0": 2483,
+  "ui|S1": 899,
+  "ui|S2.5": 3856
+ },
+ "by_family": {
+  "calendar_agenda": 354,
+  "comparison": 312,
+  "concept_explainer": 278,
+  "currency_crypto": 370,
+  "database_query": 252,
+  "expense_tracker": 332,
+  "fitness_health": 329,
+  "flight_search": 343,
+  "hotel_search": 556,
+  "how_to_guide": 369,
+  "inbox_messages": 309,
+  "info_collection_form": 168,
+  "local_places": 445,
+  "news_feed": 685,
+  "planning_calculator": 404,
+  "product_search": 551,
+  "project_tasks": 412,
+  "replay_everyday-conversations": 305,
+  "replay_numina-cot-100k": 282,
+  "replay_self-oss-instruct": 374,
+  "replay_smol-magpie-ultra": 755,
+  "replay_systemchats-30k": 232,
+  "replay_toolcall": 455,
+  "stock_market": 410,
+  "text_only": 976,
+  "text_summary": 302,
+  "travel_itinerary": 350,
+  "user_data_viz": 262,
+  "weather_forecast": 324,
+  "web_search": 703
+ },
+ "ui_by_family": {
+  "calendar_agenda": 267,
+  "comparison": 260,
+  "concept_explainer": 222,
+  "currency_crypto": 274,
+  "database_query": 234,
+  "expense_tracker": 252,
+  "fitness_health": 249,
+  "flight_search": 257,
+  "hotel_search": 454,
+  "how_to_guide": 302,
+  "inbox_messages": 261,
+  "info_collection_form": 140,
+  "local_places": 370,
+  "news_feed": 600,
+  "planning_calculator": 338,
+  "product_search": 464,
+  "project_tasks": 331,
+  "stock_market": 318,
+  "text_summary": 255,
+  "travel_itinerary": 285,
+  "user_data_viz": 218,
+  "weather_forecast": 263,
+  "web_search": 624
+ },
+ "by_language": {
+  "en": 10679,
+  "pt": 1520
+ },
+ "ui_real_data": 1270,
+ "ui_enriched": 2586,
+ "ui_with_image_data": 3329,
+ "ui_using_image_when_data_has": 961,
+ "reasoning_rewritten": {
+  "text": 752,
+  "ui": 1164,
+  "toolcall": 10,
+  "followup": 565
+ },
+ "reasoning_still_citing": 0,
+ "tokens_total": 24565070,
+ "tokens_total_by_split": {
+  "train": 23248031,
+  "validation": 1317039
+ },
+ "tokens_by_kind": {
+  "followup": 2289961,
+  "replay": 2958474,
+  "text": 251431,
+  "toolcall": 283317,
+  "ui": 18781887
+ },
+ "tokens_max": 8006,
+ "tokens_median": 1898,
+ "over_max_length_by_kind": {
+  "ui": 4,
+  "followup": 2
+ },
+ "over_max_length_share": 0.00049,
+ "dropped": {
+  "flagged_by_contamination_report": 2,
+  "over_max_length": 6,
+  "reserved_request:recipe": 6,
+  "reserved_request:tracking": 1,
+  "url_of_a_real_eval_item": 1
+ },
+ "counters": {
+  "candidates_S0": 11905,
+  "passing_S0": 7195,
+  "candidates_S1": 10073,
+  "passing_S1": 8106,
+  "candidates_S2.5": 17108,
+  "passing_S2.5": 13192,
+  "no_passing_ui": 1688,
+  "ui_replaced_by_enriched": 2748,
+  "no_passing_text": 53,
+  "enriched_without_any_answer": 159,
+  "toolcall_seen": 700,
+  "followup_seen": 1085,
+  "replay_seen_S0": 1590,
+  "replay_dropped_cut_or_no_reasoning": 100,
+  "replay_dropped_empty_or_bad_call": 25,
+  "replay_seen_S1": 945,
+  "over_max_length": 6,
+  "replay_available": 2403,
+  "replay_native_tool_calls": 396,
+  "replay_target": 2449,
+  "replay_kept": 2403
+ },
+ "pairs": 2107,
+ "trigger": "OpenUI mode: when an interface helps, answer with an openui-lang block."
+}

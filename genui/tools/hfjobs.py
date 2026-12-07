@@ -87,6 +87,7 @@ def stage_sft(src: Path) -> None:
 
 def labels_script(tag: str) -> str:
     return f"""set -x
+mkdir -p /mnt/halo
 python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', revision='{MODEL_REV}', local_dir='/tmp/tok', allow_patterns=['*.json', '*.jinja'])"
 cd /workspace
 PYTHONPATH=/workspace python /genui/tools/check_labels.py --rows /genui/sft/train.jsonl /genui/sft/validation.jsonl \
