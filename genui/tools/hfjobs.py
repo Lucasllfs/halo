@@ -156,16 +156,12 @@ python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/h
 
 
 def stage_checkout(commit: str) -> str:
-    """The tree of ``commit`` (``git archive``, never the working copy) under /genui/checkout; returns the full sha."""
+    """The tree of ``commit`` (``git archive``, never the working copy) as /genui/checkout.tar, one file: the job copies
+    it off the mounted bucket in one read and unpacks it on local disk. Returns the full sha."""
     repo = GENUI.parent
     sha = subprocess.run(["git", "-C", str(repo), "rev-parse", f"{commit}^{{commit}}"], capture_output=True, text=True,
                          check=True).stdout.strip()
-    dest = STAGE / "checkout"
-    dest.mkdir(parents=True)
-    archive = subprocess.Popen(["git", "-C", str(repo), "archive", "--format=tar", sha], stdout=subprocess.PIPE)
-    subprocess.run(["tar", "-x", "-C", str(dest)], stdin=archive.stdout, check=True)
-    if archive.wait() != 0:
-        raise SystemExit(f"git archive {sha} failed")
+    subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", "-o", str(STAGE / "checkout.tar"), sha], check=True)
     (STAGE / "checkout_COMMIT").write_text(sha + "\n")
     return sha
 
@@ -176,7 +172,8 @@ def sft_script(tag: str, sha: str, extra: list[str]) -> str:
             f"--logs {out} --sync-to /outputs/{tag}")
     return f"""set -x
 {WORKDIR}
-cp -r /genui/checkout /mnt/halo/checkout && cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
+mkdir -p /mnt/halo/checkout && cp /genui/checkout.tar /mnt/halo/ && tar -xf /mnt/halo/checkout.tar -C /mnt/halo/checkout
+cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
 export GENUI_OUT={out} && mkdir -p {out}/run
 {push} &
 PUSH=$!
