@@ -282,7 +282,6 @@ async def main_async(args):
     if args.limit:
         items = items[:: max(1, len(items) // args.limit)][: args.limit]
     (out_dir / "items.jsonl").write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items))
-    families, classes = load_taxonomy()
     headers = {"Authorization": f"Bearer {os.environ.get(args.api_key_env, 'EMPTY')}"}
     timings, ttft = {}, {}
     async with httpx.AsyncClient(base_url=args.server_url.rstrip("/"), headers=headers, timeout=args.timeout,
@@ -298,6 +297,18 @@ async def main_async(args):
                "n_reserved": sum(it["reserved"] for it in items),
                "sampling": {k: getattr(args, k) for k in ("temperature", "top_p", "reasoning_effort", "max_tokens")},
                "timings": timings, "ttft_probe": ttft, "configs": {}}
+    write_scores(summary, out_dir, items, configs)
+
+
+def rescore(args):
+    """Scores the responses already in --out-dir with the current metrics; the run's header is kept, no server needed."""
+    out_dir = Path(args.out_dir or Path(args.out_root) / args.label / f"seed{args.seed}")
+    old = json.loads((out_dir / "summary.json").read_text())
+    write_scores({**old, "configs": {}}, out_dir, load_jsonl(out_dir / "items.jsonl"), list(old["configs"]))
+
+
+def write_scores(summary, out_dir, items, configs):
+    families, classes = load_taxonomy()
     t0 = time.perf_counter()
     for config in configs:
         rows = score_config(items, load_jsonl(out_dir / f"responses_{config}.jsonl"), config, families, classes)
@@ -323,6 +334,7 @@ def main():
     ap.add_argument("--out-root", default=str(HERE / "runs"), help="outputs go to <out-root>/<label>/seed<seed>/")
     ap.add_argument("--out-dir", default=None, help="exact output folder (overrides --out-root)")
     ap.add_argument("--items", default=None, help="score a frozen item file instead of generating from --seed")
+    ap.add_argument("--rescore", action="store_true", help="only score the saved responses of the output folder again")
     ap.add_argument("--per-family", type=int, default=12)
     ap.add_argument("--reserved-mult", type=int, default=2)
     ap.add_argument("--text-mult", type=int, default=2)
@@ -337,6 +349,8 @@ def main():
     ap.add_argument("--extra-body", type=json.loads, default={},
                     help='JSON merged into every request, e.g. an OpenRouter provider pin for development runs')
     args = ap.parse_args()
+    if args.rescore:
+        return rescore(args)
     if not args.server_url:
         sys.exit("set VLLM_SERVER_URL (for example http://localhost:8000/v1) or pass --server-url")
     asyncio.run(main_async(args))
