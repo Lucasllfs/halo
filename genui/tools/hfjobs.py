@@ -9,6 +9,9 @@ Needs HF_TOKEN in the environment (source the repo .env); the token is passed as
     python hfjobs.py vllm --tag vllm_base_1 --spec train/spike/vllm_base_session.json
     python hfjobs.py vllm --tag vllm_merged_1 --spec train/spike/vllm_merged_session.json --adapter halo_spike_1/sft_toy/checkpoint-20
     python hfjobs.py sample --tag samp_pilot --plan train/sampling/s1_pilot.json --flavor rtx-pro-6000 --deadline-min 40
+    python hfjobs.py labels --tag labels_v1 --flavor cpu-upgrade     # what Halo trains on, every row of data/runs/sft_v1
+    python hfjobs.py train --tag smoke_v1 --config train/smoke_v1/sft_v1_smoke.yaml --timeout 30m
+    python hfjobs.py eval --tag smoke_v1_vllm --adapter smoke_v1/checkpoint-20 --flavor rtx-pro-6000 --run ../tools/smoke_requests.sh
 """
 
 import argparse
@@ -72,12 +75,66 @@ def stage_eval() -> None:
         shutil.copy2(GENUI / "data" / name, STAGE / "data" / name)
 
 
-def eval_script(tag: str, runs: list[str], model_dir: str) -> str:
+def stage_sft(src: Path) -> None:
+    """The SFT rows under /genui/sft, with the code that checks them and the smoke requests."""
+    (STAGE / "sft").mkdir(parents=True, exist_ok=True)
+    for name in ("train.jsonl", "validation.jsonl"):
+        shutil.copy2(src / name, STAGE / "sft" / name)
+    shutil.copy2(GENUI / "tools" / "check_labels.py", STAGE / "tools" / "check_labels.py")
+    shutil.copy2(GENUI / "data" / "render.py", STAGE / "data" / "render.py")
+    shutil.copytree(GENUI / "train" / "smoke_v1", STAGE / "train" / "smoke_v1")
+
+
+def labels_script(tag: str) -> str:
+    return f"""set -x
+python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', revision='{MODEL_REV}', local_dir='/tmp/tok', allow_patterns=['*.json', '*.jinja'])"
+cd /workspace
+PYTHONPATH=/workspace python /genui/tools/check_labels.py --rows /genui/sft/train.jsonl /genui/sft/validation.jsonl \
+  --model /tmp/tok --out /tmp/labels/report.json
+rc=$?
+mkdir -p /outputs/{tag} && cp /tmp/labels/report.json /outputs/{tag}/
+exit $rc
+"""
+
+
+def train_script(tag: str, config: str) -> str:
+    return f"""set -x
+{WORKDIR}
+mkdir -p /mnt/halo/data /mnt/halo/runs /mnt/halo/tmp && export TMPDIR=/mnt/halo/tmp
+cp -r /genui/sft /mnt/halo/data/sft_v1
+cp /genui/{config} /mnt/halo/config.yaml
+{FETCH}
+cd /workspace
+CUDA_VISIBLE_DEVICES=0 python scripts/training/sft.py /mnt/halo/config.yaml --output_dir=/mnt/halo/runs/{tag} 2>&1 | tee /mnt/halo/train.log
+rc=${{PIPESTATUS[0]}}
+mkdir -p /outputs/{tag} && cp /mnt/halo/train.log /mnt/halo/config.yaml /outputs/{tag}/ && cp -r /mnt/halo/runs/{tag}/. /outputs/{tag}/
+echo "[genui] copied to /outputs/{tag} rc=$rc"
+exit $rc
+"""
+
+
+def stage_merge_smoke(requests: Path) -> None:
+    (STAGE / "smoke").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(requests, STAGE / "smoke" / "requests.jsonl")
+    for name in ("smoke_requests.py", "smoke_requests.sh"):
+        shutil.copy2(GENUI / "tools" / name, STAGE / "tools" / name)
+
+
+def eval_script(tag: str, runs: list[str], model_dir: str, adapter: str | None = None) -> str:
     run_args = " ".join(f"--run {shlex.quote(r)}" for r in runs)
+    merge = ""
+    if adapter:
+        model_dir = "/mnt/halo/merged/adapter"
+        merge = f"""mkdir -p /outputs/{tag}
+python3 /mnt/halo/genui/tools/merge_attn_lora.py merge --base {MODEL_DIR} --adapter /outputs/{adapter} --out {model_dir} \
+  --name-map /mnt/halo/genui/tools/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
+python3 /mnt/halo/genui/tools/merge_attn_lora.py verify --base {MODEL_DIR} --adapter /outputs/{adapter} --merged {model_dir} \
+  --name-map /mnt/halo/genui/tools/inkling2_mini_attn_name_map.json 2>&1 | tee /outputs/{tag}/merge_verify.log
+"""
     return f"""set -x
 {WORKDIR}
 cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
-{FETCH}
+{FETCH}{merge}
 python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/halo/eval/{tag} --sync-to /outputs/{tag} {run_args}
 """
 
@@ -157,7 +214,10 @@ VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MO
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train"])
+    ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
+    ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
+    ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
     ap.add_argument("--run", action="append", default=[], help='eval: e.g. "run_eval.sh --label base --seed 0"')
     ap.add_argument("--plan", default="train/sampling/s1_pilot.json")
     ap.add_argument("--inputs", default=str(GENUI / "data" / "runs" / "sampling_s1"))
@@ -179,8 +239,16 @@ def main() -> None:
                args.timeout, args.dry_run)
     elif args.kind == "eval":
         stage_eval()
-        submit(f"genui-{args.tag}", VLLM_IMAGE, eval_script(args.tag, args.run, MODEL_DIR), args.flavor, args.timeout,
-               args.dry_run)
+        if args.adapter:
+            stage_merge_smoke(Path(args.requests))
+        submit(f"genui-{args.tag}", VLLM_IMAGE, eval_script(args.tag, args.run, MODEL_DIR, args.adapter), args.flavor,
+               args.timeout, args.dry_run)
+    elif args.kind == "labels":
+        stage_sft(Path(args.sft))
+        submit(f"genui-{args.tag}", HALO_IMAGE, labels_script(args.tag), args.flavor, args.timeout, args.dry_run)
+    elif args.kind == "train":
+        stage_sft(Path(args.sft))
+        submit(f"genui-{args.tag}", HALO_IMAGE, train_script(args.tag, args.config), args.flavor, args.timeout, args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
     else:

@@ -28,17 +28,38 @@ submission repository.
 | `turns/` | Tool-call turns and follow-up turns in UI mode |
 | `replay/` | No-trigger replay: prompts from HuggingFaceTB/smoltalk (Apache-2.0) and native tool-call turns, answered by the base model |
 | `rich/` | Richer scenarios: real search and page results (Firecrawl; title, URL, short snippet, date, image URL; page excerpts up to 2,000 characters; social, paywalled and profile pages and results with e-mail addresses filtered out), synthetic tool results enriched by an open model, and design examples. Snippets and images belong to their sources |
-| `sft/v0/` | SFT rows (train / validation): the one-line trigger as system message, best passing sample per scenario, tool-call and follow-up turns, no-trigger replay; `stats.json` |
+| `sft/v0/` | SFT rows of the first round (superseded by `sft_v1/`) |
+| `sft_v1/` | The SFT set to train on (train / validation, `stats.json`): the one-line trigger as system message; one answer per scenario, the richest of those that pass the validator and the deterministic filters; the teacher's reasoning as `reasoning_content` (notes that cited the teacher's prompt rewritten, originals in `reasoning_rewrites.jsonl`); tool-call, follow-up and no-trigger replay rows; `tools` and tool-call arguments as JSON text; `pairs_v1.jsonl`, rendered preference pairs |
 | `pilot/` | Pilot runs used to pick generators, the teacher prompt and the reasoning effort |
 
-OpenUI: @openuidev/lang-core 1.2.1, @openuidev/react-ui 0.20.3 (MIT). Values outside `rich/` are synthetic.
+## Origin of each part of `sft_v1/`
+
+| Rows | Requests and data | Answers |
+|---|---|---|
+| ui, text (S0, S1) | synthetic scenarios written by open models on Nebius Token Factory | thinkingmachines/Inkling-2-Mini (teacher, with a long system prompt the student never sees) |
+| ui (S2.5, real) | Firecrawl search and page results: title, URL, short snippet, date, image URL, page excerpts up to 2,000 characters. Requests and gold facts written by DeepSeek V4 Flash (Baseten) | Inkling 2 Mini (teacher) |
+| ui (S2.5, enriched) | synthetic scenarios whose tool results were enriched by DeepSeek V4 Flash (Baseten); design examples in the teacher prompt written by DeepSeek V4 Pro (Baseten) and chosen by hand | Inkling 2 Mini (teacher) |
+| toolcall, followup | the S0 scenarios | Inkling 2 Mini |
+| replay | HuggingFaceTB/smoltalk@5feaf2fd prompts and native tool-call turns from our scenarios | base Inkling 2 Mini, no system prompt of ours |
+| rewritten reasoning | the teacher's own notes | edited by openai/gpt-oss-120b and Qwen3-30B-A3B-Instruct-2507 (Nebius) or by regex; answers unchanged |
+
+## Licenses
+
+- Inkling 2 Mini: Apache-2.0.
+- smoltalk prompts: smol-magpie-ultra Apache-2.0 (generated with Llama-3.1-405B-Instruct, per the smoltalk card); everyday-conversations Apache-2.0 (generated with Llama-3.1-70B-Instruct); numina-cot from NuminaMath-CoT, Apache-2.0; systemchats from SystemChat-2.0, Apache-2.0; self-oss-instruct from bigcode/self-oss-instruct-sc2-exec-filter-50k, ODC-BY (attribution: BigCode).
+- Firecrawl results: only short excerpts and URLs are stored; the text and images belong to their sources.
+- OpenUI: @openuidev/lang-core 1.2.1, @openuidev/react-ui 0.20.3 (MIT).
+- The rest of the data: Apache-2.0.
+
+Values outside `rich/`, the real rows of `sft_v1/` and the replay prompts are synthetic.
 """
 
 INCLUDE = {  # local folder under runs/ -> folder in the repo
     "clean": "scenarios", "samples": "samples", "turns": "turns", "replay": "replay", "sample_pilot": "pilot/sampling",
     "pilot": "pilot/generation", "full": "scenarios/raw", "sft_v0": "sft/v0", "sampling_s1": "samples/s1_local",
-    "rich_v2": "rich",
+    "rich_v2": "rich", "sft_v1": "sft_v1",
 }
+FILES = {"sft_v1": ["pairs_v1.jsonl"]}  # files beside a folder under runs/ that go into that folder
 # raw scraper replies (full page text) and logs stay on this machine
 EXCLUDE = {"rich_v2": ["raw_*", "probe/*", "head_cache.json", "build_*", "*.log", "design/pilot*", "enriched_pilot.jsonl"]}
 
@@ -60,6 +81,10 @@ def main():
             api.upload_folder(folder_path=str(runs / local), path_in_repo=remote, repo_id=args.repo, repo_type="dataset",
                               allow_patterns=["*.jsonl", "*.json", "*.log"], ignore_patterns=EXCLUDE.get(local),
                               commit_message=f"upload {local}")
+            for name in FILES.get(local, []):
+                if (runs / name).exists():
+                    api.upload_file(path_or_fileobj=str(runs / name), path_in_repo=f"{remote}/{name}", repo_id=args.repo,
+                                    repo_type="dataset", commit_message=f"upload {name}")
             print(f"uploaded {local} -> {remote}", flush=True)
 
 
