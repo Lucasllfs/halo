@@ -1,0 +1,96 @@
+{
+ "by_choice": {
+  "real": {
+   "scenarios_with_image_and_a_pass": 1043,
+   "first_passing_uses_image": 422,
+   "some_passing_uses_image": 508
+  },
+  "enriched": {
+   "scenarios_with_image_and_a_pass": 1317,
+   "first_passing_uses_image": 76,
+   "some_passing_uses_image": 160
+  },
+  "all": {
+   "scenarios_with_image_and_a_pass": 2360,
+   "first_passing_uses_image": 498,
+   "some_passing_uses_image": 668
+  }
+ },
+ "passing_answers_by_family": {
+  "enriched/calendar_agenda": {
+   "with_image_data": 496,
+   "use_it": 20,
+   "share": 0.0403
+  },
+  "enriched/currency_crypto": {
+   "with_image_data": 553,
+   "use_it": 15,
+   "share": 0.0271
+  },
+  "enriched/database_query": {
+   "with_image_data": 318,
+   "use_it": 13,
+   "share": 0.0409
+  },
+  "enriched/expense_tracker": {
+   "with_image_data": 289,
+   "use_it": 10,
+   "share": 0.0346
+  },
+  "enriched/fitness_health": {
+   "with_image_data": 214,
+   "use_it": 3,
+   "share": 0.014
+  },
+  "enriched/flight_search": {
+   "with_image_data": 523,
+   "use_it": 35,
+   "share": 0.0669
+  },
+  "enriched/inbox_messages": {
+   "with_image_data": 480,
+   "use_it": 119,
+   "share": 0.2479
+  },
+  "enriched/project_tasks": {
+   "with_image_data": 761,
+   "use_it": 25,
+   "share": 0.0329
+  },
+  "enriched/stock_market": {
+   "with_image_data": 653,
+   "use_it": 26,
+   "share": 0.0398
+  },
+  "enriched/weather_forecast": {
+   "with_image_data": 419,
+   "use_it": 10,
+   "share": 0.0239
+  },
+  "real/hotel_search": {
+   "with_image_data": 605,
+   "use_it": 562,
+   "share": 0.9289
+  },
+  "real/local_places": {
+   "with_image_data": 539,
+   "use_it": 300,
+   "share": 0.5566
+  },
+  "real/news_feed": {
+   "with_image_data": 1124,
+   "use_it": 49,
+   "share": 0.0436
+  },
+  "real/product_search": {
+   "with_image_data": 576,
+   "use_it": 441,
+   "share": 0.7656
+  },
+  "real/web_search": {
+   "with_image_data": 525,
+   "use_it": 40,
+   "share": 0.0762
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "design_50": {
+  "cases": 50,
+  "judge_top_is_person_pick": 19,
+  "agreement": 0.38,
+  "chance": 0.38
+ },
+ "pairs_19": {
+  "cases": 19,
+  "judge_top_is_person_pick": 14,
+  "agreement": 0.7368,
+  "chance": 0.5
+ },
+ "model": "moonshotai/Kimi-K3",
+ "rubric": "prompt/judge_rubric.txt",
+ "rule": "use only at 0.70 or more on the 50 design cases (fixed before running)",
+ "used": false
+}

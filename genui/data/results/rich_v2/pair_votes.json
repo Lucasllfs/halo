@@ -1,0 +1,6 @@
+{
+ "pairs": 19,
+ "teacher_v2": 13,
+ "teacher_v1": 6,
+ "note": "blind pairs, best of two; v1 sampled with tools declared, v2 without"
+}

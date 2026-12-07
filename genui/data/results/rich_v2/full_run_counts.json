@@ -1,0 +1,51 @@
+{
+ "scenarios": 4277,
+ "samples": 17108,
+ "passing_samples": 13208,
+ "scenarios_by_passing_samples": {
+  "0": 416,
+  "1": 254,
+  "2": 384,
+  "3": 706,
+  "4": 2517
+ },
+ "failure_reasons": {
+  "coverage": 804,
+  "fidelity": 795,
+  "leak_marker": 680,
+  "empty": 624,
+  "component_fit": 623,
+  "wrong_mode": 378,
+  "invalid_ui": 278,
+  "url_fidelity": 48
+ },
+ "failed_only_for": {
+  "fidelity": 718,
+  "empty": 624,
+  "coverage": 579,
+  "leak_marker": 548,
+  "component_fit": 463,
+  "wrong_mode": 378,
+  "invalid_ui": 229,
+  "url_fidelity": 45
+ },
+ "markers_when_only_leak": {
+  "actually ": 521,
+  "wait,": 17,
+  "i think": 8,
+  "hmm": 4,
+  "let me re": 3
+ },
+ "by_origin": {
+  "real": {
+   "scenarios": 1533,
+   "scenarios_with_a_pass": 1271,
+   "pass_rate": 0.6525
+  },
+  "enriched": {
+   "scenarios": 2744,
+   "scenarios_with_a_pass": 2590,
+   "pass_rate": 0.8388
+  }
+ }
+}

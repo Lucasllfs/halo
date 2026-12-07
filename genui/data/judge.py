@@ -95,14 +95,18 @@ async def rank_async(args):
 
 
 def agreement(args):
+    """Share of cases where the judge's first answer is one the person picked. Only cases where the person picked
+    some of the ranked answers and not all of them can tell a judge apart from chance."""
     ranking = {r["scenario_id"]: r["ranking"] for r in load_jsonl(args.ranking)}
-    choices = {k: v for k, v in json.loads(Path(args.choices).read_text()).items() if v and k in ranking}
-    if not choices:
+    picked = {k: [x for x in v if x in ranking[k]]
+              for k, v in json.loads(Path(args.choices).read_text()).items() if k in ranking}
+    picked = {k: v for k, v in picked.items() if 0 < len(v) < len(ranking[k])}
+    if not picked:
         raise SystemExit("no case has both a choice and a ranking")
-    top = sum(ranking[k][0] == v[0] for k, v in choices.items())
-    chance = sum(1 / len(ranking[k]) for k in choices) / len(choices)
-    print(json.dumps({"cases": len(choices), "judge_top_is_person_pick": top,
-                      "agreement": round(top / len(choices), 4), "chance": round(chance, 4)}))
+    top = sum(ranking[k][0] in v for k, v in picked.items())
+    chance = sum(len(v) / len(ranking[k]) for k, v in picked.items()) / len(picked)
+    print(json.dumps({"cases": len(picked), "judge_top_is_person_pick": top,
+                      "agreement": round(top / len(picked), 4), "chance": round(chance, 4)}))
 
 
 def main():

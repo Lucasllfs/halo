@@ -94,7 +94,8 @@ Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens 
 | design pilots and examples | DeepSeek-V4-Pro-0813 | 236 | 3,827,122 / 738,015 | 4.2682 |
 | design pilots | Kimi-K3 | 24 | 382,584 / 26,586 | 1.3501 |
 | design pilots | GLM-5.3 | 18 | 279,835 / 27,757 | 0.4044 |
-| **Total Baseten** | | | | **8.09** |
+| visual judge validation (cap 25) | Kimi-K3 | 69 | 301,912 / 11,044 | 1.0534 |
+| **Total Baseten** | | | | **9.14** |
 
 Firecrawl: **4,950 credits** of the 6,000 cap (`runs/rich_v2/firecrawl_ledger.jsonl`: searches, page scrapes and 19 credits of probes).
 
@@ -106,7 +107,9 @@ HF Jobs, RTX PRO 6000 at US$ 2.75/h (list price). The two cancelled jobs have no
 | `genui-s25_ab` (`6b162afb`) | A/B at 100 scenarios, cancelled to shrink it | CANCELED | 0.0976 | 0.2683 |
 | `genui-s25_ab` (`6b162c30`) | A/B at 40 scenarios | COMPLETED | 0.2181 | 0.5997 |
 | `genui-s25_full` (`6b162fb0`) | full run with tool declarations, cancelled: prefix cache at 5% | CANCELED | 0.5868 | 1.6137 |
-| `genui-s25_full` (`6b1637fb`) | full run without tool declarations, 435 min timeout (at most US$ 19.94) | running | | |
+| `genui-s25_full` (`6b1637fb`) | full run without tool declarations, 17,108 answers | COMPLETED | 5.9703 | 16.4183 |
+
+S2.5 GPU: 7.0768 h, US$ 19.46 (the two full-run jobs: 6.5571 h, US$ 18.03, under the 8 h cap). Session total at list price: US$ 28.60 (Baseten 9.14 + HF Jobs 19.46), plus the Firecrawl credits above.
 
 ## Session S2 (06 Dec 2026): eval baselines
 

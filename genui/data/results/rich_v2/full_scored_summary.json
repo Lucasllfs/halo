@@ -1,0 +1,33 @@
+{
+ "api_errors": 0,
+ "teacher_v2|effort=low": {
+  "n": 17108,
+  "usd": 0.0,
+  "usd_per_sample": 0.0,
+  "mode_ok": 0.9414,
+  "fenced_when_code": 0.9999,
+  "valid_ui": 0.9252,
+  "strict_valid_ui": 0.8982,
+  "fidelity": 0.9899,
+  "coverage": 0.8395,
+  "component_fit": 0.8046,
+  "leak": 0.0397,
+  "pass_rate": 0.772,
+  "scenarios_with_a_pass": 0.9027,
+  "completion_tokens_median": 1133.0,
+  "completion_tokens_p90": 1627,
+  "reasoning_tokens_median": 43.0,
+  "finish_length": 1,
+  "cached_share": 0.0,
+  "mode_ok_by_group": {
+   "tool": 0.9414,
+   "no_tool": null,
+   "text": null
+  },
+  "pass_by_group": {
+   "tool": 0.772,
+   "no_tool": null,
+   "text": null
+  }
+ }
+}
