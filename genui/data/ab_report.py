@@ -61,9 +61,11 @@ def items_shown(scenario, answer):
     return shown / len(found)
 
 
-def scored(scenarios, paths):
+def scored(scenarios, paths, per_scenario):
     families, classes = load_taxonomy()
-    samples = [r for p in paths for r in load_jsonl(p) if r["scenario_id"] in scenarios and "error" not in r]
+    # an interrupted run may have left extra samples in one file: every system gets the same number
+    samples = [r for p in paths for r in load_jsonl(p)
+               if r["scenario_id"] in scenarios and "error" not in r and r["sample_idx"] < per_scenario]
     verdicts = validate_many([s["content"] for s in samples])
     for s, v in zip(samples, verdicts):
         sc = scenarios[s["scenario_id"]]
@@ -134,10 +136,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--pairs")
     ap.add_argument("--pairs-effort", default="low")
-    ap.add_argument("--pairs-n", type=int, default=50)
+    ap.add_argument("--pairs-n", type=int, default=30)
+    ap.add_argument("--per-scenario", type=int, default=1)
     args = ap.parse_args()
     scenarios = {s["id"]: s for s in load_jsonl(args.scenarios)}
-    rows = scored(scenarios, args.samples)
+    rows = scored(scenarios, args.samples, args.per_scenario)
     groups = defaultdict(list)
     for r in rows:
         groups[f"{r['system']}|{r['reasoning_effort']}"].append(r)

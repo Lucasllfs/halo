@@ -1,4 +1,4 @@
-"""Scenario files for the vLLM runs. `ab`: 100 scenarios (real, enriched and synthetic no-tool) none of which
+"""Scenario files for the vLLM runs. `ab`: 40 scenarios (real, enriched and synthetic no-tool) none of which
 was used to design the few-shot examples. `full`: every real and enriched scenario except the ones whose
 answer is an example inside teacher_prompt_v2.
 
@@ -17,7 +17,7 @@ from web_filters import one_line
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs" / "rich_v2"
 PROMPT_META = HERE.parent / "prompt" / "teacher_prompt_v2.meta.json"
-AB_QUOTA = {"real": 50, "enriched": 40, "no_tool": 10}
+AB_QUOTA = {"real": 20, "enriched": 16, "no_tool": 4}
 
 
 def load_jsonl(path):

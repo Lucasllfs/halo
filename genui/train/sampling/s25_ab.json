@@ -1,6 +1,6 @@
 [
- {"label": "teacher_v1_low", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1", "out": "ab_teacher_v1_low.jsonl", "n_samples": 2, "reasoning_effort": "low", "seed": 31, "max_tokens": 10000, "concurrency": 48},
- {"label": "teacher_v1_medium", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1", "out": "ab_teacher_v1_medium.jsonl", "n_samples": 2, "reasoning_effort": "medium", "seed": 31, "max_tokens": 10000, "concurrency": 48},
- {"label": "teacher_v2_low", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v2.txt", "system_label": "teacher_v2", "out": "ab_teacher_v2_low.jsonl", "n_samples": 2, "reasoning_effort": "low", "seed": 31, "max_tokens": 10000, "concurrency": 48},
- {"label": "teacher_v2_medium", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v2.txt", "system_label": "teacher_v2", "out": "ab_teacher_v2_medium.jsonl", "n_samples": 2, "reasoning_effort": "medium", "seed": 31, "max_tokens": 10000, "concurrency": 48}
+ {"label": "teacher_v1_low", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1", "out": "ab_teacher_v1_low.jsonl", "n_samples": 1, "reasoning_effort": "low", "seed": 31, "max_tokens": 10000, "concurrency": 48},
+ {"label": "teacher_v1_medium", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v1.txt", "system_label": "teacher_v1", "out": "ab_teacher_v1_medium.jsonl", "n_samples": 1, "reasoning_effort": "medium", "seed": 31, "max_tokens": 10000, "concurrency": 48},
+ {"label": "teacher_v2_low", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v2.txt", "system_label": "teacher_v2", "out": "ab_teacher_v2_low.jsonl", "n_samples": 1, "reasoning_effort": "low", "seed": 31, "max_tokens": 10000, "concurrency": 48},
+ {"label": "teacher_v2_medium", "scenarios": "ab.jsonl", "system": "prompt/teacher_prompt_v2.txt", "system_label": "teacher_v2", "out": "ab_teacher_v2_medium.jsonl", "n_samples": 1, "reasoning_effort": "medium", "seed": 31, "max_tokens": 10000, "concurrency": 48}
 ]
