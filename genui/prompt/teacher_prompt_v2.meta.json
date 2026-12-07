@@ -1,22 +1,22 @@
 {
- "prompt_tokens": 34292,
- "example_tokens": 17119,
- "budget_tokens": 18000,
- "picked_by_person": 26,
- "in_prompt": 9,
+ "prompt_tokens": 37178,
+ "example_tokens": 19987,
+ "budget_tokens": 20000,
+ "picked_by_person": 55,
+ "in_prompt": 12,
  "examples": [
   {
-   "scenario_id": "weather_forecast-99dc536844eb-rich",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
-   "family": "weather_forecast",
-   "tokens": 2136,
+   "scenario_id": "hotel_search-real-fb53a907415c",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "hotel_search",
+   "tokens": 2090,
    "uses_image": true
   },
   {
-   "scenario_id": "web_search-real-f68ae248f6eb",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|a",
-   "family": "web_search",
-   "tokens": 2186,
+   "scenario_id": "product_search-real-d3fa61c2d9c0",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "product_search",
+   "tokens": 2260,
    "uses_image": true
   },
   {
@@ -34,38 +34,59 @@
    "uses_image": false
   },
   {
+   "scenario_id": "info_collection_form-1a7f579eb0cc",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "info_collection_form",
+   "tokens": 1306,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "inbox_messages-0ab6bab07772-rich",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "inbox_messages",
+   "tokens": 1917,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "planning_calculator-5358ca87182f",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "planning_calculator",
+   "tokens": 262,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "how_to_guide-2a7e658a1f1f",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "how_to_guide",
+   "tokens": 1053,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "calendar_agenda-567f9a1dcb2a-rich",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|a",
+   "family": "calendar_agenda",
+   "tokens": 753,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "expense_tracker-bf24e088eb54-rich",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "expense_tracker",
+   "tokens": 2437,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "web_search-real-f68ae248f6eb",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|a",
+   "family": "web_search",
+   "tokens": 2186,
+   "uses_image": true
+  },
+  {
    "scenario_id": "stock_market-7f95ceb6782d-rich",
    "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
    "family": "stock_market",
    "tokens": 2327,
-   "uses_image": false
-  },
-  {
-   "scenario_id": "hotel_search-real-fb53a907415c",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
-   "family": "hotel_search",
-   "tokens": 2090,
-   "uses_image": true
-  },
-  {
-   "scenario_id": "product_search-real-d3fa61c2d9c0",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
-   "family": "product_search",
-   "tokens": 2260,
-   "uses_image": true
-  },
-  {
-   "scenario_id": "web_search-real-1222ab75dcb5",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
-   "family": "web_search",
-   "tokens": 1751,
-   "uses_image": false
-  },
-  {
-   "scenario_id": "local_places-real-5050aaecf905",
-   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
-   "family": "local_places",
-   "tokens": 973,
    "uses_image": false
   }
  ],
@@ -73,9 +94,13 @@
   "AreaChart",
   "BoldText",
   "Button",
+  "Buttons",
   "Callout",
   "Card",
   "CardHeader",
+  "ChipItem",
+  "Chips",
+  "CodeBlock",
   "Col",
   "CompositeCardBlock",
   "CompositeCardItem",
@@ -84,21 +109,35 @@
   "EntityList",
   "FollowUpBlock",
   "FollowUpItem",
+  "Form",
+  "FormControl",
+  "HorizontalBarChart",
   "Icon",
   "IconText",
   "ImageBlock",
+  "ImageText",
   "ImageTextLarge",
   "InlineHeader",
+  "LineChart",
   "ListBlock",
   "ListItem",
+  "RadioGroup",
+  "RadioItem",
   "SectionBlock",
   "SectionItem",
+  "Select",
+  "SelectItem",
   "Series",
   "SnippetCardBlock",
   "SnippetCardItem",
+  "Steps",
+  "StepsItem",
+  "TabItem",
   "Table",
+  "Tabs",
   "Tag",
   "Text",
+  "TextArea",
   "TextCallout",
   "TextContent",
   "VisualCardBlock",

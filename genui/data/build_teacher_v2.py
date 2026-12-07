@@ -21,6 +21,8 @@ from openui_validator import validate_many  # noqa: E402
 
 PROMPT_DIR = GENUI / "prompt"
 TOKENIZER = GENUI / ".cache" / "inkling-tok" / "tokenizer.json"
+MIN_IMAGE, MAX_NO_TOOL = 4, 3
+BROWSING = ("hotel_search", "product_search", "local_places", "news_feed")
 HEADER = ("## Examples of good answers\nEach example shows a request, what the tools returned and the answer. Copy the "
           "style, never the content: every value and URL in your answer comes from the current conversation.")
 
@@ -90,16 +92,31 @@ def render(scenario, sample, verdict):
 
 
 def pick(candidates, budget):
-    """Greedy: the example adding the most unseen components (a new family counts double) per token."""
+    """Greedy: the example adding the most per token (unseen components; a new family and, up to MIN_IMAGE of
+    them, an image answer count extra), with at most MAX_NO_TOOL examples without tool data."""
     chosen, seen_components, seen_families, used = [], set(), set(), 0
     pool = list(candidates)
+    for family in BROWSING:  # one each of the families where pictures and cards matter most
+        options = [c for c in pool if c["family"] == family and used + c["tokens"] <= budget]
+        if not options:
+            continue
+        best = max(options, key=lambda c: (c["uses_image"], len(c["components"] - seen_components) / c["tokens"] ** 0.5,
+                                           c["scenario_id"]))
+        chosen.append(best)
+        seen_components |= best["components"]
+        seen_families.add(family)
+        used += best["tokens"]
+        pool = [c for c in pool if c["scenario_id"] != best["scenario_id"]]
     while pool:
-        fitting = [c for c in pool if used + c["tokens"] <= budget]
+        no_tool_full = sum(not c["has_tool"] for c in chosen) >= MAX_NO_TOOL
+        fitting = [c for c in pool if used + c["tokens"] <= budget and (c["has_tool"] or not no_tool_full)]
         if not fitting:
             break
+        wants_image = sum(c["uses_image"] for c in chosen) < MIN_IMAGE
         best = max(fitting, key=lambda c: ((1 + len(c["components"] - seen_components)
                                             + 4 * (c["family"] not in seen_families)
-                                            + 3 * c["uses_image"] * (not any(x["uses_image"] for x in chosen)))
+                                            + 8 * c["uses_image"] * wants_image
+                                            + 12 * (c["language"] == "pt" and not any(x["language"] == "pt" for x in chosen)))
                                            / c["tokens"] ** 0.5, c["scenario_id"]))
         chosen.append(best)
         seen_components |= best["components"]
@@ -114,7 +131,7 @@ def main():
     ap.add_argument("--choices", required=True)
     ap.add_argument("--scored", required=True)
     ap.add_argument("--scenarios", required=True)
-    ap.add_argument("--budget-tokens", type=int, default=18000)
+    ap.add_argument("--budget-tokens", type=int, default=20000)
     ap.add_argument("--max-example-tokens", type=int, default=2800, help="longer examples would crowd out variety")
     ap.add_argument("--out", default=str(PROMPT_DIR / "teacher_prompt_v2.txt"))
     args = ap.parse_args()
@@ -134,7 +151,8 @@ def main():
             text = render(scenario, sample, validate_many([sample["content"]])[0])
             candidates.append({"scenario_id": scenario_id, "key": key, "family": scenario["family"], "text": text,
                                "tokens": count(text), "components": set(sample["components"]),
-                               "uses_image": sample["uses_image"], "model": sample["model"]})
+                               "uses_image": sample["uses_image"], "model": sample["model"],
+                               "has_tool": bool(scenario.get("tool_results")), "language": scenario["language"]})
     chosen, used = pick([c for c in candidates if c["tokens"] <= args.max_example_tokens], args.budget_tokens)
     base = (PROMPT_DIR / "teacher_prompt_v1.txt").read_text().strip()
     rules = (PROMPT_DIR / "design_rules.txt").read_text().strip()

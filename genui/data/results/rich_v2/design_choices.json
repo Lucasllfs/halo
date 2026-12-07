@@ -76,5 +76,90 @@
  ],
  "stock_market-ef21beb464e4-rich": [
   "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "flight_search-4120762e04ab-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "flight_search-510352aa05e1-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "flight_search-de09f6ce0306-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "comparison-6a785eabe5d2": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "comparison-acd975da7ef0": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "comparison-d1157067565d": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "info_collection_form-1a7f579eb0cc": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "info_collection_form-f45292228cab": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "info_collection_form-fec75f57ab41": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "how_to_guide-2a7e658a1f1f": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "how_to_guide-9f966cfc0a15": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "travel_itinerary-5f3e2d04e785": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "travel_itinerary-93f223e42468": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "user_data_viz-a0bcacf15285": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a",
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "planning_calculator-5358ca87182f": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "planning_calculator-d39f3cffc272": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "calendar_agenda-567f9a1dcb2a-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "calendar_agenda-ddd0cc72ecb5-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "expense_tracker-bf24e088eb54-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "expense_tracker-d1575948f693-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "database_query-b6e2d633f145-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "database_query-b9d481bad013-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "fitness_health-0dad2df4d2ce-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "fitness_health-ee45d490f3a1-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "project_tasks-e814aa238876-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "inbox_messages-0ab6bab07772-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "concept_explainer-21a2da853006": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "text_summary-1689d2a98939": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
  ]
 }

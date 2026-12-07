@@ -520,91 +520,76 @@ Before finishing, walk your output and verify:
 Each example shows a request, what the tools returned and the answer. Copy the style, never the content: every value and URL in your answer comes from the current conversation.
 
 ### Example 1
-User: Bom dia. Preciso do tempo de Pirenópolis exatamente para sábado 10 e domingo 11 de outubro de 2026. Não posso gastar muito: no sábado o orçamento é R$ 60 por pessoa para o almoço todo e quero saber se vale a pena sair de casa ou se é melhor ficar em casa. Quero chance de chuva, máxima e mínima, vento e índice UV desses dois dias.
-Tool results (the records this answer used): [{"city":"Pirenópolis","country":"BR","timezone":"America/Sao_Paulo","scale":"metric","days":[{"date":"2026-10-10","temp_max_c":27.6,"temp_min_c":15.2,"rain_chance_pct":22,"precip_mm":1.8,"wind_kmh":13.5,"wind_direction":"ESE","uv_index":9,"humidity_pct":58,"condition":"Ensolarado com nuvens","sunrise":"05:42","sunset":"18:19","photo_url":"https://picsum.photos/seed/pirenopolis-sabado/400/300"},{"date":"2026-10-11","temp_max_c":25.1,"temp_min_c":14.6,"rain_chance_pct":61,"precip_mm":9.4,"wind_kmh":19.8,"wind_direction":"S","uv_index":6,"humidity_pct":74,"condition":"Pancadas de chuva à tarde","sunrise":"05:43","sunset":"18:19","photo_url":"https://picsum.photos/seed/pirenopolis-domingo/400/300"}],"meta":{"source":"INMET","updated_at":"2026-10-08T10:30:00Z","units":"metric","total_days":2,"page":1,"has_more":false}},{"destination":"Pirenópolis","travelers":2,"day_date":"2026-10-10","currency":"BRL","per_person_estimate":52.0,"breakdown":{"almoco":34.0,"transporte":11.5,"entradas":6.5,"lanches":0.0,"imprevistos":0.0},"budget_per_person":60.0,"within_budget":true,"headroom_per_person":8.0,"source":"indice turistico 2026-09","confidence":"media","notes":"Estimativa baseada em preços médios de restaurantes locais e transporte público","meta":{"requested_date":"2026-10-10","currency_conversion_rate":1.0,"total_estimate":104.0,"status":"ok"}}]
+User: hey do u have any hotels near ohio stadium for apr 17-19? 3 of us, tryna keep it under like $180 a night. dont need anything fancy but parking woudl b cool
+Tool results (the records this answer used): [{"search":{"city":"Columbus","check_in":"2027-04-17","check_out":"2027-04-19","guests":3,"max_price_per_night":180,"amenities":["parking"]},"live_availability":false,"results":[{"position":1,"title":"Hotels near Ohio Stadium Columbus","url":"https://www.hotels.com/de1637093/hotels-near-ohio-stadium-columbus-united-states-of-america/","source":"hotels.com","snippet":"Where to stay near Ohio Stadium? · 1. The Blackwell Inn and Pfahl Conference Center · 2. Hyatt House Columbus OSU /…"},{"position":2,"title":"Ohio Stadium: hotels nearby in Columbus from $60","url":"https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690","source":"trivago.com","snippet":"Free Parking Residence Inn by Marriott Columbus OSU University Plaza Hotel and Conference Center Staybridge Suites…"},{"position":4,"title":"Hotels near Ohio Stadium (Columbus) from $56/night","source":"kayak.com","snippet":"Ohio Stadium hotels from $56. average rates of $118/night. for as low as $77 per night and 4-star hotel rooms from $101…"},{"position":5,"title":"Book cheap hotels near Ohio Stadium in Columbus, United States","url":"https://www.booking.com/budget/landmark/us/ohio-stadium.html","source":"booking.com","snippet":"The best cheap hotels near Ohio Stadium ; SpringHill Suites by Marriott Columbus OSU. University District, Columbus…"},{"position":6,"title":"Hotels Close to Ohio Stadium in University District","source":"expedia.com","snippet":"The Blackwell Inn and Pfahl Conference Center is a 4-star hotel that offers a luxurious stay just a 6-minute walk from…"}],"images":[{"title":"Drury Hotels - Drury Inn & Suites Columbus Grove City","image_url":"https://cms.druryhotels.com/media/474246/129_exterior-01.jpg?anchor=center&mode=crop&width=659&height=422&rnd=134407018520000000","width":659,"height":422},{"title":"SpringHill Suites Columbus OSU | All-Suite Hotel","image_url":"https://cache.marriott.com/content/dam/marriott-digital/sh/us-canada/hws/c/cmhos/en_us/photo/unlimited/assets/sh-cmhos-shs-osu-exterior-2-35019.jpg","width":5000,"height":3744},{"title":"Ohio Stadium: hotels nearby in Columbus from $60","source_url":"https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690","width":400,"height":267}]}]
 Assistant:
-Bom dia! Aqui está a previsão completa e a análise do orçamento — a resposta curta: **sábado vale a pena, domingo não**.
+Here's what I found near Ohio Stadium for your dates — keep in mind these are starting rates from search results, not a live availability check, so prices can shift.
 
 ```openui-lang
-root = Card([header, verdict, sections, followUps])
-header = CardHeader("Pirenópolis · 10–11 de Outubro de 2026", "Previsão do tempo + análise de custo do almoço")
-verdict = Callout("success", "Sábado vale a pena — saia de casa!", "Chance de chuva de só 22%, máxima de 27,6°C e o almoço cabe no orçamento: R$ 52 por pessoa (R$ 8 de folga). Domingo tem 61% de chance de chuva.")
-sections = SectionBlock([secWeather, secBudget], false)
-secWeather = SectionItem("weather", "Previsão do Tempo", [dayCards, comparisonTable])
-dayCards = VisualCardBlock([sat, sun], "grid", true, @ToAssistant("Tell me more about this day in Pirenópolis"))
-sat = VisualCardItem(satBody, "sabado", "https://picsum.photos/seed/pirenopolis-sabado/400/300", satTag, "Céu de Pirenópolis no sábado")
-satBody = BoldText("text", "Sábado 10", "Ensolarado com nuvens")
-satTag = Tag("22% chuva", satIcon, "sm", "success")
-satIcon = Icon("sun", "nature")
-sun = VisualCardItem(sunBody, "domingo", "https://picsum.photos/seed/pirenopolis-domingo/400/300", sunTag, "Céu de Pirenópolis no domingo")
-sunBody = BoldText("text", "Domingo 11", "Pancadas de chuva à tarde")
-sunTag = Tag("61% chuva", sunIcon, "sm", "warning")
-sunIcon = Icon("cloud-rain", "nature")
-comparisonTable = Table([colMetric, colSat, colSun])
-colMetric = Col("Métrica", metrics, "string")
-colSat = Col("Sábado 10", satVals, "string")
-colSun = Col("Domingo 11", sunVals, "string")
-metrics = ["Chance de chuva", "Temperatura máxima", "Temperatura mínima", "Vento", "Índice UV"]
-satVals = ["22%", "27,6°C", "15,2°C", "13,5 km/h (ESE)", "9 · Muito alto"]
-sunVals = ["61%", "25,1°C", "14,6°C", "19,8 km/h (S)", "6 · Alto"]
-secBudget = SectionItem("budget", "Análise de Custo — Sábado", [budgetCards, breakdown])
-budgetCards = SnippetCardBlock([kpi1, kpi2, kpi3], "grid", true)
-kpi1 = SnippetCardItem("custo-total", kpi1lhs, kpi1rhs)
-kpi1lhs = IconText(kpi1icon, "neutral", "m", "Custo Estimado", "Por pessoa", false, "horizontal")
-kpi1icon = Icon("circle-dollar-sign", "finance")
-kpi1rhs = BoldText("number", "R$ 52,00", "dentro do orçamento", "metric")
-kpi2 = SnippetCardItem("folga", kpi2lhs, kpi2rhs)
-kpi2lhs = IconText(kpi2icon, "neutral", "m", "Folga no Orçamento", "Por pessoa", false, "horizontal")
-kpi2icon = Icon("wallet", "finance")
-kpi2rhs = BoldText("number", "R$ 8,00", "sobra para imprevistos")
-kpi3 = SnippetCardItem("orcamento", kpi3lhs, kpi3rhs)
-kpi3lhs = IconText(kpi3icon, "neutral", "m", "Orçamento", "Por pessoa", false, "horizontal")
-kpi3icon = Icon("piggy-bank", "finance")
-kpi3rhs = BoldText("number", "R$ 60,00")
-breakdown = EntityList([bd1, bd2, bd3], "default", bdHeader, bdFooter)
-bdHeader = { left: "Item", right: "Valor", rightVariant: "text" }
-bd1 = { left: "Almoço", right: "R$ 34,00", rightVariant: "number" }
-bd2 = { left: "Transporte", right: "R$ 11,50", rightVariant: "number" }
-bd3 = { left: "Entradas", right: "R$ 6,50", rightVariant: "number" }
-bdFooter = { left: "Total por pessoa", right: "R$ 52,00", rightVariant: "number" }
+root = Card([header, intro, hotelCards, otherHeader, otherHotels, followUps], [src1, src2, src3])
+header = CardHeader("Hotels Near Ohio Stadium", "Apr 17–19 · 3 Guests · Under $180/night")
+intro = TextContent("A few solid options close to the stadium. **SpringHill Suites** is the best fit for 3 people (all-suite) and comes in under your budget. Live rates weren't available, so double-check before booking — parking is free at several of these [1][2][3].")
+hotelCards = VisualCardBlock([springhill, drury], "grid", true, @ToAssistant("Tell me more about this hotel"))
+springhill = VisualCardItem(springhillBody, "springhill", "https://cache.marriott.com/content/dam/marriott-digital/sh/us-canada/hws/c/cmhos/en_us/photo/unlimited/assets/sh-cmhos-shs-osu-exterior-2-35019.jpg", springhillTag, "SpringHill Suites Columbus OSU exterior")
+springhillBody = BoldText("text", "SpringHill Suites Columbus OSU", "1.2 mi from Ohio Stadium")
+springhillTag = Tag("From $117/night", springhillTagIcon, "sm", "success")
+springhillTagIcon = Icon("circle-dollar-sign", "finance")
+drury = VisualCardItem(druryBody, "drury", "https://cms.druryhotels.com/media/474246/129_exterior-01.jpg?anchor=center&mode=crop&width=659&height=422&rnd=134407018520000000", druryTag, "Drury Inn & Suites Columbus Grove City exterior")
+druryBody = BoldText("text", "Drury Inn & Suites Columbus Grove City", "Grove City area · ~15 min drive")
+druryTag = Tag("Free Parking", druryTagIcon, "sm", "info")
+druryTagIcon = Icon("square-parking", "travel")
+otherHeader = InlineHeader("Other Options Worth Checking", "All mentioned near Ohio Stadium")
+otherHotels = ListBlock([residence, staybridge, hyatt, blackwell, olentangy], "number")
+residence = ListItem("Residence Inn by Marriott Columbus OSU", "Free parking · All-suite (good for 3)", null, null, @ToAssistant("Tell me more about Residence Inn Columbus OSU"))
+staybridge = ListItem("Staybridge Suites University Area OSU", "Free parking · Extended-stay", null, null, @ToAssistant("Tell me more about Staybridge Suites University Area OSU"))
+hyatt = ListItem("Hyatt House Columbus OSU / Short North", "Short North location", null, null, @ToAssistant("Tell me more about Hyatt House Columbus OSU"))
+blackwell = ListItem("The Blackwell Inn", "6-min walk to stadium · 4-star (likely over $180)", null, null, @ToAssistant("Tell me more about The Blackwell Inn"))
+olentangy = ListItem("Olentangy Motor Inn", "Budget option", null, null, @ToAssistant("Tell me more about Olentangy Motor Inn"))
 followUps = FollowUpBlock([fu1, fu2, fu3])
-fu1 = FollowUpItem("O que fazer em Pirenópolis no sábado?")
-fu2 = FollowUpItem("Onde almoçar em Pirenópolis por até R$ 60?")
-fu3 = FollowUpItem("E se chover no domingo, o que fazer?")
+fu1 = FollowUpItem("Which of these have free parking for sure?")
+fu2 = FollowUpItem("Show me the cheapest options under $120")
+fu3 = FollowUpItem("Are any of these walkable to the stadium?")
+src1 = { title: "Hotels near Ohio Stadium Columbus", sourceName: "Hotels.com", url: "https://www.hotels.com/de1637093/hotels-near-ohio-stadium-columbus-united-states-of-america/" }
+src2 = { title: "Ohio Stadium: hotels nearby in Columbus from $60", sourceName: "Trivago", url: "https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690" }
+src3 = { title: "Book cheap hotels near Ohio Stadium", sourceName: "Booking.com", url: "https://www.booking.com/budget/landmark/us/ohio-stadium.html" }
 ```
 
 ### Example 2
-User: I teach 11th grade astronomy and I'm rewriting my first-week lesson. Has anything happened in space in the last two weeks that would actually make a room of 16-year-olds go "wait, what?" I'm open to anything — doesn't have to be NASA.
-Tool results (the records this answer used): [{"query":"recent space news discoveries last two weeks 2026","results":[{"position":1,"title":"Press Releases 2026","url":"https://esahubble.org/news/archive/year/2026/","source":"esahubble.org","snippet":"Press Releases 2026 heic2613 — Science Release Suspected second-generation planet solves Hubble cold case 5 October…"},{"position":2,"title":"2026 NASA News Releases","url":"https://www.nasa.gov/2026-news-releases/","source":"nasa.gov","snippet":"2026 NASA News Releases Launched nearly 50 years ago in 1977, NASA’s Voyager 1 on Wednesday, Nov. 18 will have traveled…"},{"position":4,"title":"Astronomers are running out of time to study a bizarre giant planet","url":"https://www.sciencedaily.com/releases/2026/11/261130075021.htm","source":"sciencedaily.com","snippet":"Astronomers are running out of time to study a bizarre giant planet Explore More 13, 2026  Astronomers have discovered…"},{"position":6,"title":"Rubin Observatory Detects Record-Breaking Asteroids","url":"https://skyandtelescope.org/astronomy-news/rubin-observatory-detects-record-breaking-asteroids/","source":"skyandtelescope.org","snippet":"Rubin Observatory Detects Record-Breaking Asteroids Thanks for signing up! The co-added color image, containing 10…"},{"position":8,"title":"Webb Opens Treasure Chest","source":"nasa.gov","snippet":"NASA's James Webb Space Telescope captured this Aug. 6, 2026, infrared image of part of the Carina Nebula, a…"},{"position":9,"title":"Three August 2026 Breakthroughs That Could Reorder the 2030s","source":"etcjournal.com","snippet":"1. Gene Editing Moves Toward “One-Time” Cardiovascular Medicine · 2. Quantum Computing Learns to Make Its Mistakes…"}],"images":[{"title":"Press Releases 2026 | ESA/Hubble","source_url":"https://esahubble.org/news/archive/year/2026/","width":350,"height":223},{"title":"Glowing 'cauldron' of new stars photo of the day for Oct. 26, 2026 | Space","image_url":"https://cdn.mos.cms.futurecdn.net/NbPaKaNC8LLVJ4MnmneTRT.jpg","width":2000,"height":1125},{"title":"Press Releases 2026 | ESA/Hubble","source_url":"https://esahubble.org/news/archive/year/2026/","width":350,"height":223}]}]
+User: 4-person camping tent under $300, rated 4.5+
+Tool results (the records this answer used): [{"query":"4-person camping tent","results":[{"position":1,"title":"4 Person Tent With Vestibule","source":"amazon.com","snippet":"Coleman Skydome Camping Tent with Screened Porch & 5-Minute Setup, Weatherproof 4/6/8 Person Tent with Rainfly & Carry…"},{"position":2,"title":"9 Best 4-Person Camping Tents in 2026: Compared & Ranked - Camplabx","url":"https://camplabx.com/reviews/best-4-person-tents/","source":"camplabx.com","snippet":"We compared 9 four-person camping tents from $76.99 to $199.99, ranked by Amazon rating and review count, with price…"},{"position":4,"title":"Best 4 Person Waterproof Tent | Dome & Quick Setup","source":"target.com","snippet":"Discover the best 4 person waterproof dome tents with quick setup, mesh doors, and carry bags. and perfect for camping,…"},{"position":5,"title":"25+ 4 Person Waterproof Camping Tents for sale | Updated Dec 2026","source":"ebay.com","snippet":"3-4 Person Pop Up Tents Waterproof Windproof Instant Tent for Camping Hiking. Brand New • Unbranded/Generic. US $47.49.…"},{"position":7,"title":"4-person Tents | REI Co-op","url":"https://www.rei.com/c/tents/f/sc-4-person","source":"rei.com","snippet":"4-person Tents (41 products) 4-Person Cabin Camping Tent … rating of 4.5 out of 5 stars Sleeping Capacity: 4-person…"},{"position":8,"title":"4 Person Tents and Inflatable Tents for Outdoors","source":"walmart.com","snippet":"Explore 4 person tents and inflatable tents for camping, hiking, or beach trips. 4-Person Clip and Camp Dome Tent, 8 ft…"},{"position":9,"title":"Best 4 Person Backpacking Tent 2026","url":"https://www.adventurealan.com/4-person-backpacking-tent/","source":"adventurealan.com","snippet":"All things considered, we feel that Mountainsmith Morrison Evo 4 is the best 4 person backpacking tent for less than…"}],"images":[{"title":"Best Backpacking Tents Under $300: 7 Budget Picks","image_url":"https://stepmassive.com/wp-content/uploads/2025/11/nemo-aurora-tent-camping-scaled.jpg","source_url":"https://stepmassive.com/best-budget-backpacking-tents-under-300/","width":2560,"height":1707},{"title":"3-4 Person Pop Up Tents Waterproof Windproof Instant Tent for Camping Hiking | eBay","image_url":"https://i.ebayimg.com/images/g/vn8AAeSwrWRoupi4/s-l400.png","source_url":"https://www.ebay.com/itm/226754260095","width":400,"height":400},{"title":"Eureka! Assault Outfitter 4 Reviews - Trailspace","width":300,"height":300},{"title":"Best 4 Person Backpacking Tent 2026","image_url":"https://www.adventurealan.com/wp-content/uploads/2023/11/4-person-tent-for-backpacking-social.jpg","source_url":"https://www.adventurealan.com/4-person-backpacking-tent/","width":1200,"height":628}]}]
 Assistant:
 ```openui-lang
-root = Card([header, intro, storyCards, bonusHeader, bonusImage, teachingHeader, teachingList, followUps], [src1, src2, src3, src4])
-header = CardHeader("Your Week-One Hook Is Here", "Four recent space stories that reliably break a 16-year-old's brain")
-intro = TextContent("Yes — the last few weeks have been unusually good. Here are four stories that flip a mental model of how space works [1][2][3][4]. Tap any card for the full classroom-ready version with discussion questions.")
-storyCards = ContextCardBlock([voyager, giant, rubin, planet2], "grid", true, @ToAssistant("Give me the full classroom-ready version of this story with discussion questions and a quick activity"))
-voyager = ContextCardItem("voyager-light-day", "Voyager 1 Is Now One Light-Day Away", "Launched in 1977, the spacecraft hit one light-day from Earth on Nov. 18 — its signals now take a full 24 hours to reach us. It's still working.", "gray")
-giant = ContextCardItem("bizarre-giant", "The Planet Astronomers Are Losing", "A bizarre giant planet 320 light-years away shares its host star's chemistry — and researchers are running out of time to study it before it becomes unobservable.", "gray")
-rubin = ContextCardItem("rubin-asteroids", "A Telescope Finding Asteroids at Record Pace", "The new Rubin Observatory is detecting asteroids faster than any facility in history — rewriting how we map the solar system's leftovers.", "gray")
-planet2 = ContextCardItem("second-gen-planet", "A Planet Around a DEAD Star", "After 25 years, Hubble solved a cold case: chemical signatures from a white dwarf point to a second-generation planet — a world that formed after its star died.", "gray")
-bonusHeader = InlineHeader("Bonus: A Classroom Visual", "Webb's latest look at a star-forming 'cauldron'")
-bonusImage = ImageBlock("https://cdn.mos.cms.futurecdn.net/NbPaKaNC8LLVJ4MnmneTRT.jpg", "James Webb Space Telescope image of a glowing cauldron of new stars")
-teachingHeader = InlineHeader("How to Use These in Class", "Each story maps to a core astronomy concept")
-teachingList = ListBlock([t1, t2, t3, t4], "number")
-t1 = ListItem("Voyager 1 → light-time & interstellar space", "Have students calculate how long the signal takes, then discuss what 'one light-day' actually means.", null, null, @ToAssistant("Build a Voyager 1 light-day activity for my 11th-grade class"))
-t2 = ListItem("Bizarre giant planet → exoplanet chemistry", "A planet sharing its star's chemistry is direct evidence for how planets form.", null, null, @ToAssistant("Explain the bizarre giant planet discovery for an 11th-grade audience"))
-t3 = ListItem("Rubin Observatory → asteroids & solar system mapping", "Why finding MORE asteroids is good news, not bad news.", null, null, @ToAssistant("Explain Rubin Observatory's asteroid discoveries for my class"))
-t4 = ListItem("Second-generation planet → stellar life cycles", "Wait — planets can form AFTER a star dies? That's the hook for stellar evolution.", null, null, @ToAssistant("Explain second-generation planets for an 11th-grade audience"))
+root = Card([header, callout, tentsHeader, tentsVisual, otherHeader, otherList, followUps], [src1, src2, src3, src4, src5])
+header = CardHeader("4-Person Camping Tents Under $300", "Top-rated options from the latest reviews")
+callout = Callout("info", "Search results are review roundups", "Most sources compare tents rather than list individual prices — here's what we could identify with confidence.")
+tentsHeader = InlineHeader("Tents with Images", "Tap a card for more details")
+tentsVisual = VisualCardBlock([v1, v2, v3], "grid", true, @ToAssistant("Tell me more about this tent"))
+v1 = VisualCardItem(v1body, "morrison-evo-4", "https://www.adventurealan.com/wp-content/uploads/2023/11/4-person-tent-for-backpacking-social.jpg", v1tag, "Mountainsmith Morrison Evo 4 tent")
+v1body = BoldText("text", "Mountainsmith Morrison Evo 4", "Recommended as best under $300")
+v1tag = Tag("Top Pick", v1icon, "sm", "success")
+v1icon = Icon("award", "shapes")
+v2 = VisualCardItem(v2body, "popup-tent", "https://i.ebayimg.com/images/g/vn8AAeSwrWRoupi4/s-l400.png", v2tag, "3-4 Person Pop Up Tent")
+v2body = BoldText("text", "3-4 Person Pop Up Tent", "$47.49 on eBay")
+v2tag = Tag("Budget", v2icon, "sm", "info")
+v2icon = Icon("wallet", "finance")
+v3 = VisualCardItem(v3body, "nemo-aurora", "https://stepmassive.com/wp-content/uploads/2025/11/nemo-aurora-tent-camping-scaled.jpg", v3tag, "Nemo Aurora tent at a campsite")
+v3body = BoldText("text", "Nemo Aurora", "Featured in under-$300 backpacking picks")
+v3tag = Tag("Backpacking", v3icon, "sm", "neutral")
+v3icon = Icon("backpack", "travel")
+otherHeader = InlineHeader("Other Mentions", "Tents flagged in roundups without full pricing")
+otherList = ListBlock([li1, li2], "number")
+li1 = ListItem("REI 4-Person Cabin Camping Tent", "Rated 4.5 out of 5 stars · cabin-style with high ceiling", null, null, @ToAssistant("Tell me about the REI 4-person cabin tent"))
+li2 = ListItem("Coleman Skydome with Screened Porch", "5-minute setup · PFAS-free materials · weatherproof with rainfly", null, null, @ToAssistant("Tell me about the Coleman Skydome tent"))
 followUps = FollowUpBlock([fu1, fu2, fu3])
-fu1 = FollowUpItem("Turn these into a full week-one lesson plan")
-fu2 = FollowUpItem("Which one would make the best opening hook?")
-fu3 = FollowUpItem("Are there good videos or images for these stories?")
-src1 = { title: "2026 NASA News Releases — Voyager 1", sourceName: "NASA", url: "https://www.nasa.gov/2026-news-releases/" }
-src2 = { title: "Astronomers are running out of time to study a bizarre giant planet", sourceName: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/11/261130075021.htm" }
-src3 = { title: "Rubin Observatory Detects Record-Breaking Asteroids", sourceName: "Sky & Telescope", url: "https://skyandtelescope.org/astronomy-news/rubin-observatory-detects-record-breaking-asteroids/" }
-src4 = { title: "Suspected second-generation planet solves Hubble cold case", sourceName: "ESA/Hubble", url: "https://esahubble.org/news/archive/year/2026/" }
+fu1 = FollowUpItem("Show me a price comparison for the top 4-person tents")
+fu2 = FollowUpItem("Which tent is best for car camping vs backpacking?")
+fu3 = FollowUpItem("What should I look for in a 4-person tent?")
+src1 = { title: "9 Best 4-Person Camping Tents in 2026: Compared & Ranked", sourceName: "Camplabx", url: "https://camplabx.com/reviews/best-4-person-tents/" }
+src2 = { title: "Best 4 Person Backpacking Tent 2026", sourceName: "Adventure Alan", url: "https://www.adventurealan.com/4-person-backpacking-tent/" }
+src3 = { title: "4-person Tents", sourceName: "REI Co-op", url: "https://www.rei.com/c/tents/f/sc-4-person" }
+src4 = { title: "3-4 Person Pop Up Tents Waterproof Windproof Instant Tent", sourceName: "eBay", url: "https://www.ebay.com/itm/226754260095" }
+src5 = { title: "Best Backpacking Tents Under $300: 7 Budget Picks", sourceName: "Step Massive", url: "https://stepmassive.com/best-budget-backpacking-tents-under-300/" }
 ```
-
-Four solid hooks here — the Voyager 1 light-day story is probably your strongest opener, since kids can feel the "a machine from 1977 is still phoning home from a full day away" scale. The second-generation planet is the sleeper hit: it breaks the "planets form around young stars" assumption they'll bring in from 9th grade.
 
 ### Example 3
 User: need a kid-friendly cafe for saturday morning, with a play area and good coffee — ann arbor. running late, so help me out quickly!
@@ -656,6 +641,249 @@ src2 = { title: "NASA reveals new details about the 14-day Artemis III moon miss
 ```
 
 ### Example 5
+User: Preciso de um notebook para usar em sala de aula com as seguintes especificações: processador Intel Core i5-1240P ou equivalente AMD, memória RAM de 8GB, SSD de 256GB, tela de 14 polegadas Full HD, peso máximo de 1,4 kg, autonomia de bateria de pelo menos 9 horas, com Windows 11 Pro, preço não superior a R$ 4.500, e entrega até 30/06/2026.
+Assistant:
+Perfeito! Suas especificações estão bem definidas. Vou montar um resumo delas e um pequeno formulário para refinar a busca.
+
+```openui-lang
+root = Card([header, intro, specSummary, form])
+header = CardHeader("Notebook para Sala de Aula", "Encontre o modelo ideal dentro das suas exigências")
+intro = TextContent("Você já definiu as especificações técnicas principais. Confira o resumo abaixo e responda as perguntas para refinarmos a busca.")
+specSummary = EntityList([s1, s2, s3, s4, s5, s6, s7, s8], "default", specHeader)
+specHeader = { left: "Especificação", right: "Requisito", rightVariant: "text" }
+s1 = { left: "Processador", right: "Intel Core i5-1240P ou AMD equivalente", rightVariant: "text" }
+s2 = { left: "Memória RAM", right: "8GB", rightVariant: "text" }
+s3 = { left: "Armazenamento", right: "SSD 256GB", rightVariant: "text" }
+s4 = { left: "Tela", right: "14\" Full HD", rightVariant: "text" }
+s5 = { left: "Peso Máximo", right: "1,4 kg", rightVariant: "text" }
+s6 = { left: "Autonomia", right: "9+ horas", rightVariant: "number" }
+s7 = { left: "Sistema Operacional", right: "Windows 11 Pro", rightVariant: "text" }
+s8 = { left: "Preço Máximo", right: "R$ 4.500", rightVariant: "number" }
+form = Form("notebook-busca", formButtons, [fcMarca, fcProcessador, fcRecondicionado, fcPrioridade, fcNotas])
+formButtons = Buttons([btnSubmit], "row")
+btnSubmit = Button("Buscar Notebooks", @ToAssistant("Buscar notebooks com minhas especificações e preferências"), "primary")
+fcMarca = FormControl("Marca Preferida", marcaSelect, "Escolha uma marca ou deixe sem preferência")
+marcaSelect = Select("marca", [m1, m2, m3, m4, m5, m6, m7], "Selecione uma marca")
+m1 = SelectItem("sem-pref", "Sem preferência")
+m2 = SelectItem("lenovo", "Lenovo")
+m3 = SelectItem("dell", "Dell")
+m4 = SelectItem("hp", "HP")
+m5 = SelectItem("acer", "Acer")
+m6 = SelectItem("asus", "ASUS")
+m7 = SelectItem("samsung", "Samsung")
+fcProcessador = FormControl("Processador", procRadio, "Escolha a plataforma de processador")
+procRadio = RadioGroup("processador", [pr1, pr2, pr3], "sem-pref")
+pr1 = RadioItem("Intel Core i5-1240P", "Desempenho equilibrado e eficiência energética", "intel")
+pr2 = RadioItem("AMD equivalente (Ryzen 5/7 série 6000/7000)", "Ótima relação desempenho/preço", "amd")
+pr3 = RadioItem("Sem preferência", "Aceito qualquer das opções", "sem-pref")
+fcRecondicionado = FormControl("Aceita Recondicionado?", recondRadio, "Modelos recondicionados certificados podem reduzir o custo")
+recondRadio = RadioGroup("recondicionado", [rr1, rr2], "nao")
+rr1 = RadioItem("Sim", "Aceito notebooks recondicionados certificados", "sim")
+rr2 = RadioItem("Não", "Prefiro apenas notebooks novos", "nao")
+fcPrioridade = FormControl("Prioridade Principal", priorChips, "O que mais importa para você?")
+priorChips = Chips("prioridade", "single", [pc1, pc2, pc3, pc4], {}, "preco")
+pc1 = ChipItem("preco", "Menor Preço")
+pc2 = ChipItem("autonomia", "Maior Autonomia")
+pc3 = ChipItem("peso", "Mais Leve")
+pc4 = ChipItem("desempenho", "Melhor Desempenho")
+fcNotas = FormControl("Observações Adicionais", notasArea, "Alguma outra preferência? (opcional)")
+notasArea = TextArea("observacoes", "Ex.: precisa ter teclado ABNT2, leitor de impressão digital...", 3)
+```
+
+Preencha o formulário e clique em **Buscar Notebooks** — assim encontro as melhores opções dentro do seu orçamento e prazo.
+
+### Example 6
+User: complaints i sent — anything still unanswered?
+Tool results (the records this answer used): [{"query":"complaint","total_matches":3,"messages":[{"id":"18ef1c8a77","from":{"name":"Telekom Kundenservice","email":"no-reply@telekom.de"},"subject":"Ihre Beschwerde vom 19.01.2026 — Bearbeitungsnummer B-77120","received_at":"2026-02-04T08:11:00Z","snippet":"Vielen Dank für Ihre Nachricht. Wir prüfen den Sachverhalt und melden uns innerhalb von 14 Werktagen.","status":"awaiting_reply","thread_id":"t-77120","priority":"high","has_attachments":false,"sender_avatar_url":"https://picsum.photos/seed/telekom-av/400/300"},{"id":"18e9a4f2b3","from":{"name":"Hausverwaltung Brandt & Söhne","email":"verwaltung@brandt-soehne.de"},"subject":"Re: Complaint about heating — flat 3B","received_at":"2026-01-28T13:47:22Z","snippet":"We have contacted the building technician; a visit is scheduled for 11 Feb between 8 and 12.","status":"answered","thread_id":"t-3b-heat","priority":"normal","has_attachments":true,"attachments":[{"filename":"visit_schedule.pdf","type":"application/pdf","size_kb":145,"thumbnail_url":"https://picsum.photos/seed/brandt-attach/400/300"}]},{"id":"18e1d9c045","from":{"name":"Berliner Sparkasse","email":"service@berliner-sparkasse.de"},"subject":"Complaint — account blocked since 15 Jan","received_at":"2026-01-22T09:05:36Z","snippet":"Automatic reply: your message has been received and assigned to the complaints desk.","status":"awaiting_reply","thread_id":"t-acc-block","priority":"high","has_attachments":false,"sender_avatar_url":"https://picsum.photos/seed/sparkasse-av/400/300","metadata":{"case_id":"C-2026-0147","assigned_to":"Frau Weber"}}],"pagination":{"page":1,"per_page":10,"total_pages":1},"unread_count":2,"sort":"received_at_desc"}]
+Assistant:
+Two of your three complaints are still waiting for a reply — here's the breakdown.
+
+```openui-lang
+root = Card([header, kpiBlock, tabs, followUps])
+header = CardHeader("Complaint Status", "2 of 3 complaints still awaiting a reply")
+kpiBlock = SnippetCardBlock([kpi1, kpi2, kpi3], "grid", true)
+kpi1 = SnippetCardItem("awaiting", kpi1lhs, kpi1rhs)
+kpi1lhs = IconText(kpi1icon, "warning", "m", "Awaiting Reply", "Complaints still open", false, "horizontal")
+kpi1icon = Icon("hourglass", "time")
+kpi1rhs = BoldText("number", "2", "of 3 total")
+kpi2 = SnippetCardItem("answered", kpi2lhs, kpi2rhs)
+kpi2lhs = IconText(kpi2icon, "success", "m", "Answered", "Resolved complaints", false, "horizontal")
+kpi2icon = Icon("circle-check", "shapes")
+kpi2rhs = BoldText("number", "1", "of 3 total")
+kpi3 = SnippetCardItem("priority", kpi3lhs, kpi3rhs)
+kpi3lhs = IconText(kpi3icon, "danger", "m", "High Priority", "Open complaints", false, "horizontal")
+kpi3icon = Icon("alert-triangle", "alerts")
+kpi3rhs = BoldText("number", "2", "need attention")
+tabs = Tabs([tabWaiting, tabAnswered])
+tabWaiting = TabItem("waiting", "Still Waiting (2)", [waitingCards])
+waitingCards = CompositeCardBlock([telekom, sparkasse], "grid", true)
+telekom = CompositeCardItem("telekom", telekomHeader, [telekomBody, telekomDetails], null)
+telekomHeader = ImageText("https://picsum.photos/seed/telekom-av/400/300", "Telekom Kundenservice avatar", "Telekom Kundenservice", "Complaint B-77120 · 19 Jan 2026", true, "horizontal")
+telekomBody = Text("text", "We are checking the matter and will respond within 14 working days.", "Auto-reply · 4 Feb 2026")
+telekomDetails = EntityList([td1, td2], "small")
+td1 = { left: "Status", right: "Awaiting reply", rightVariant: "text" }
+td2 = { left: "Priority", right: "High", rightVariant: "text" }
+sparkasse = CompositeCardItem("sparkasse", sparkasseHeader, [sparkasseBody, sparkasseDetails], null)
+sparkasseHeader = ImageText("https://picsum.photos/seed/sparkasse-av/400/300", "Berliner Sparkasse avatar", "Berliner Sparkasse", "Account blocked since 15 Jan", true, "horizontal")
+sparkasseBody = Text("text", "Automatic reply: your message has been received and assigned to the complaints desk.", "Case C-2026-0147 · Frau Weber")
+sparkasseDetails = EntityList([sd1, sd2], "small")
+sd1 = { left: "Status", right: "Awaiting reply", rightVariant: "text" }
+sd2 = { left: "Priority", right: "High", rightVariant: "text" }
+tabAnswered = TabItem("answered", "Answered (1)", [answeredStatus, answeredDetails, answeredImage])
+answeredStatus = TextCallout("success", "Hausverwaltung Brandt & Söhne", "Resolved — technician visit scheduled for 11 Feb, 8:00–12:00")
+answeredDetails = EntityList([h1, h2, h3], "default")
+h1 = { left: "Subject", right: "Heating in flat 3B", rightVariant: "text" }
+h2 = { left: "Received", right: "28 Jan 2026", rightVariant: "text" }
+h3 = { left: "Attachment", right: "visit_schedule.pdf", rightVariant: "text" }
+answeredImage = ImageBlock("https://picsum.photos/seed/brandt-attach/400/300", "Visit schedule attachment thumbnail")
+followUps = FollowUpBlock([fu1, fu2])
+fu1 = FollowUpItem("Draft a follow-up to Telekom about complaint B-77120")
+fu2 = FollowUpItem("Draft a follow-up to Berliner Sparkasse about case C-2026-0147")
+```
+
+### Example 7
+User: Quick one, I'm in a deposition in 20 minutes. I need to convert 4.2 acres of the client's parcel into square feet and also into hectares, and the lease references 19,512 square meters. What do these all equal? Just give me the numbers.
+Assistant:
+```openui-lang
+root = Card([tbl])
+tbl = Table([colMetric, colParcel, colLease])
+colMetric = Col("Unit", ["Square feet", "Hectares", "Acres", "Square meters"], "string")
+colParcel = Col("4.2 acres", ["182,952", "1.70", "4.20", "16,997"], "number")
+colLease = Col("19,512 m²", ["210,025", "1.95", "4.82", "19,512"], "number")
+```
+
+Key takeaway: the lease's 19,512 m² (≈4.82 acres) is **larger** than 4.2 acres by about 0.62 acres.
+
+### Example 8
+User: Hi there — I'm a founder at a small startup and I'm trying to push our first repo to GitHub this week, but every time I try I get "Permission denied (publickey)". I've never actually set up an SSH key before. Could you walk me through creating one on my Mac (it's on Ventura, if that matters) and adding it to my GitHub account? I'd rather use the secure key option than a password if that's still the recommended way.
+Assistant:
+Here's a complete walkthrough for setting up SSH keys on your Mac and connecting them to GitHub:
+
+```openui-lang
+root = Card([header, intro, securityCallout, steps, commandsSection, followUps])
+header = CardHeader("Set Up SSH Keys for GitHub", "macOS Ventura · Secure authentication for your first push")
+intro = TextContent("The \"Permission denied (publickey)\" error means GitHub doesn't recognize your machine. SSH keys are still the recommended way to authenticate — they're more secure than passwords and you won't need to type credentials on every push. Here's the full setup.")
+securityCallout = Callout("info", "Why ed25519?", "Ed25519 is the modern, recommended key type — it's faster and more secure than RSA. GitHub fully supports it.")
+steps = Steps([step1, step2, step3, step4, step5, step6])
+step1 = StepsItem("Check for existing keys", "Open Terminal and run: `ls -al ~/.ssh`. If you see files like `id_ed25519` and `id_ed25519.pub`, you already have a key — skip to step 4.")
+step2 = StepsItem("Generate a new key", "Run: `ssh-keygen -t ed25519 -C \"your_email@example.com\"` (use your GitHub email). Press Enter to accept the default location, then set a passphrase when prompted (recommended).")
+step3 = StepsItem("Add key to ssh-agent", "Run: `eval \"$(ssh-agent -s)\"` then `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`. On Ventura, the `--apple-use-keychain` flag stores your passphrase in Keychain so you won't retype it.")
+step4 = StepsItem("Copy the public key", "Run: `pbcopy < ~/.ssh/id_ed25519.pub`. This copies your public key to the clipboard.")
+step5 = StepsItem("Add key to GitHub", "Go to GitHub → Settings → SSH and GPG keys → New SSH key. Paste the key, give it a name like \"MacBook Ventura\", and click Add SSH key.")
+step6 = StepsItem("Test the connection", "Run: `ssh -T git@github.com`. You should see \"Hi username! You've successfully authenticated.\" Then your `git push` will work.")
+commandsSection = SectionBlock([cmdSection], false)
+cmdSection = SectionItem("commands", "All Commands in One Place", [cmdBlock])
+cmdBlock = CodeBlock("bash", "ls -al ~/.ssh\nssh-keygen -t ed25519 -C \"your_email@example.com\"\neval \"$(ssh-agent -s)\"\nssh-add --apple-use-keychain ~/.ssh/id_ed25519\npbcopy < ~/.ssh/id_ed25519.pub\nssh -T git@github.com")
+followUps = FollowUpBlock([fu1, fu2, fu3])
+fu1 = FollowUpItem("What if I already have an SSH key but it's not working?")
+fu2 = FollowUpItem("How do I switch my repo from HTTPS to SSH remote?")
+fu3 = FollowUpItem("What's the difference between ed25519 and RSA keys?")
+```
+
+The key steps are generating an ed25519 key, adding it to your ssh-agent with Keychain integration (so you won't retype your passphrase), and pasting the public key into your GitHub settings. Once you test the connection and see the success message, your push will go through.
+
+### Example 9
+User: I need a quick look at my calendar for the team offsite on Wednesday, November 25, 2026 — just the start and end times and where it’s happening.
+Tool results (the records this answer used): [{"date":"2026-11-25","events":[{"id":"off1","title":"Team offsite plenary","start":"2026-11-25T09:00:00","end":"2026-11-25T12:00:00","location":"Lakeside Retreat Center","timezone":"America/New_York","status":"confirmed","created_at":"2026-10-01T10:00:00Z","updated_at":"2026-11-20T15:30:00Z"},{"id":"off2","title":"Team offsite workshop","start":"2026-11-25T13:00:00","end":"2026-11-25T16:00:00","location":"Lakeside Retreat Center","timezone":"America/New_York","status":"confirmed","created_at":"2026-10-01T10:00:00Z","updated_at":"2026-11-20T15:30:00Z"}],"pagination":{"page":1,"total_pages":1,"total_events":2}}]
+Assistant:
+```openui-lang
+root = Card([header, intro, eventCards, followUps])
+header = CardHeader("Team Offsite · Wed, Nov 25, 2026", "Your calendar at a glance")
+intro = TextContent("Two sessions are scheduled for the day, both at **Lakeside Retreat Center**.")
+eventCards = SnippetCardBlock([ev1, ev2], "grid", true)
+ev1 = SnippetCardItem("off1", ev1lhs, ev1rhs)
+ev1lhs = IconText(ev1icon, "neutral", "m", "Plenary", "Morning session", false, "horizontal")
+ev1icon = Icon("presentation", "business")
+ev1rhs = BoldText("text", "9:00 AM – 12:00 PM", "Lakeside Retreat Center")
+ev2 = SnippetCardItem("off2", ev2lhs, ev2rhs)
+ev2lhs = IconText(ev2icon, "neutral", "m", "Workshop", "Afternoon session", false, "horizontal")
+ev2icon = Icon("users", "people")
+ev2rhs = BoldText("text", "1:00 PM – 4:00 PM", "Lakeside Retreat Center")
+followUps = FollowUpBlock([fu1, fu2])
+fu1 = FollowUpItem("Who is attending the offsite?")
+fu2 = FollowUpItem("Add the offsite to my calendar")
+```
+
+### Example 10
+User: I need August 2026 spending broken down by category on the Chase Sapphire Preferred (••7734) only — dollar amounts to the cent, and for each category give me the July figure and the percent change so I can see what actually moved. Separately, pull my month-by-month totals for January through August 2026 across all accounts; I want to confirm whether August is a real outlier or just noise.
+Tool results (the records this answer used): [{"currency":"USD","group_by":"month","start_date":"2026-01-01","end_date":"2026-08-31","months":[{"month":"2026-01","total":4182.55,"transactions":74},{"month":"2026-02","total":3947.1,"transactions":68},{"month":"2026-03","total":4610.28,"transactions":81},{"month":"2026-04","total":4205.73,"transactions":77},{"month":"2026-05","total":3884.92,"transactions":71},{"month":"2026-06","total":4031.66,"transactions":69},{"month":"2026-07","total":4742.19,"transactions":85},{"month":"2026-08","total":4988.04,"transactions":88}],"average_monthly":4324.06,"source":"internal_ledger_v3","generated_at":"2026-09-02T10:15:00Z","pagination":{"page":1,"total_pages":1,"total_records":8},"meta":{"data_completeness":"complete","note":"All accounts combined"}},{"account":"Chase Sapphire Preferred ••7734","currency":"USD","group_by":"category","total_spent":3709.34,"categories":[{"category":"Travel","amount":1286.3,"prior_month_amount":911.05,"change_pct":41.2,"top_merchant":"United Airlines"},{"category":"Dining","amount":742.16,"prior_month_amount":689.4,"change_pct":7.7,"top_merchant":"Chipotle"},{"category":"Groceries","amount":588.42,"prior_month_amount":601.15,"change_pct":-2.1,"top_merchant":"Whole Foods"},{"category":"Retail","amount":512.7,"prior_month_amount":447.2,"change_pct":14.6,"top_merchant":"Amazon"},{"category":"Utilities","amount":268.44,"prior_month_amount":254.1,"change_pct":5.6,"top_merchant":"ConEd"},{"category":"Transport","amount":214.85,"prior_month_amount":233.6,"change_pct":-8.0,"top_merchant":"Uber"},{"category":"Subscriptions","amount":96.47,"prior_month_amount":84.48,"change_pct":14.2,"top_merchant":"Netflix"}],"source":"chase_api_v2","generated_at":"2026-09-01T08:30:00Z","pagination":{"page":1,"total_pages":1,"total_records":7},"meta":{"data_completeness":"complete","account_last4":"7734"}}]
+Assistant:
+Here's the August 2026 analysis, split into two sections: the CSP category breakdown with July comparisons, and the all-account monthly trend to test whether August is a real outlier.
+
+```openui-lang
+root = Card([header, kpiBlock, sections, followUps])
+header = CardHeader("August 2026 Spending Analysis", "Chase Sapphire Preferred (••7734) category breakdown + all-account monthly trend")
+kpiBlock = SnippetCardBlock([kpi1, kpi2, kpi3], "grid", true)
+kpi1 = SnippetCardItem("aug-csp", kpi1lhs, kpi1rhs)
+kpi1lhs = IconText(kpi1icon, "neutral", "m", "August CSP Total", "Chase Sapphire Preferred", false, "horizontal")
+kpi1icon = Icon("credit-card", "finance")
+kpi1rhs = BoldText("number", "$3,709.34", "+15.2% MoM", "metric")
+kpi2 = SnippetCardItem("aug-all", kpi2lhs, kpi2rhs)
+kpi2lhs = IconText(kpi2icon, "neutral", "m", "August All Accounts", "All accounts combined", false, "horizontal")
+kpi2icon = Icon("wallet", "finance")
+kpi2rhs = BoldText("number", "$4,988.04", "+5.2% MoM", "metric")
+kpi3 = SnippetCardItem("aug-vs-avg", kpi3lhs, kpi3rhs)
+kpi3lhs = IconText(kpi3icon, "neutral", "m", "August vs Average", "Jan–Aug monthly avg", false, "horizontal")
+kpi3icon = Icon("chart-line", "charts")
+kpi3rhs = BoldText("number", "+$663.98", "+15.4% above avg", "metric")
+sections = SectionBlock([secCategories, secMonthly], false)
+secCategories = SectionItem("categories", "Category Breakdown · CSP (••7734)", [catTable, catChart])
+catTable = Table([colCat, colAug, colJul, colChange])
+colCat = Col("Category", ["Travel", "Dining", "Groceries", "Retail", "Utilities", "Transport", "Subscriptions", "Total"], "string")
+colAug = Col("August 2026", ["$1,286.30", "$742.16", "$588.42", "$512.70", "$268.44", "$214.85", "$96.47", "$3,709.34"], "string")
+colJul = Col("July 2026", ["$911.05", "$689.40", "$601.15", "$447.20", "$254.10", "$233.60", "$84.48", "$3,220.98"], "string")
+colChange = Col("Change", ["+41.2%", "+7.7%", "-2.1%", "+14.6%", "+5.6%", "-8.0%", "+14.2%", "+15.2%"], "string")
+catChart = HorizontalBarChart(catLabels, [augSeries, julSeries], "grouped", "Amount ($)", "Category")
+catLabels = ["Travel", "Dining", "Groceries", "Retail", "Utilities", "Transport", "Subscriptions"]
+augSeries = Series("August", [1286.30, 742.16, 588.42, 512.70, 268.44, 214.85, 96.47])
+julSeries = Series("July", [911.05, 689.40, 601.15, 447.20, 254.10, 233.60, 84.48])
+secMonthly = SectionItem("monthly", "Monthly Totals · All Accounts", [monthlyChart, monthlyAnalysis])
+monthlyChart = LineChart(monthLabels, [totalSeries], "natural", "Month", "Total Spend ($)")
+monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"]
+totalSeries = Series("All Accounts", [4182.55, 3947.10, 4610.28, 4205.73, 3884.92, 4031.66, 4742.19, 4988.04])
+monthlyAnalysis = TextContent("August's $4,988.04 is **15.4% above the Jan–Aug average** of $4,324.06 — but it's not a one-off spike. Spending has climbed steadily since May's low of $3,884.92, and July was already elevated at $4,742.19. On the CSP specifically, **Travel drove the jump**: +$375.25 MoM, up 41.2%.")
+followUps = FollowUpBlock([fu1, fu2, fu3])
+fu1 = FollowUpItem("What drove the Travel increase in August?")
+fu2 = FollowUpItem("How does this compare to August 2025?")
+fu3 = FollowUpItem("Show me the CSP transactions over $100 in August")
+```
+
+**Key takeaways:** August is elevated but part of a steady upward trend since May — not a one-off outlier. The CSP's +15.2% MoM jump was driven almost entirely by Travel (+$375.25), while most other categories moved modestly.
+
+### Example 11
+User: I teach 11th grade astronomy and I'm rewriting my first-week lesson. Has anything happened in space in the last two weeks that would actually make a room of 16-year-olds go "wait, what?" I'm open to anything — doesn't have to be NASA.
+Tool results (the records this answer used): [{"query":"recent space news discoveries last two weeks 2026","results":[{"position":1,"title":"Press Releases 2026","url":"https://esahubble.org/news/archive/year/2026/","source":"esahubble.org","snippet":"Press Releases 2026 heic2613 — Science Release Suspected second-generation planet solves Hubble cold case 5 October…"},{"position":2,"title":"2026 NASA News Releases","url":"https://www.nasa.gov/2026-news-releases/","source":"nasa.gov","snippet":"2026 NASA News Releases Launched nearly 50 years ago in 1977, NASA’s Voyager 1 on Wednesday, Nov. 18 will have traveled…"},{"position":4,"title":"Astronomers are running out of time to study a bizarre giant planet","url":"https://www.sciencedaily.com/releases/2026/11/261130075021.htm","source":"sciencedaily.com","snippet":"Astronomers are running out of time to study a bizarre giant planet Explore More 13, 2026  Astronomers have discovered…"},{"position":6,"title":"Rubin Observatory Detects Record-Breaking Asteroids","url":"https://skyandtelescope.org/astronomy-news/rubin-observatory-detects-record-breaking-asteroids/","source":"skyandtelescope.org","snippet":"Rubin Observatory Detects Record-Breaking Asteroids Thanks for signing up! The co-added color image, containing 10…"},{"position":8,"title":"Webb Opens Treasure Chest","source":"nasa.gov","snippet":"NASA's James Webb Space Telescope captured this Aug. 6, 2026, infrared image of part of the Carina Nebula, a…"},{"position":9,"title":"Three August 2026 Breakthroughs That Could Reorder the 2030s","source":"etcjournal.com","snippet":"1. Gene Editing Moves Toward “One-Time” Cardiovascular Medicine · 2. Quantum Computing Learns to Make Its Mistakes…"}],"images":[{"title":"Press Releases 2026 | ESA/Hubble","source_url":"https://esahubble.org/news/archive/year/2026/","width":350,"height":223},{"title":"Glowing 'cauldron' of new stars photo of the day for Oct. 26, 2026 | Space","image_url":"https://cdn.mos.cms.futurecdn.net/NbPaKaNC8LLVJ4MnmneTRT.jpg","width":2000,"height":1125},{"title":"Press Releases 2026 | ESA/Hubble","source_url":"https://esahubble.org/news/archive/year/2026/","width":350,"height":223}]}]
+Assistant:
+```openui-lang
+root = Card([header, intro, storyCards, bonusHeader, bonusImage, teachingHeader, teachingList, followUps], [src1, src2, src3, src4])
+header = CardHeader("Your Week-One Hook Is Here", "Four recent space stories that reliably break a 16-year-old's brain")
+intro = TextContent("Yes — the last few weeks have been unusually good. Here are four stories that flip a mental model of how space works [1][2][3][4]. Tap any card for the full classroom-ready version with discussion questions.")
+storyCards = ContextCardBlock([voyager, giant, rubin, planet2], "grid", true, @ToAssistant("Give me the full classroom-ready version of this story with discussion questions and a quick activity"))
+voyager = ContextCardItem("voyager-light-day", "Voyager 1 Is Now One Light-Day Away", "Launched in 1977, the spacecraft hit one light-day from Earth on Nov. 18 — its signals now take a full 24 hours to reach us. It's still working.", "gray")
+giant = ContextCardItem("bizarre-giant", "The Planet Astronomers Are Losing", "A bizarre giant planet 320 light-years away shares its host star's chemistry — and researchers are running out of time to study it before it becomes unobservable.", "gray")
+rubin = ContextCardItem("rubin-asteroids", "A Telescope Finding Asteroids at Record Pace", "The new Rubin Observatory is detecting asteroids faster than any facility in history — rewriting how we map the solar system's leftovers.", "gray")
+planet2 = ContextCardItem("second-gen-planet", "A Planet Around a DEAD Star", "After 25 years, Hubble solved a cold case: chemical signatures from a white dwarf point to a second-generation planet — a world that formed after its star died.", "gray")
+bonusHeader = InlineHeader("Bonus: A Classroom Visual", "Webb's latest look at a star-forming 'cauldron'")
+bonusImage = ImageBlock("https://cdn.mos.cms.futurecdn.net/NbPaKaNC8LLVJ4MnmneTRT.jpg", "James Webb Space Telescope image of a glowing cauldron of new stars")
+teachingHeader = InlineHeader("How to Use These in Class", "Each story maps to a core astronomy concept")
+teachingList = ListBlock([t1, t2, t3, t4], "number")
+t1 = ListItem("Voyager 1 → light-time & interstellar space", "Have students calculate how long the signal takes, then discuss what 'one light-day' actually means.", null, null, @ToAssistant("Build a Voyager 1 light-day activity for my 11th-grade class"))
+t2 = ListItem("Bizarre giant planet → exoplanet chemistry", "A planet sharing its star's chemistry is direct evidence for how planets form.", null, null, @ToAssistant("Explain the bizarre giant planet discovery for an 11th-grade audience"))
+t3 = ListItem("Rubin Observatory → asteroids & solar system mapping", "Why finding MORE asteroids is good news, not bad news.", null, null, @ToAssistant("Explain Rubin Observatory's asteroid discoveries for my class"))
+t4 = ListItem("Second-generation planet → stellar life cycles", "Wait — planets can form AFTER a star dies? That's the hook for stellar evolution.", null, null, @ToAssistant("Explain second-generation planets for an 11th-grade audience"))
+followUps = FollowUpBlock([fu1, fu2, fu3])
+fu1 = FollowUpItem("Turn these into a full week-one lesson plan")
+fu2 = FollowUpItem("Which one would make the best opening hook?")
+fu3 = FollowUpItem("Are there good videos or images for these stories?")
+src1 = { title: "2026 NASA News Releases — Voyager 1", sourceName: "NASA", url: "https://www.nasa.gov/2026-news-releases/" }
+src2 = { title: "Astronomers are running out of time to study a bizarre giant planet", sourceName: "ScienceDaily", url: "https://www.sciencedaily.com/releases/2026/11/261130075021.htm" }
+src3 = { title: "Rubin Observatory Detects Record-Breaking Asteroids", sourceName: "Sky & Telescope", url: "https://skyandtelescope.org/astronomy-news/rubin-observatory-detects-record-breaking-asteroids/" }
+src4 = { title: "Suspected second-generation planet solves Hubble cold case", sourceName: "ESA/Hubble", url: "https://esahubble.org/news/archive/year/2026/" }
+```
+
+Four solid hooks here — the Voyager 1 light-day story is probably your strongest opener, since kids can feel the "a machine from 1977 is still phoning home from a full day away" scale. The second-generation planet is the sleeper hit: it breaks the "planets form around young stars" assumption they'll bring in from 9th grade.
+
+### Example 12
 User: Sou compradora de casa pela primeira vez e quero entender como um ETF se comportou nos últimos 12 meses antes de colocar parte do meu dinheiro do fgts nisso. Me passa o histórico de fechamento do IVVB11 de 01/07/2025 até 01/07/2026, com preço de fechamento por mês, e me diz também quanto o fundo pagou de dividendos nesse período se essa informação estiver disponível. Preciso de números exatos, nada de arredondar.
 Tool results (the records this answer used): [{"symbol":"IVVB11","currency":"BRL","range":"1y","interval":"1mo","exchange":"B3","adjustments":"close","data":[{"date":"2025-07-01","close":322.47},{"date":"2025-08-01","close":331.86},{"date":"2025-09-01","close":318.02},{"date":"2025-10-01","close":344.19},{"date":"2025-11-01","close":356.73},{"date":"2025-12-01","close":349.58},{"date":"2026-01-01","close":362.41},{"date":"2026-02-01","close":351.09},{"date":"2026-03-01","close":368.94},{"date":"2026-04-01","close":379.62},{"date":"2026-05-01","close":371.28},{"date":"2026-06-01","close":388.15},{"date":"2026-07-01","close":391.74}]},{"symbol":"IVVB11","regularMarketPrice":391.74,"regularMarketChange":3.59,"regularMarketChangePercent":0.9256,"regularMarketTime":"2026-07-01T13:22:41-03:00","currency":"BRL","exchange":"B3","quoteType":"ETF","marketState":"closed","fiftyTwoWeekHigh":394.88,"fiftyTwoWeekLow":301.16,"dividendYield":6.1843,"dividendLast":2.42,"dividendDate":"2026-06-15","dividendExDate":"2026-06-11","averageVolume":1254300,"shortName":"IVVB11","longName":"iShares S&P 500 FIC FI IE"}]
 Assistant:
@@ -704,147 +932,3 @@ fu3 = FollowUpItem("Me mostra o histórico completo de dividendos do IVVB11")
 ```
 
 O fundo valorizou **+R$ 69,27** por cota no período, mas atenção: a consulta só retornou o último dividendo (R$ 2,42 em 15/06/2026), não o histórico completo de 12 meses de proventos.
-
-### Example 6
-User: hey do u have any hotels near ohio stadium for apr 17-19? 3 of us, tryna keep it under like $180 a night. dont need anything fancy but parking woudl b cool
-Tool results (the records this answer used): [{"search":{"city":"Columbus","check_in":"2027-04-17","check_out":"2027-04-19","guests":3,"max_price_per_night":180,"amenities":["parking"]},"live_availability":false,"results":[{"position":1,"title":"Hotels near Ohio Stadium Columbus","url":"https://www.hotels.com/de1637093/hotels-near-ohio-stadium-columbus-united-states-of-america/","source":"hotels.com","snippet":"Where to stay near Ohio Stadium? · 1. The Blackwell Inn and Pfahl Conference Center · 2. Hyatt House Columbus OSU /…"},{"position":2,"title":"Ohio Stadium: hotels nearby in Columbus from $60","url":"https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690","source":"trivago.com","snippet":"Free Parking Residence Inn by Marriott Columbus OSU University Plaza Hotel and Conference Center Staybridge Suites…"},{"position":4,"title":"Hotels near Ohio Stadium (Columbus) from $56/night","source":"kayak.com","snippet":"Ohio Stadium hotels from $56. average rates of $118/night. for as low as $77 per night and 4-star hotel rooms from $101…"},{"position":5,"title":"Book cheap hotels near Ohio Stadium in Columbus, United States","url":"https://www.booking.com/budget/landmark/us/ohio-stadium.html","source":"booking.com","snippet":"The best cheap hotels near Ohio Stadium ; SpringHill Suites by Marriott Columbus OSU. University District, Columbus…"},{"position":6,"title":"Hotels Close to Ohio Stadium in University District","source":"expedia.com","snippet":"The Blackwell Inn and Pfahl Conference Center is a 4-star hotel that offers a luxurious stay just a 6-minute walk from…"}],"images":[{"title":"Drury Hotels - Drury Inn & Suites Columbus Grove City","image_url":"https://cms.druryhotels.com/media/474246/129_exterior-01.jpg?anchor=center&mode=crop&width=659&height=422&rnd=134407018520000000","width":659,"height":422},{"title":"SpringHill Suites Columbus OSU | All-Suite Hotel","image_url":"https://cache.marriott.com/content/dam/marriott-digital/sh/us-canada/hws/c/cmhos/en_us/photo/unlimited/assets/sh-cmhos-shs-osu-exterior-2-35019.jpg","width":5000,"height":3744},{"title":"Ohio Stadium: hotels nearby in Columbus from $60","source_url":"https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690","width":400,"height":267}]}]
-Assistant:
-Here's what I found near Ohio Stadium for your dates — keep in mind these are starting rates from search results, not a live availability check, so prices can shift.
-
-```openui-lang
-root = Card([header, intro, hotelCards, otherHeader, otherHotels, followUps], [src1, src2, src3])
-header = CardHeader("Hotels Near Ohio Stadium", "Apr 17–19 · 3 Guests · Under $180/night")
-intro = TextContent("A few solid options close to the stadium. **SpringHill Suites** is the best fit for 3 people (all-suite) and comes in under your budget. Live rates weren't available, so double-check before booking — parking is free at several of these [1][2][3].")
-hotelCards = VisualCardBlock([springhill, drury], "grid", true, @ToAssistant("Tell me more about this hotel"))
-springhill = VisualCardItem(springhillBody, "springhill", "https://cache.marriott.com/content/dam/marriott-digital/sh/us-canada/hws/c/cmhos/en_us/photo/unlimited/assets/sh-cmhos-shs-osu-exterior-2-35019.jpg", springhillTag, "SpringHill Suites Columbus OSU exterior")
-springhillBody = BoldText("text", "SpringHill Suites Columbus OSU", "1.2 mi from Ohio Stadium")
-springhillTag = Tag("From $117/night", springhillTagIcon, "sm", "success")
-springhillTagIcon = Icon("circle-dollar-sign", "finance")
-drury = VisualCardItem(druryBody, "drury", "https://cms.druryhotels.com/media/474246/129_exterior-01.jpg?anchor=center&mode=crop&width=659&height=422&rnd=134407018520000000", druryTag, "Drury Inn & Suites Columbus Grove City exterior")
-druryBody = BoldText("text", "Drury Inn & Suites Columbus Grove City", "Grove City area · ~15 min drive")
-druryTag = Tag("Free Parking", druryTagIcon, "sm", "info")
-druryTagIcon = Icon("square-parking", "travel")
-otherHeader = InlineHeader("Other Options Worth Checking", "All mentioned near Ohio Stadium")
-otherHotels = ListBlock([residence, staybridge, hyatt, blackwell, olentangy], "number")
-residence = ListItem("Residence Inn by Marriott Columbus OSU", "Free parking · All-suite (good for 3)", null, null, @ToAssistant("Tell me more about Residence Inn Columbus OSU"))
-staybridge = ListItem("Staybridge Suites University Area OSU", "Free parking · Extended-stay", null, null, @ToAssistant("Tell me more about Staybridge Suites University Area OSU"))
-hyatt = ListItem("Hyatt House Columbus OSU / Short North", "Short North location", null, null, @ToAssistant("Tell me more about Hyatt House Columbus OSU"))
-blackwell = ListItem("The Blackwell Inn", "6-min walk to stadium · 4-star (likely over $180)", null, null, @ToAssistant("Tell me more about The Blackwell Inn"))
-olentangy = ListItem("Olentangy Motor Inn", "Budget option", null, null, @ToAssistant("Tell me more about Olentangy Motor Inn"))
-followUps = FollowUpBlock([fu1, fu2, fu3])
-fu1 = FollowUpItem("Which of these have free parking for sure?")
-fu2 = FollowUpItem("Show me the cheapest options under $120")
-fu3 = FollowUpItem("Are any of these walkable to the stadium?")
-src1 = { title: "Hotels near Ohio Stadium Columbus", sourceName: "Hotels.com", url: "https://www.hotels.com/de1637093/hotels-near-ohio-stadium-columbus-united-states-of-america/" }
-src2 = { title: "Ohio Stadium: hotels nearby in Columbus from $60", sourceName: "Trivago", url: "https://www.trivago.com/en-US/opr/hotels-near-ohio-stadium?search=500-4463690" }
-src3 = { title: "Book cheap hotels near Ohio Stadium", sourceName: "Booking.com", url: "https://www.booking.com/budget/landmark/us/ohio-stadium.html" }
-```
-
-### Example 7
-User: 4-person camping tent under $300, rated 4.5+
-Tool results (the records this answer used): [{"query":"4-person camping tent","results":[{"position":1,"title":"4 Person Tent With Vestibule","source":"amazon.com","snippet":"Coleman Skydome Camping Tent with Screened Porch & 5-Minute Setup, Weatherproof 4/6/8 Person Tent with Rainfly & Carry…"},{"position":2,"title":"9 Best 4-Person Camping Tents in 2026: Compared & Ranked - Camplabx","url":"https://camplabx.com/reviews/best-4-person-tents/","source":"camplabx.com","snippet":"We compared 9 four-person camping tents from $76.99 to $199.99, ranked by Amazon rating and review count, with price…"},{"position":4,"title":"Best 4 Person Waterproof Tent | Dome & Quick Setup","source":"target.com","snippet":"Discover the best 4 person waterproof dome tents with quick setup, mesh doors, and carry bags. and perfect for camping,…"},{"position":5,"title":"25+ 4 Person Waterproof Camping Tents for sale | Updated Dec 2026","source":"ebay.com","snippet":"3-4 Person Pop Up Tents Waterproof Windproof Instant Tent for Camping Hiking. Brand New • Unbranded/Generic. US $47.49.…"},{"position":7,"title":"4-person Tents | REI Co-op","url":"https://www.rei.com/c/tents/f/sc-4-person","source":"rei.com","snippet":"4-person Tents (41 products) 4-Person Cabin Camping Tent … rating of 4.5 out of 5 stars Sleeping Capacity: 4-person…"},{"position":8,"title":"4 Person Tents and Inflatable Tents for Outdoors","source":"walmart.com","snippet":"Explore 4 person tents and inflatable tents for camping, hiking, or beach trips. 4-Person Clip and Camp Dome Tent, 8 ft…"},{"position":9,"title":"Best 4 Person Backpacking Tent 2026","url":"https://www.adventurealan.com/4-person-backpacking-tent/","source":"adventurealan.com","snippet":"All things considered, we feel that Mountainsmith Morrison Evo 4 is the best 4 person backpacking tent for less than…"}],"images":[{"title":"Best Backpacking Tents Under $300: 7 Budget Picks","image_url":"https://stepmassive.com/wp-content/uploads/2025/11/nemo-aurora-tent-camping-scaled.jpg","source_url":"https://stepmassive.com/best-budget-backpacking-tents-under-300/","width":2560,"height":1707},{"title":"3-4 Person Pop Up Tents Waterproof Windproof Instant Tent for Camping Hiking | eBay","image_url":"https://i.ebayimg.com/images/g/vn8AAeSwrWRoupi4/s-l400.png","source_url":"https://www.ebay.com/itm/226754260095","width":400,"height":400},{"title":"Eureka! Assault Outfitter 4 Reviews - Trailspace","width":300,"height":300},{"title":"Best 4 Person Backpacking Tent 2026","image_url":"https://www.adventurealan.com/wp-content/uploads/2023/11/4-person-tent-for-backpacking-social.jpg","source_url":"https://www.adventurealan.com/4-person-backpacking-tent/","width":1200,"height":628}]}]
-Assistant:
-```openui-lang
-root = Card([header, callout, tentsHeader, tentsVisual, otherHeader, otherList, followUps], [src1, src2, src3, src4, src5])
-header = CardHeader("4-Person Camping Tents Under $300", "Top-rated options from the latest reviews")
-callout = Callout("info", "Search results are review roundups", "Most sources compare tents rather than list individual prices — here's what we could identify with confidence.")
-tentsHeader = InlineHeader("Tents with Images", "Tap a card for more details")
-tentsVisual = VisualCardBlock([v1, v2, v3], "grid", true, @ToAssistant("Tell me more about this tent"))
-v1 = VisualCardItem(v1body, "morrison-evo-4", "https://www.adventurealan.com/wp-content/uploads/2023/11/4-person-tent-for-backpacking-social.jpg", v1tag, "Mountainsmith Morrison Evo 4 tent")
-v1body = BoldText("text", "Mountainsmith Morrison Evo 4", "Recommended as best under $300")
-v1tag = Tag("Top Pick", v1icon, "sm", "success")
-v1icon = Icon("award", "shapes")
-v2 = VisualCardItem(v2body, "popup-tent", "https://i.ebayimg.com/images/g/vn8AAeSwrWRoupi4/s-l400.png", v2tag, "3-4 Person Pop Up Tent")
-v2body = BoldText("text", "3-4 Person Pop Up Tent", "$47.49 on eBay")
-v2tag = Tag("Budget", v2icon, "sm", "info")
-v2icon = Icon("wallet", "finance")
-v3 = VisualCardItem(v3body, "nemo-aurora", "https://stepmassive.com/wp-content/uploads/2025/11/nemo-aurora-tent-camping-scaled.jpg", v3tag, "Nemo Aurora tent at a campsite")
-v3body = BoldText("text", "Nemo Aurora", "Featured in under-$300 backpacking picks")
-v3tag = Tag("Backpacking", v3icon, "sm", "neutral")
-v3icon = Icon("backpack", "travel")
-otherHeader = InlineHeader("Other Mentions", "Tents flagged in roundups without full pricing")
-otherList = ListBlock([li1, li2], "number")
-li1 = ListItem("REI 4-Person Cabin Camping Tent", "Rated 4.5 out of 5 stars · cabin-style with high ceiling", null, null, @ToAssistant("Tell me about the REI 4-person cabin tent"))
-li2 = ListItem("Coleman Skydome with Screened Porch", "5-minute setup · PFAS-free materials · weatherproof with rainfly", null, null, @ToAssistant("Tell me about the Coleman Skydome tent"))
-followUps = FollowUpBlock([fu1, fu2, fu3])
-fu1 = FollowUpItem("Show me a price comparison for the top 4-person tents")
-fu2 = FollowUpItem("Which tent is best for car camping vs backpacking?")
-fu3 = FollowUpItem("What should I look for in a 4-person tent?")
-src1 = { title: "9 Best 4-Person Camping Tents in 2026: Compared & Ranked", sourceName: "Camplabx", url: "https://camplabx.com/reviews/best-4-person-tents/" }
-src2 = { title: "Best 4 Person Backpacking Tent 2026", sourceName: "Adventure Alan", url: "https://www.adventurealan.com/4-person-backpacking-tent/" }
-src3 = { title: "4-person Tents", sourceName: "REI Co-op", url: "https://www.rei.com/c/tents/f/sc-4-person" }
-src4 = { title: "3-4 Person Pop Up Tents Waterproof Windproof Instant Tent", sourceName: "eBay", url: "https://www.ebay.com/itm/226754260095" }
-src5 = { title: "Best Backpacking Tents Under $300: 7 Budget Picks", sourceName: "Step Massive", url: "https://stepmassive.com/best-budget-backpacking-tents-under-300/" }
-```
-
-### Example 8
-User: Hi there — I'm seeding fixtures for a meal-logging feature. I need official USDA FoodData Central numbers for caffeine content per serving for brewed coffee, espresso, and decaf brewed coffee. Could you pull those values and serving sizes? Thanks!
-Tool results (the records this answer used): [{"query":"USDA FoodData Central caffeine brewed coffee espresso decaf","results":[{"position":1,"title":"Food Search | USDA FoodData Central","source":"fdc.nal.usda.gov","snippet":"The USDA FoodData Central search function provides nutrient data for food components based on individually researched…"},{"position":2,"title":"Does Decaf Coffee Have Caffeine? What Studies Measured","url":"https://edgecoffeecompany.com/blogs/coffee/does-decaf-coffee-have-caffeine?srsltid=AY6E960QGj_GQwj4GtkV-yKakqb9hYJ6FCRE_Gm6V7JTe8eZDGmEJT6P","source":"edgecoffeecompany.com","snippet":"The USDA's regular brewed-coffee listing reports 40 milligrams of caffeine per 100 grams, or about 95 milligrams in…"},{"position":3,"title":"How Much Caffeine Is in Espresso? Shot-by-Shot","url":"https://frenchycoffeenyc.com/blog/how-much-caffeine-in-espresso","source":"frenchycoffeenyc.com","snippet":"A single shot of espresso has about 63 mg of caffeine. That figure comes from USDA FoodData Central, which lists…"},{"position":8,"title":"Caffeine in Decaf Coffee: 2 to 15 mg a Cup, Not Zero","url":"https://caffcalc.com/caffeine-in/decaf-coffee/","source":"caffcalc.com","snippet":"USDA measures restaurant decaf espresso at 1 mg per 100 g, against 212 mg for regular espresso. A decaf latte is close…"}]}]
-Assistant:
-Here are the USDA FoodData Central caffeine values for your meal-logging fixtures:
-
-```openui-lang
-root = Card([header, intro, kpiCards, tableHeader, dataTable, note, followUps], [src1, src2, src3])
-header = CardHeader("USDA FoodData Central — Caffeine Content", "Official nutrient values per serving")
-intro = TextContent("Here are the USDA FoodData Central values for caffeine in the three beverages you're seeding [1][2][3]. Serving sizes are the USDA standard reference amounts.")
-kpiCards = SnippetCardBlock([kpi1, kpi2, kpi3], "grid", true)
-kpi1 = SnippetCardItem("brewed-coffee", kpi1lhs, kpi1rhs)
-kpi1lhs = IconText(kpi1icon, "neutral", "m", "Brewed Coffee", "8 fl oz (237 g)", false, "horizontal")
-kpi1icon = Icon("coffee", "food")
-kpi1rhs = BoldText("number", "95 mg", "caffeine per serving")
-kpi2 = SnippetCardItem("espresso", kpi2lhs, kpi2rhs)
-kpi2lhs = IconText(kpi2icon, "neutral", "m", "Espresso", "1 fl oz (30 g)", false, "horizontal")
-kpi2icon = Icon("coffee", "food")
-kpi2rhs = BoldText("number", "63 mg", "caffeine per shot")
-kpi3 = SnippetCardItem("decaf-brewed", kpi3lhs, kpi3rhs)
-kpi3lhs = IconText(kpi3icon, "neutral", "m", "Decaf Brewed", "8 fl oz (237 g)", false, "horizontal")
-kpi3icon = Icon("coffee", "food")
-kpi3rhs = BoldText("number", "2 mg", "caffeine per serving")
-tableHeader = InlineHeader("Full Nutrient Breakdown", "Values as listed in USDA FoodData Central")
-dataTable = Table([colBeverage, colServingSize, colServingWeight, colCaffeinePerServing, colCaffeinePer100g])
-colBeverage = Col("Beverage", ["Brewed coffee", "Espresso (restaurant-prepared)", "Decaf brewed coffee"], "string")
-colServingSize = Col("Serving Size", ["8 fl oz (1 cup)", "1 fl oz (1 shot)", "8 fl oz (1 cup)"], "string")
-colServingWeight = Col("Serving Weight", ["237 g", "30 g", "237 g"], "string")
-colCaffeinePerServing = Col("Caffeine per Serving", ["95 mg", "63 mg", "2 mg"], "string")
-colCaffeinePer100g = Col("Caffeine per 100 g", ["40 mg", "212 mg", "~1 mg"], "string")
-note = TextCallout("info", "Note", "Decaf brewed coffee still contains a small amount of caffeine — USDA lists it at about 2 mg per 8-oz cup, not zero.")
-followUps = FollowUpBlock([fu1, fu2])
-fu1 = FollowUpItem("Show caffeine content for tea and energy drinks")
-fu2 = FollowUpItem("Show more USDA nutrients for brewed coffee")
-src1 = { title: "Does Decaf Coffee Have Caffeine? What Studies Measured", sourceName: "Edge Coffee Company", url: "https://edgecoffeecompany.com/blogs/coffee/does-decaf-coffee-have-caffeine" }
-src2 = { title: "How Much Caffeine Is in Espresso? Shot-by-Shot", sourceName: "Frenchy Coffee NYC", url: "https://frenchycoffeenyc.com/blog/how-much-caffeine-in-espresso" }
-src3 = { title: "Caffeine in Decaf Coffee: 2 to 15 mg a Cup, Not Zero", sourceName: "CaffCalc", url: "https://caffcalc.com/caffeine-in/decaf-coffee/" }
-```
-
-Quick summary for your fixtures:
-
-| Beverage | Serving | Caffeine |
-|---|---|---|
-| Brewed coffee | 8 fl oz (237 g) | 95 mg |
-| Espresso | 1 fl oz (30 g) | 63 mg |
-| Decaf brewed | 8 fl oz (237 g) | 2 mg |
-
-Per 100 g: brewed 40 mg, espresso 212 mg, decaf ~1 mg.
-
-### Example 9
-User: Yo, any coworking spots near Ames, IA that are open right now? Need wifi and a printer, day pass under $30. How far are they in miles?
-Tool results (the records this answer used): [{"query":"coworking spaces in Ames IA with day pass under $30","near":"Ames, IA, USA","results":[{"position":1,"title":"Coworking, Offices, and Meeting Rooms at 4515 N River Blvd NE (52402)","source":"spacesworks.com","snippet":"Design-led workspaces with fast internet, Cowork Day Pass Get instant access to beautifully designed coworking spaces.…"},{"position":2,"title":"Day Pass - The Square","source":"thesq.flexspace.ai","snippet":"Day pass users will have access during business hours 8AM to 5PM Monday through Friday. Complimentary Printing Services…"},{"position":3,"title":"Day Pass - Perfect Office Solutions","source":"partners.flexspace.ai","snippet":"Enjoy a full day of access to our premium coworking space, complete with high-speed Wi-Fi, From complimentary Wi-Fi to…"}]}]
-Assistant:
-```openui-lang
-root = Card([header, callout, resultsTable, followUps])
-header = CardHeader("Coworking in Ames, IA", "Search results for day pass under $30 · open now · wifi + printer")
-callout = Callout("warning", "No confirmed Ames locations found", "The search returned no coworking spaces actually in Ames, IA with confirmed wifi, printer, day-pass pricing under $30, and current open hours. The results below are nearby Iowa cities or generic day-pass pages without a verified Ames address — so I can't give you reliable distances in miles either.", true)
-resultsTable = Table([colName, colLocation, colDayPass, colWifi, colPrinter, colMatch])
-colName = Col("Name", ["The Square", "Perfect Office Solutions", "Satellite Workplaces", "Project Cowork", "Spaces (4515 N River Blvd)", "Regus — Marion", "CoWorkQC — Davenport"], "string")
-colLocation = Col("Location", ["Not specified", "Not specified", "Not specified", "Not specified", "Cedar Rapids, IA", "Marion, IA", "Davenport, IA"], "string")
-colDayPass = Col("Day Pass", ["—", "—", "—", "—", "$14+", "—", "—"], "string")
-colWifi = Col("Wifi", ["Yes", "Yes", "Yes", "Yes", "Yes", "Yes", "Yes"], "string")
-colPrinter = Col("Printer", ["Yes", "Yes", "Yes", "Yes", "—", "—", "—"], "string")
-colMatch = Col("In Ames?", ["No", "No", "No", "No", "No", "No", "No"], "string")
-followUps = FollowUpBlock([fu1, fu2, fu3])
-fu1 = FollowUpItem("Search again for coworking spaces specifically in Ames, IA")
-fu2 = FollowUpItem("What about coffee shops in Ames with wifi and printing?")
-fu3 = FollowUpItem("Show me coworking spaces in Des Moines instead")
-```
-
-Honestly, the search didn't surface any coworking spots actually in Ames with all your criteria — the results are generic day-pass pages or other Iowa cities (Cedar Rapids, Marion, Davenport). I can't give you miles without confirmed Ames addresses. Want me to search again or try nearby cities?
