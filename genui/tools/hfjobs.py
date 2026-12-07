@@ -166,15 +166,25 @@ def stage_checkout(commit: str) -> str:
     return sha
 
 
-def sft_script(tag: str, sha: str, extra: list[str]) -> str:
+def sft_script(tag: str, sha: str, extra: list[str], resume_hub: str | None) -> str:
+    """``resume_hub`` (``<prefix>/checkpoint-N`` in ADAPTER_REPO) is downloaded into the run directory and resumed
+    exactly (adapter, optimizer, scheduler, RNG); the new checkpoints go under the same prefix."""
     out = "/mnt/halo/genui-sft"
-    push = (f"python genui/tools/push_checkpoints.py --run-dir {out}/run --repo {ADAPTER_REPO} --prefix {tag} "
+    prefix, resume = tag, ""
+    if resume_hub:
+        prefix, ckpt = resume_hub.split("/")
+        resume = f"""python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', \
+allow_patterns=['{resume_hub}/*'], local_dir='/mnt/halo/resume')" || exit 1
+mv /mnt/halo/resume/{resume_hub} {out}/run/{ckpt} && ls -la {out}/run/{ckpt}"""
+        extra = [*extra, f"--resume_from_checkpoint={out}/run/{ckpt}"]
+    push = (f"python genui/tools/push_checkpoints.py --run-dir {out}/run --repo {ADAPTER_REPO} --prefix {prefix} "
             f"--logs {out} --sync-to /outputs/{tag}")
     return f"""set -x
 {WORKDIR}
 mkdir -p /mnt/halo/checkout && cp /genui/checkout.tar /mnt/halo/ && tar -xf /mnt/halo/checkout.tar -C /mnt/halo/checkout
 cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
 export GENUI_OUT={out} && mkdir -p {out}/run
+{resume}
 {push} &
 PUSH=$!
 bash genui/train/run_sft.sh {shlex.join(extra)}
@@ -303,6 +313,8 @@ def main() -> None:
     ap.add_argument("--spec", default="train/spike/vllm_base_session.json")
     ap.add_argument("--adapter", default=None, help="adapter path inside the bucket, e.g. <halo tag>/sft_toy/checkpoint-20")
     ap.add_argument("--commit", default="HEAD", help="sft: the commit whose tree runs (git archive)")
+    ap.add_argument("--resume-hub", default=None,
+                    help="sft: resume from <prefix>/checkpoint-N of the adapter repo, e.g. sft1/checkpoint-428")
     ap.add_argument("--sft-arg", action="append", default=[], help="sft: an argument for run_sft.sh, e.g. --max_steps=10")
     ap.add_argument("--adapter-hub", default=None, help=f"probe: a checkpoint folder of {ADAPTER_REPO}")
     ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
@@ -333,7 +345,7 @@ def main() -> None:
     elif args.kind == "sft":
         sha = stage_checkout(args.commit)
         print(f"[genui] sft from commit {sha}")
-        submit(f"genui-{args.tag}", HALO_IMAGE, sft_script(args.tag, sha, args.sft_arg), args.flavor, args.timeout,
+        submit(f"genui-{args.tag}", HALO_IMAGE, sft_script(args.tag, sha, args.sft_arg, args.resume_hub), args.flavor, args.timeout,
                args.dry_run)
     elif args.kind == "probe":
         stage_eval()

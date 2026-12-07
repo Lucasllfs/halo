@@ -50,7 +50,9 @@ def main() -> None:
     ap.add_argument("--every", type=float, default=60)
     ap.add_argument("--once", action="store_true")
     args = ap.parse_args()
-    api, pushed = HfApi(), set()
+    api = HfApi()
+    # a resumed run starts with the checkpoint it resumes from, which the repo already holds
+    pushed = {f.split("/")[1] for f in api.list_repo_files(args.repo) if f.startswith(f"{args.prefix}/checkpoint-")}
     while True:
         try:
             sweep(api, args, pushed)
