@@ -1,0 +1,57 @@
+{
+ "seed": 20261207,
+ "validation": "validation.jsonl",
+ "validation_sha256": "40c807f04e47242eb3f53db418643f49b9062936217db989f5517805a0251a6c",
+ "items": 240,
+ "by_kind": {
+  "ui": 150,
+  "text": 22,
+  "toolcall": 18,
+  "followup": 20,
+  "replay": 30
+ },
+ "by_expected_action": {
+  "ui:ui": 150,
+  "text:text": 22,
+  "toolcall:tool": 18,
+  "followup:ui": 9,
+  "followup:text": 11,
+  "replay:tool": 10,
+  "replay:text": 20
+ },
+ "ui_by_family": {
+  "calendar_agenda": 7,
+  "comparison": 7,
+  "concept_explainer": 7,
+  "currency_crypto": 7,
+  "database_query": 6,
+  "expense_tracker": 7,
+  "fitness_health": 7,
+  "flight_search": 7,
+  "hotel_search": 7,
+  "how_to_guide": 7,
+  "inbox_messages": 7,
+  "info_collection_form": 7,
+  "local_places": 7,
+  "news_feed": 6,
+  "planning_calculator": 6,
+  "product_search": 6,
+  "project_tasks": 6,
+  "stock_market": 6,
+  "text_summary": 6,
+  "travel_itinerary": 6,
+  "user_data_viz": 6,
+  "weather_forecast": 6,
+  "web_search": 6
+ },
+ "followup_types": {
+  "edit": 8,
+  "question": 8,
+  "click": 4
+ },
+ "languages": {
+  "pt": 34,
+  "en": 206
+ },
+ "items_sha256": "fdd81243f116bfc7961b7d94a153310639d5e1ea20a78c205dcbad71b9173aee"
+}
