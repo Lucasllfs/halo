@@ -27,16 +27,20 @@ submission repository.
 | `samples/s1_local/` | More Inkling 2 Mini answers from the base model served by vLLM on our own GPU (Hugging Face Jobs): a second attempt on scenarios with no passing answer, four more answers on scenarios with exactly one, and more no-trigger replay; input lists, raw and scored answers, vLLM log |
 | `turns/` | Tool-call turns and follow-up turns in UI mode |
 | `replay/` | No-trigger replay: prompts from HuggingFaceTB/smoltalk (Apache-2.0) and native tool-call turns, answered by the base model |
+| `rich/` | Richer scenarios: real search and page results (Firecrawl; title, URL, short snippet, date, image URL; page excerpts up to 2,000 characters; social, paywalled and profile pages and results with e-mail addresses filtered out), synthetic tool results enriched by an open model, and design examples. Snippets and images belong to their sources |
 | `sft/v0/` | SFT rows (train / validation): the one-line trigger as system message, best passing sample per scenario, tool-call and follow-up turns, no-trigger replay; `stats.json` |
 | `pilot/` | Pilot runs used to pick generators, the teacher prompt and the reasoning effort |
 
-OpenUI: @openuidev/lang-core 1.2.1, @openuidev/react-ui 0.20.3 (MIT). Synthetic values; no personal data.
+OpenUI: @openuidev/lang-core 1.2.1, @openuidev/react-ui 0.20.3 (MIT). Values outside `rich/` are synthetic.
 """
 
 INCLUDE = {  # local folder under runs/ -> folder in the repo
     "clean": "scenarios", "samples": "samples", "turns": "turns", "replay": "replay", "sample_pilot": "pilot/sampling",
     "pilot": "pilot/generation", "full": "scenarios/raw", "sft_v0": "sft/v0", "sampling_s1": "samples/s1_local",
+    "rich_v2": "rich",
 }
+# raw scraper replies (full page text) and logs stay on this machine
+EXCLUDE = {"rich_v2": ["raw_*", "probe/*", "head_cache.json", "build_*", "*.log", "design/pilot*", "enriched_pilot.jsonl"]}
 
 
 def main():
@@ -54,7 +58,8 @@ def main():
     for local, remote in INCLUDE.items():
         if (runs / local).exists() and (not args.only or local in args.only):
             api.upload_folder(folder_path=str(runs / local), path_in_repo=remote, repo_id=args.repo, repo_type="dataset",
-                              allow_patterns=["*.jsonl", "*.json", "*.log"], commit_message=f"upload {local}")
+                              allow_patterns=["*.jsonl", "*.json", "*.log"], ignore_patterns=EXCLUDE.get(local),
+                              commit_message=f"upload {local}")
             print(f"uploaded {local} -> {remote}", flush=True)
 
 

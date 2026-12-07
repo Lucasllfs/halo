@@ -1,36 +1,66 @@
-# S2.5: dados ricos (relatório parcial, 06/dez 21:05 BRT)
+# S2.5: dados ricos (parcial, 07 dez 2026)
 
-Interrompida por limite de uso. Caminhos relativos a `genui/data/`; `runs/` está só nesta máquina (não subiu ao HF).
+Caminhos relativos a `genui/`. Os dados ficam em `data/runs/rich_v2/` e no dataset privado `Lucasllfs/inkling-ui-data` (pasta `rich/`); as respostas brutas do Firecrawl não sobem.
 
 ## Estado
 
 | Item | Estado |
 |---|---|
-| 0. Diagnóstico | feito: `results/rich_v2/diagnosis_before.json` |
-| 1. Firecrawl | consultas prontas (150 eval, 1.385 treino); coleta em segundo plano: 81/150 eval e 12/1.385 treino (`runs/rich_v2/collect.log`) |
-| 2. Enriquecimento | piloto de 50 aprovou 42; run cheio em segundo plano, 854 linhas em `runs/rich_v2/enriched.jsonl` |
-| 3. Exemplos de design | gerador, regras (`../prompt/design_rules.txt`) e comparador prontos; falta gerar os ~62 cenários e o Lucas escolher |
-| 4 a 7 | não começados |
+| 0. Diagnóstico | feito |
+| 1. Dados reais | feito: 1.538 cenários de treino |
+| 2. Enriquecimento | feito: 2.748 de 2.884 elegíveis |
+| 3. Exemplos de design | 146 UIs aprovadas à espera da escolha do Lucas |
+| 4. A/B v1 × v2 | preparado (`train/sampling/s25_ab.json`, `data/runs/rich_v2/ab_inputs/ab.jsonl`) |
+| 5. Juiz visual | código e rubrica prontos (`data/judge.py`, `prompt/judge_rubric.txt`), não rodado |
+| 6. Eval real | feito: `eval/real/items.jsonl` |
+| 7. Run cheio | não começado |
 
-Diagnóstico (SFT v0, 5.141 respostas de UI): mediana de 28 linhas, 985 tokens e 12 componentes distintos; 17,21% dos contextos têm imagem; 3,56% das respostas usam imagem (20,68% quando há imagem).
+## Antes e depois
 
-Piloto de modelos (`runs/rich_v2/design/pilot*.jsonl`): escolhido `deepseek-ai/DeepSeek-V4-Pro-0813`. Amostra pequena (6 cenários). Imagens de busca real vêm numa lista separada, quase sem ligação com os resultados, e quase não foram usadas (DeepSeek: 1 de 6 no terceiro piloto).
+Respostas do SFT v0 (`data/results/rich_v2/diagnosis_before.json`, 5.141 respostas de UI): mediana de 28 linhas, 985 tokens e 12 componentes distintos; 17,21% dos contextos têm imagem; 3,56% das respostas usam imagem (20,68% quando há imagem). O "depois" das respostas sai com o run cheio.
 
-## Retomar
+Cenários (`data/results/rich_v2/scenarios_after.json`):
 
-Em `genui/data/`, com `set -a && . ../../.env && set +a`. Python: `../.venv/bin/python`. Coleta e enriquecimento retomam de onde pararam.
+| | cenários com tool | com imagem | mediana do resultado (caracteres) |
+|---|---|---|---|
+| antes (cenários do SFT v0) | 4.608 | 24,9% | 1.534 |
+| reais, busca | 1.331 | 77,5% | 4.201 |
+| reais, página (`open_page`) | 207 | 78,3% | 2.617 |
+| enriquecidos | 2.748 | 50,9% | 2.587 |
+| **novos, total** | **4.286** | **60,5%** | |
+
+## Dados reais (Firecrawl)
+
+- Consultas: 150 de eval (temas só do eval) e 1.385 de treino, escritas por DeepSeek V4 Flash; depois 40 páginas de eval e 230 de treino.
+- Filtros: redes sociais, veículos com paywall, páginas de perfil e de busca de pessoas, PDFs, resultados com e-mail, temas reservados; telefones removidos; imagem só se responder a um HEAD com `image/*`. Excluir domínios na própria busca zerava as notícias e devolvia links de redirecionamento, por isso o filtro é local.
+- O que fica: título, URL, trecho curto, data, fonte, URL da imagem; de página, até 2.000 caracteres.
+- `required_facts`: escolhidos por DeepSeek V4 Flash e conferidos por código no resultado.
+
+## Eval real (para o S2)
+
+`eval/real/items.jsonl`: 150 itens (notícias 30, web 46 das quais 25 de `open_page`, produtos 28, lugares 23, hotéis 23; 124 en, 26 pt). Só entraram itens com 3 ou mais fatos conferidos. Rodam sem chave:
 
 ```
-sh runs/rich_v2/collect.sh
-python enrich_scenarios.py --out runs/rich_v2/enriched.jsonl --cap-usd 14 --concurrency 40
-python build_real.py search --specs runs/rich_v2/queries_eval.jsonl --raw runs/rich_v2/raw_eval.jsonl --out runs/rich_v2/real_eval_search.jsonl
-python build_real.py search --specs runs/rich_v2/queries_train.jsonl --raw runs/rich_v2/raw_train.jsonl --out runs/rich_v2/real_train_search.jsonl --exclude runs/rich_v2/raw_eval.jsonl
-python design_examples.py select --real runs/rich_v2/real_train_search.jsonl --out runs/rich_v2/design/scenarios.jsonl
-python design_examples.py generate --model deepseek-ai/DeepSeek-V4-Pro-0813 --scenarios runs/rich_v2/design/scenarios.jsonl --out runs/rich_v2/design/deepseek.jsonl --cap-usd 8
-python design_examples.py review --scenarios runs/rich_v2/design/scenarios.jsonl --samples runs/rich_v2/design/deepseek.jsonl --out runs/rich_v2/design/compare.json
-python ../tools/viewer/compare.py --data runs/rich_v2/design/compare.json --choices runs/rich_v2/design/choices.json
+bash genui/eval/run_eval.sh --label <rotulo> --seed 0 --items genui/eval/real/items.jsonl --out-dir genui/eval/runs/<rotulo>/real_seed0
 ```
 
-Páginas (`open_page`): `make_pages.py` (40 eval, ~220 treino), `firecrawl_collect.py scrape`, `build_real.py pages`. O treino exclui, via `--exclude`, os arquivos do eval (buscas e páginas).
+Reportar como subconjunto "dados reais", separado do gerador programático. São famílias que o treino também tem, de temas diferentes. Nenhuma URL dos itens aparece nos 1.538 cenários reais de treino (o `build_real_items.py` falha se aparecer; uma miniatura de notícia repetida foi pega assim e removida do treino). Contaminação contra SFT v0 + cenários novos (`data/results/rich_v2/contamination_real_eval.json`): 0 itens sinalizados, 0 exatos, Jaccard máximo de 5-gramas 0,109.
 
-Pendente antes de publicar: os termos do Firecrawl não dizem nada específico sobre redistribuir resultados num dataset público.
+Quando o `teacher_prompt_v2` existir, ele entra como quarto baseline: falta acrescentar a config em `eval/run_eval.py`.
+
+## Exemplos de design
+
+- Modelo: `deepseek-ai/DeepSeek-V4-Pro-0813`, escolhido num piloto de 6 cenários contra GLM-5.3 e Kimi-K3 (`data/runs/rich_v2/design/pilot*.jsonl`).
+- 63 cenários × 3 variantes: 146 de 189 passam no parser e nos filtros; imagem usada em 80 de 141 respostas com imagem disponível. Neste conjunto o marcador de vazamento `actually ` é ignorado (frase comum no texto desse modelo); o filtro de treino não mudou.
+- Regras de estilo: `prompt/design_rules.txt`. Escolhas: `data/runs/rich_v2/design/choices.json`.
+- O `teacher_prompt_v2` leva um subconjunto das escolhas dentro de 14 mil tokens (`data/build_teacher_v2.py`, lista em `prompt/teacher_prompt_v2.meta.json`).
+
+## Ressalvas
+
+- Os termos do Firecrawl não dizem nada específico sobre redistribuir resultados num dataset público; decidir antes de publicar. Trechos e imagens são das fontes.
+- Hotéis reais são resultados de busca, não disponibilidade (`live_availability: false`).
+- As imagens de busca vêm numa lista separada, quase sem ligação com os resultados.
+
+## Custos
+
+Ver `COSTS.md`.

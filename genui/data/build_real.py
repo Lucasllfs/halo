@@ -25,7 +25,7 @@ import yaml
 import real_themes as themes
 from baseten import Baseten, CapReached, parse_json
 from gen_scenarios import FAMILIES
-from web_filters import PAYWALL_TEXT, URL_IN_TEXT, blocked_url, clean_text, domain, has_personal_data, page_excerpt
+from web_filters import PAYWALL_TEXT, URL_IN_TEXT, blocked_url, clean_text, domain, has_personal_data, one_line, page_excerpt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "eval"))
 from metrics import _fact_atoms, _numbers_in  # noqa: E402
@@ -44,7 +44,8 @@ Take facts from the results that actually answer the request. Never write anythi
 
 
 def load_jsonl(path):
-    return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()] if Path(path).exists() else []
+    # split on "\n" only: scraped text may carry U+2028, which str.splitlines() treats as a line break
+    return [json.loads(l) for l in Path(path).read_text().split("\n") if l.strip()] if Path(path).exists() else []
 
 
 def excluded_urls(paths):
@@ -259,7 +260,7 @@ async def build(args):
         await asyncio.gather(*(add_facts(api, rec) for rec in records if not rec["required_facts"]))
         usd = api.spent
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in records))
+    out.write_text("".join(one_line(x) + "\n" for x in records))
     print(json.dumps({"raw": len(raw), "scenarios": len(records), "dropped": dict(dropped),
                       "image_urls_checked": len(ok), "image_urls_ok": sum(ok.values()),
                       "facts": dict(sorted(Counter(len(x["required_facts"]) for x in records).items())),

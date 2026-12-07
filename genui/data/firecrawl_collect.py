@@ -17,13 +17,16 @@ from pathlib import Path
 
 import httpx
 
+from web_filters import one_line
+
 API = "https://api.firecrawl.dev/v2"
 LEDGER = Path(__file__).resolve().parent / "runs" / "rich_v2" / "firecrawl_ledger.jsonl"
 WEB_IMAGES_EVERY = 4  # one web-research query in four also asks for images
 
 
 def load_jsonl(path):
-    return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()] if Path(path).exists() else []
+    # split on "\n" only: scraped text may carry U+2028, which str.splitlines() treats as a line break
+    return [json.loads(l) for l in Path(path).read_text().split("\n") if l.strip()] if Path(path).exists() else []
 
 
 def credits_spent():
@@ -110,9 +113,8 @@ async def call(client, limiter, mode, spec, out, state, cap):
         if not data.get("success"):
             state["failed"] += 1
             state["errors"].append(str(data.get("error"))[:160])
-        out.write(json.dumps({"spec_id": spec["spec_id"], "status": status, "retrieved_at": time.strftime("%Y-%m-%d"),
-                              "credits": credits, "success": bool(data.get("success")), "data": data.get("data")},
-                             ensure_ascii=False) + "\n")
+        out.write(one_line({"spec_id": spec["spec_id"], "status": status, "retrieved_at": time.strftime("%Y-%m-%d"),
+                            "credits": credits, "success": bool(data.get("success")), "data": data.get("data")}) + "\n")
         out.flush()
         state["done"] += 1
 

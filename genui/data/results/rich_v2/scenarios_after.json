@@ -1,0 +1,98 @@
+{
+ "real_busca": {
+  "n": 1331,
+  "com_imagem": 1032,
+  "share": 0.7754,
+  "pt": 205
+ },
+ "real_paginas": {
+  "n": 207,
+  "com_imagem": 162,
+  "share": 0.7826,
+  "pt": 34
+ },
+ "enriquecidos": {
+  "n": 2748,
+  "com_imagem": 1399,
+  "share": 0.5091,
+  "pt": 426
+ },
+ "novos_total": {
+  "n": 4286,
+  "com_imagem": 2593,
+  "share": 0.605
+ },
+ "tool_antes_(sft_v0_cenarios)": {
+  "n": 4608,
+  "com_imagem": 1148,
+  "share": 0.2491
+ },
+ "por_familia": {
+  "calendar_agenda": {
+   "n": 261,
+   "share_imagem": 0.56
+  },
+  "currency_crypto": {
+   "n": 308,
+   "share_imagem": 0.59
+  },
+  "database_query": {
+   "n": 230,
+   "share_imagem": 0.43
+  },
+  "expense_tracker": {
+   "n": 272,
+   "share_imagem": 0.35
+  },
+  "fitness_health": {
+   "n": 245,
+   "share_imagem": 0.25
+  },
+  "flight_search": {
+   "n": 263,
+   "share_imagem": 0.59
+  },
+  "hotel_search": {
+   "n": 188,
+   "share_imagem": 1.0
+  },
+  "inbox_messages": {
+   "n": 269,
+   "share_imagem": 0.59
+  },
+  "local_places": {
+   "n": 180,
+   "share_imagem": 0.97
+  },
+  "news_feed": {
+   "n": 347,
+   "share_imagem": 1.0
+  },
+  "product_search": {
+   "n": 230,
+   "share_imagem": 1.0
+  },
+  "project_tasks": {
+   "n": 320,
+   "share_imagem": 0.66
+  },
+  "stock_market": {
+   "n": 321,
+   "share_imagem": 0.57
+  },
+  "weather_forecast": {
+   "n": 259,
+   "share_imagem": 0.43
+  },
+  "web_search": {
+   "n": 593,
+   "share_imagem": 0.43
+  }
+ },
+ "mediana_chars_resultado": {
+  "real_busca": 4201,
+  "real_paginas": 2617,
+  "enriquecidos": 2586.5,
+  "tool_antes": 1533.5
+ }
+}

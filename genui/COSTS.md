@@ -82,11 +82,21 @@ Private bucket `hf://buckets/Lucasllfs/genui-runs` (job outputs: logs, samples a
 
 US$ 10.72 at list price: HF Jobs 10.6067 + Modal 0.1155. No API spend: every sample came from the base model served on our own GPU.
 
-## Session S2.5 (06 Dec 2026): richer data (partial, at 21:05 BRT; enrichment and collection still running)
+## Session S2.5 (06–07 Dec 2026): richer data (up to the design examples; no GPU yet)
 
-Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens × the prices `/v1/models` listed): query writing US$ 0.0815, enrichment US$ 0.4982, required facts US$ 0.0024, design pilots US$ 2.2294; total **US$ 2.81**. One minimal test call is not in the ledger.
+Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens × the prices `/v1/models` listed). One minimal test call is not in the ledger.
 
-Firecrawl: **287 credits** (`runs/rich_v2/firecrawl_ledger.jsonl`); balance 10,715 by `/v2/team/credit-usage`.
+| Use | Model | Calls | Tokens in / out | US$ |
+|---|---|---|---|---|
+| query and page-request writing | DeepSeek-V4-Flash-0731 | 274 | 274,030 / 249,298 | 0.0959 |
+| scenario enrichment (cap 15) | DeepSeek-V4-Flash-0731 | 3,250 | 3,844,158 / 4,455,216 | 1.5854 |
+| required facts of real scenarios | DeepSeek-V4-Flash-0731 | 2,021 | 2,804,395 / 89,949 | 0.3839 |
+| design pilots and examples | DeepSeek-V4-Pro-0813 | 236 | 3,827,122 / 738,015 | 4.2682 |
+| design pilots | Kimi-K3 | 24 | 382,584 / 26,586 | 1.3501 |
+| design pilots | GLM-5.3 | 18 | 279,835 / 27,757 | 0.4044 |
+| **Total Baseten** | | | | **8.09** |
+
+Firecrawl: **4,950 credits** of the 6,000 cap (`runs/rich_v2/firecrawl_ledger.jsonl`: searches, page scrapes and 19 credits of probes).
 
 ## Session S2 (06 Dec 2026): eval baselines
 

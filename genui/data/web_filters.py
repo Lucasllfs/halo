@@ -1,6 +1,7 @@
 """What real web content stays out of a public dataset: social networks, paywalled outlets, people-search and
 user-profile pages, personal contact data, reserved eval topics. Also trims snippets and page excerpts."""
 
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -36,6 +37,12 @@ PAYWALL_TEXT = re.compile(
 URL_IN_TEXT = re.compile(r"https?://[^\s\"'<>\[\]]+")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 MD_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def one_line(record):
+    """A record as one JSONL line that every line splitter reads as one."""
+    text = json.dumps(record, ensure_ascii=False)
+    return text.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029").replace("\x85", "\\u0085")
 
 
 def domain(url):
