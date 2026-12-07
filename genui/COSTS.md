@@ -150,3 +150,20 @@ HF Jobs (cap US$ 10), from `tools/hfjobs_costs.py --since 2026-12-07T13:00:00` (
 | `genui-smoke_v1_200_vllm` (`6b16cf96`) | rtx-pro-6000 | merge, vLLM, same 25 requests | 0.1970 | 0.5418 |
 
 S3 HF Jobs: US$ 5.7473 at list price (rtx-pro-6000 1.4772 h, h200 0.3362 h, cpu-upgrade 0.1406 h).
+
+## S4
+
+HF Jobs (cap US$ 40 for steps 1–5), from `tools/hfjobs_costs.py --since 2026-12-07T16:50:00 --end 6b16eb5dee3e16bc21afc170=2026-12-07T19:25:16+00:00` (list price), saved in `train/logs/hfjobs_costs_s4.json`:
+
+| Job | Flavor | What | h | US$ |
+|---|---|---|---|---|
+| `genui-probe_base` (`6b16e640`) | rtx-pro-6000 | base probe, failed on a probe bug after vLLM came up | 0.1218 | 0.3350 |
+| `genui-sft_check` (`6b16e6c5`) | h200 | `run_sft.sh` end to end, 4 steps | 0.3082 | 1.5410 |
+| `genui-probe_base2` (`6b16e82b`) | rtx-pro-6000 | base probe, trigger and official | 0.4386 | 1.2062 |
+| `genui-sft1` (`6b16eb5d`) | h200 | train 1, canceled at step 535 of 712 by the stop rule | 2.0421 | 10.2105 |
+| `genui-probe_sft1_107` (`6b16f1da`) | rtx-pro-6000 | probe, checkpoint 107 | 0.3464 | 0.9527 |
+| `genui-probe_sft1_214` (`6b16f780`) | rtx-pro-6000 | probe, checkpoint 214 | 0.3517 | 0.9672 |
+| `genui-probe_sft1_321` (`6b16fd4c`) | rtx-pro-6000 | probe, checkpoint 321 | 0.3559 | 0.9786 |
+| `genui-probe_sft1_428` (`6b1702dd`) | rtx-pro-6000 | probe, checkpoint 428 | 0.3582 | 0.9850 |
+
+S4 so far: US$ 17.1762 at list price (rtx-pro-6000 1.9726 h, h200 2.3503 h).
