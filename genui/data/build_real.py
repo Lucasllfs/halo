@@ -233,6 +233,7 @@ async def build(args):
         prepared = [(r, specs[r["spec_id"]]) for r in raw]
         urls = [(r["data"].get("metadata") or {}).get("ogImage") for r in raw]
     ok = await head_images([u for u in urls if isinstance(u, str)])
+    ok = {url: answers and url not in exclude for url, answers in ok.items()}  # thumbnails are URLs of the eval too
 
     records = []
     for entry in prepared:

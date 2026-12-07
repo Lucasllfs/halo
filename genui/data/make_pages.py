@@ -75,8 +75,11 @@ async def write_batch(api, batch, out, stats):
         if not isinstance(r, dict) or not isinstance(r.get("i"), int) or not 0 <= r["i"] < len(batch):
             continue
         item, request = batch[r["i"]], str(r.get("user_request", "")).strip()
-        if request.count(item["url"]) != 1:
-            stats["url missing"] += 1
+        if request and item["url"] not in request:
+            request = f"{request}\n{item['url']}"  # a pasted link often sits on its own line
+            stats["url appended"] += 1
+        if not request or request.count(item["url"]) != 1 or request.count("http") != 1:
+            stats["bad url"] += 1
             continue
         if RESERVED_RE.search(request) or themes.BLOCKED_RE.search(request):
             stats["reserved"] += 1
