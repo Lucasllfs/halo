@@ -194,6 +194,11 @@
    "n": 30,
    "rate": 0.0
   },
+  "validator_has_code_without_trigger": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0
+  },
   "tokens": {
    "completion_median": 537.5,
    "completion_mean": 800.4333,

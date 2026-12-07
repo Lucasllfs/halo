@@ -24,6 +24,7 @@ Model `inkling-2-mini`, items `items.jsonl` (sha256 fdd81243f116), sampling seed
 | Calls the tool when the target does | 1.000 (10/10) |
 | Calls a tool when the target does not | 0.000 (0/20) |
 | OpenUI without the trigger | 0.000 (0/30) |
+| Any code block the validator flags (incl. Python) | 0.000 (0/30) |
 | Completion / reasoning tokens (median) | 569.0 / 278.5 |
 
 - `trigger` confusion (expected->predicted): {'text->text': 30, 'text->ui': 3, 'tool->text': 3, 'tool->tool': 15, 'ui->text': 109, 'ui->tool': 8, 'ui->ui': 42}; invalid UI, first error: {'fatal': 33, 'no-root': 1, 'unknown-component': 1}

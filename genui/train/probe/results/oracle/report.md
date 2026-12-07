@@ -23,7 +23,8 @@ Model `targets`, items `items.jsonl` (sha256 fdd81243f116), sampling seed 0.
 | Reasons | 1.000 (30/30) |
 | Calls the tool when the target does | 1.000 (10/10) |
 | Calls a tool when the target does not | 0.000 (0/20) |
-| OpenUI without the trigger | 0.033 (1/30) |
+| OpenUI without the trigger | 0.000 (0/30) |
+| Any code block the validator flags (incl. Python) | 0.033 (1/30) |
 | Completion / reasoning tokens (median) | 1.0 / 1.0 |
 
 - `trigger` confusion (expected->predicted): {'text->text': 33, 'tool->tool': 18, 'ui->ui': 159}; invalid UI, first error: {}

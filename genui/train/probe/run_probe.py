@@ -151,7 +151,10 @@ def summarize_replay(rows):
             "with_reasoning": share(bool((r.get("reasoning") or "").strip()) for _, _, r, _ in rows),
             "tool_call_when_expected": share(bool(r.get("tool_calls")) for _, _, r, _ in want_tool),
             "tool_call_when_not_expected": share(bool(r.get("tool_calls")) for _, _, r, _ in want_text),
-            "openui_without_trigger": share(v["has_code"] for *_, v in rows),
+            # an openui-lang fence or a program the validator accepts; has_code alone also fires on other code blocks
+            "openui_without_trigger": share("```openui-lang" in (r.get("content") or "") or (v["has_code"] and v["valid"])
+                                            for _, _, r, v in rows),
+            "validator_has_code_without_trigger": share(v["has_code"] for *_, v in rows),
             "tokens": tokens(rows)}
 
 
@@ -214,6 +217,7 @@ def markdown(rep):
               f"| Calls the tool when the target does | {fmt(rp['tool_call_when_expected'])} |",
               f"| Calls a tool when the target does not | {fmt(rp['tool_call_when_not_expected'])} |",
               f"| OpenUI without the trigger | {fmt(rp['openui_without_trigger'])} |",
+              f"| Any code block the validator flags (incl. Python) | {fmt(rp['validator_has_code_without_trigger'])} |",
               f"| Completion / reasoning tokens (median) | {rp['tokens']['completion_median']} / "
               f"{rp['tokens']['reasoning_median']} |", ""]
     for c in cfgs:

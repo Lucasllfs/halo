@@ -156,6 +156,11 @@
    "rate": 0.0
   },
   "openui_without_trigger": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0
+  },
+  "validator_has_code_without_trigger": {
    "k": 1,
    "n": 30,
    "rate": 0.0333
