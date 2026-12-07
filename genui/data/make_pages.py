@@ -97,7 +97,9 @@ async def main_async(args):
     done = load_jsonl(args.out)
     taken = {s["url"] for s in done}
     items = [x for x in candidates(args) if x["url"] not in taken][: max(0, args.n - len(done))]
-    for k, item in enumerate(items, start=len(done)):
+    # rejected items leave gaps, so the next number follows the highest one written, not the count
+    first = max((int(s["spec_id"].rsplit("-", 1)[1]) for s in done), default=-1) + 1
+    for k, item in enumerate(items, start=first):
         item.update(spec_id=f"{args.split}-page-{k:04d}", split=args.split, ask=rng.choice(ASKS),
                     persona=rng.choice(PERSONAS), style=rng.choice(STYLES))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

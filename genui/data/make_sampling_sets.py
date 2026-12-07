@@ -67,6 +67,9 @@ def main():
         chosen = [s for s in sources["real"] + sources["enriched"] if s["id"] not in shown]
         rng.shuffle(chosen)  # a run cut short by its deadline still covers every family
         out = RUNS / "full_inputs" / "full.jsonl"
+    repeated = [i for i, n in Counter(s["id"] for s in chosen).items() if n > 1]
+    if repeated:  # answers are joined to scenarios by id
+        raise SystemExit(f"{len(repeated)} scenario ids appear more than once, e.g. {repeated[:3]}")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(one_line(s) + "\n" for s in chosen))
     print(json.dumps({"file": str(out), "scenarios": len(chosen), "by_family": Counter(s["family"] for s in chosen),

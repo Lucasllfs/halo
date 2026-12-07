@@ -92,8 +92,11 @@ async def one(client, args, sc, idx, system_text, sem, state):
                 "usd": usage.get("cost", 0.0) or 0.0,
             })
             state["usd"] += rec["usd"]
+        line = json.dumps(rec, ensure_ascii=False)
+        for sep in ("\u2028", "\u2029", "\x85"):  # legal inside a JSON string, but they split lines for readers
+            line = line.replace(sep, f"\\u{ord(sep):04x}")
         with open(args.out, "a") as fh:
-            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fh.write(line + "\n")
         if state["usd"] >= args.cap_usd:
             state["stop"] = True
         return rec
@@ -106,7 +109,7 @@ async def main_async(args):
     system_text = Path(args.system).read_text().strip() if args.system else ""
     done, state = set(), {"usd": 0.0, "stop": False}
     if Path(args.out).exists():
-        for line in Path(args.out).read_text().splitlines():
+        for line in filter(str.strip, Path(args.out).read_text().split("\n")):
             r = json.loads(line)
             state["usd"] += r.get("usd", 0.0) or 0.0
             if "error" not in r:
