@@ -12,6 +12,9 @@ Needs HF_TOKEN in the environment (source the repo .env); the token is passed as
     python hfjobs.py labels --tag labels_v1 --flavor cpu-upgrade     # what Halo trains on, every row of data/runs/sft_v1
     python hfjobs.py train --tag smoke_v1 --config train/smoke_v1/sft_v1_smoke.yaml --timeout 30m
     python hfjobs.py eval --tag smoke_v1_vllm --adapter smoke_v1/checkpoint-20 --flavor rtx-pro-6000 --run ../tools/smoke_requests.sh
+    python hfjobs.py sft --tag sft1 --commit HEAD --timeout 4h        # run_sft.sh from `git archive <commit>`, H200
+    python hfjobs.py probe --tag probe_base --configs trigger,official --flavor rtx-pro-6000     # base model
+    python hfjobs.py probe --tag probe_sft1_108 --adapter-hub sft1/checkpoint-108 --flavor rtx-pro-6000
 """
 
 import argparse
@@ -28,6 +31,7 @@ VLLM_IMAGE = "vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f
 MODEL_ID = "thinkingmachines/Inkling-2-Mini"
 MODEL_REV = "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
 MODEL_DIR = "/mnt/halo/models/Inkling-2-Mini-fcd43a42"
+ADAPTER_REPO = "Lucasllfs/inkling-2-mini-openui"  # private model repo: one folder per checkpoint (<run tag>/checkpoint-N)
 
 # The largest local mount (not the bucket, not the staged code) becomes /mnt/halo.
 WORKDIR = r"""
@@ -142,12 +146,70 @@ def eval_script(tag: str, runs: list[str], model_dir: str, adapter: str | None =
     merge = ""
     if adapter:
         model_dir = "/mnt/halo/merged/adapter"
-        merge = f"""mkdir -p /outputs/{tag}
-python3 /mnt/halo/genui/tools/merge_attn_lora.py merge --base {MODEL_DIR} --adapter /outputs/{adapter} --out {model_dir} \
-  --name-map /mnt/halo/genui/tools/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
-python3 /mnt/halo/genui/tools/merge_attn_lora.py verify --base {MODEL_DIR} --adapter /outputs/{adapter} --merged {model_dir} \
-  --name-map /mnt/halo/genui/tools/inkling2_mini_attn_name_map.json 2>&1 | tee /outputs/{tag}/merge_verify.log
+        merge = merge_snippet(f"/outputs/{adapter}", model_dir, f"/outputs/{tag}")
+    return f"""set -x
+{WORKDIR}
+cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
+{FETCH}{merge}
+python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/halo/eval/{tag} --sync-to /outputs/{tag} {run_args}
 """
+
+
+def stage_checkout(commit: str) -> str:
+    """The tree of ``commit`` (``git archive``, never the working copy) under /genui/checkout; returns the full sha."""
+    repo = GENUI.parent
+    sha = subprocess.run(["git", "-C", str(repo), "rev-parse", f"{commit}^{{commit}}"], capture_output=True, text=True,
+                         check=True).stdout.strip()
+    dest = STAGE / "checkout"
+    dest.mkdir(parents=True)
+    archive = subprocess.Popen(["git", "-C", str(repo), "archive", "--format=tar", sha], stdout=subprocess.PIPE)
+    subprocess.run(["tar", "-x", "-C", str(dest)], stdin=archive.stdout, check=True)
+    if archive.wait() != 0:
+        raise SystemExit(f"git archive {sha} failed")
+    (STAGE / "checkout_COMMIT").write_text(sha + "\n")
+    return sha
+
+
+def sft_script(tag: str, sha: str, extra: list[str]) -> str:
+    out = "/mnt/halo/genui-sft"
+    push = (f"python genui/tools/push_checkpoints.py --run-dir {out}/run --repo {ADAPTER_REPO} --prefix {tag} "
+            f"--logs {out} --sync-to /outputs/{tag}")
+    return f"""set -x
+{WORKDIR}
+cp -r /genui/checkout /mnt/halo/checkout && cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
+export GENUI_OUT={out} && mkdir -p {out}/run
+{push} &
+PUSH=$!
+bash genui/train/run_sft.sh {shlex.join(extra)}
+rc=$?
+kill $PUSH; {push} --once
+mkdir -p /outputs/{tag} && cp -r {out}/run/log /outputs/{tag}/run_log 2>/dev/null
+echo "{sha}" > /outputs/{tag}/COMMIT
+echo "[genui] run_sft rc=$rc"
+exit $rc
+"""
+
+
+def merge_snippet(adapter: str, merged: str, log_dir: str) -> str:
+    """Fold ``adapter`` into the release's attention at ``merged`` and verify every other byte is the release's."""
+    tools = "/mnt/halo/genui/tools"
+    return f"""mkdir -p {log_dir}
+python3 {tools}/merge_attn_lora.py merge --base {MODEL_DIR} --adapter {adapter} --out {merged} \
+  --name-map {tools}/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
+python3 {tools}/merge_attn_lora.py verify --base {MODEL_DIR} --adapter {adapter} --merged {merged} \
+  --name-map {tools}/inkling2_mini_attn_name_map.json 2>&1 | tee {log_dir}/merge_verify.log
+"""
+
+
+def probe_script(tag: str, label: str, configs: str, adapter_hub: str | None, runs: list[str]) -> str:
+    model_dir, merge = MODEL_DIR, ""
+    if adapter_hub:
+        model_dir = "/mnt/halo/merged/adapter"
+        merge = f"""python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', \
+allow_patterns=['{adapter_hub}/adapter_*', '{adapter_hub}/trainer_state.json'], local_dir='/mnt/halo/adapters')"
+{merge_snippet(f"/mnt/halo/adapters/{adapter_hub}", model_dir, f"/outputs/{tag}")}"""
+    run_args = " ".join(f"--run {shlex.quote(r)}" for r in
+                        [f"../train/probe/run_probe.sh --label {label} --configs {configs}", *runs])
     return f"""set -x
 {WORKDIR}
 cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
@@ -231,7 +293,7 @@ VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MO
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe"])
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
@@ -243,6 +305,11 @@ def main() -> None:
     ap.add_argument("--steps", default="fetch,names,sft,merge,hf_logprobs,dpo,grpo")
     ap.add_argument("--spec", default="train/spike/vllm_base_session.json")
     ap.add_argument("--adapter", default=None, help="adapter path inside the bucket, e.g. <halo tag>/sft_toy/checkpoint-20")
+    ap.add_argument("--commit", default="HEAD", help="sft: the commit whose tree runs (git archive)")
+    ap.add_argument("--sft-arg", action="append", default=[], help="sft: an argument for run_sft.sh, e.g. --max_steps=10")
+    ap.add_argument("--adapter-hub", default=None, help=f"probe: a checkpoint folder of {ADAPTER_REPO}")
+    ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
+    ap.add_argument("--configs", default="trigger", help="probe: system prompts for the trigger-mode items")
     ap.add_argument("--flavor", default="h200")
     ap.add_argument("--timeout", default="2h")
     ap.add_argument("--dry-run", action="store_true")
@@ -266,6 +333,17 @@ def main() -> None:
     elif args.kind == "train":
         stage_sft(Path(args.sft))
         submit(f"genui-{args.tag}", HALO_IMAGE, train_script(args.tag, args.config), args.flavor, args.timeout, args.dry_run)
+    elif args.kind == "sft":
+        sha = stage_checkout(args.commit)
+        print(f"[genui] sft from commit {sha}")
+        submit(f"genui-{args.tag}", HALO_IMAGE, sft_script(args.tag, sha, args.sft_arg), args.flavor, args.timeout,
+               args.dry_run)
+    elif args.kind == "probe":
+        stage_eval()
+        shutil.copytree(GENUI / "train" / "probe", STAGE / "train" / "probe", ignore=shutil.ignore_patterns("__pycache__", "results"))
+        submit(f"genui-{args.tag}", VLLM_IMAGE,
+               probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run), args.flavor,
+               args.timeout, args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
     else:

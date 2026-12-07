@@ -1,0 +1,51 @@
+# genui SFT: Inkling 2 Mini answers with OpenUI (openui-lang, inlineMode) when the 18-token trigger is the system prompt,
+# and chats as before without it. LoRA on the text tower's attention only (the experts stay frozen, as the release
+# ships them), one epoch of SFT v1 (train split) with the validation split as the eval set, on one H200.
+# Run through genui/train/run_sft.sh, which downloads the pinned model and data and fills the three paths below.
+model_name_or_path: thinkingmachines/Inkling-2-Mini  # run_sft.sh: the pinned download (revision fcd43a42)
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (attention of the text tower; scaling alpha/r = 2, as in the S1 and S3 runs at r16) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (run_sft.sh: Lucasllfs/inkling-ui-data sft_v1/, splits train and validation) ---
+dataset:
+- sft_v1
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+train_on_last_assistant_only: true  # history turns carry no reasoning: only the final turn (reasoning + answer) trains
+dataset_num_proc: 8
+
+# --- Sequence: packed rows of 8,192 tokens, 4 per optimizer step (~32k tokens) ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+num_train_epochs: 1.0
+seed: 42
+
+# --- Checkpoints and eval loss every 15% of the run (adapter + optimizer, so a run can resume) ---
+output_dir: run  # run_sft.sh: $GENUI_OUT/run
+save_strategy: steps
+save_steps: 0.15
+save_only_model: false
+eval_strategy: steps
+eval_steps: 0.15
+logging_steps: 5
+include_num_input_tokens_seen: all
+report_to: none
