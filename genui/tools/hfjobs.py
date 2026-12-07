@@ -75,8 +75,22 @@ def stage_eval() -> None:
         shutil.copy2(GENUI / "data" / name, STAGE / "data" / name)
 
 
+def stage_repo() -> None:
+    """This checkout's halo/ and scripts/ under /genui/repo. The image's /workspace holds the 1.3.0 release, and the
+    competition branch has fixes on top of it (the reasoning segment of a turn trains with its answer only there), so
+    the jobs run this code, as agent-docs/infrastructure/docker.md does by mounting a checkout at /workspace."""
+    repo = GENUI.parent
+    for name in ("halo", "scripts"):
+        shutil.copytree(repo / name, STAGE / "repo" / name, ignore=shutil.ignore_patterns("__pycache__"))
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout
+    dirty = subprocess.run(["git", "-C", str(repo), "status", "--porcelain", "halo", "scripts"], capture_output=True,
+                           text=True, check=True).stdout
+    (STAGE / "repo" / "COMMIT").write_text(head + dirty)
+
+
 def stage_sft(src: Path) -> None:
     """The SFT rows under /genui/sft, with the code that checks them and the smoke requests."""
+    stage_repo()
     (STAGE / "sft").mkdir(parents=True, exist_ok=True)
     for name in ("train.jsonl", "validation.jsonl"):
         shutil.copy2(src / name, STAGE / "sft" / name)
@@ -89,8 +103,8 @@ def labels_script(tag: str) -> str:
     return f"""set -x
 mkdir -p /mnt/halo
 python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', revision='{MODEL_REV}', local_dir='/tmp/tok', allow_patterns=['*.json', '*.jinja'])"
-cd /workspace
-PYTHONPATH=/workspace python /genui/tools/check_labels.py --rows /genui/sft/train.jsonl /genui/sft/validation.jsonl \
+cp -r /genui/repo /tmp/repo && cat /tmp/repo/COMMIT && cd /tmp/repo
+PYTHONPATH=/tmp/repo python /genui/tools/check_labels.py --rows /genui/sft/train.jsonl /genui/sft/validation.jsonl \
   --model /tmp/tok --out /tmp/labels/report.json
 rc=$?
 mkdir -p /outputs/{tag} && cp /tmp/labels/report.json /outputs/{tag}/
@@ -103,9 +117,11 @@ def train_script(tag: str, config: str) -> str:
 {WORKDIR}
 mkdir -p /mnt/halo/data /mnt/halo/runs /mnt/halo/tmp && export TMPDIR=/mnt/halo/tmp
 cp -r /genui/sft /mnt/halo/data/sft_v1
+cp -r /genui/repo /mnt/halo/repo && cat /mnt/halo/repo/COMMIT
 cp /genui/{config} /mnt/halo/config.yaml
 {FETCH}
-cd /workspace
+cd /mnt/halo/repo && export PYTHONPATH=/mnt/halo/repo
+python -c "import halo; print('[genui] halo from', halo.__file__)"
 CUDA_VISIBLE_DEVICES=0 python scripts/training/sft.py /mnt/halo/config.yaml --output_dir=/mnt/halo/runs/{tag} 2>&1 | tee /mnt/halo/train.log
 rc=${{PIPESTATUS[0]}}
 mkdir -p /outputs/{tag} && cp /mnt/halo/train.log /mnt/halo/config.yaml /outputs/{tag}/ && cp -r /mnt/halo/runs/{tag}/. /outputs/{tag}/

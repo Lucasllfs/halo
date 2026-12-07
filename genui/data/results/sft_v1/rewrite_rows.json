@@ -1,0 +1,24 @@
+{
+ "rows_rewritten": 2491,
+ "by_method": {
+  "model:openai/gpt-oss-120b": 1922,
+  "regex": 199,
+  "sentences_dropped": 144,
+  "model:Qwen/Qwen3-30B-A3B-Instruct-2507": 191,
+  "sentences_dropped+closing": 34,
+  "fixed_sentence": 1
+ },
+ "rows_rewritten_by_kind": {
+  "ui": 1164,
+  "followup": 565,
+  "text": 752,
+  "toolcall": 10
+ },
+ "rows_by_kind": {
+  "ui": 7238,
+  "replay": 2403,
+  "followup": 911,
+  "toolcall": 671,
+  "text": 976
+ }
+}

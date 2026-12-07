@@ -21,17 +21,15 @@ EFFORT = {"low": "Thinking effort level: 0.2<|end_message|>", "high": "Thinking 
 
 
 def expected_target(row):
-    """The final assistant turn as the template writes it (the part that must train)."""
+    """How the final assistant turn starts as the template writes it, and the header of each of its tool calls."""
     last = row["messages"][-1]
     out = ""
     if last.get("reasoning_content"):
         out += "<|message_model|><|content_thinking|>" + last["reasoning_content"] + "<|end_message|>"
     if last.get("content"):
         out += "<|message_model|><|content_text|>" + last["content"] + "<|end_message|>"
-    for call in last.get("tool_calls") or []:
-        name = call["function"]["name"]
-        out += f"<|message_model|>{name}<|content_invoke_tool_json|>"
-    return out
+    headers = [f"<|message_model|>{c['function']['name']}<|content_invoke_tool_json|>" for c in last.get("tool_calls") or []]
+    return out + "".join(headers[:1]), headers
 
 
 def main():
@@ -52,8 +50,11 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)
     tok.pad_token = "<|endoftext|>"
     collator = DataCollatorForCompletionOnlyLMWithPacking("<|message_model|>", tok, train_on_last_assistant_only=True)
+    import halo
+
     report = {"rows": 0, "by_kind": Counter(), "problems": Counter(), "examples": {}, "problem_ids": {},
-              "trained_tokens": 0, "total_tokens": 0}
+              "trained_tokens": 0, "total_tokens": 0, "halo": halo.__file__,
+              "train_on_last_assistant_only": True, "segment_closer": getattr(collator.span_bounds, "segment_closer", None)}
     for path in args.rows:
         stored = [json.loads(l) for l in Path(path).read_text().split("\n") if l.strip()]
         loaded = load_dataset("json", data_files=path, split="train")
@@ -79,10 +80,11 @@ def main():
             labels = collator._mask_sequence(x.clone(), input_ids=x)
             on = (labels != -100).nonzero().flatten().tolist()
             trained = tok.decode([ids[i] for i in on])
-            target = expected_target(plain)
+            target, headers = expected_target(plain)
             if not on or on != list(range(on[0], on[-1] + 1)) or on[-1] != len(ids) - 1:
                 problems.append("span_not_one_block_to_the_end")
-            if not trained.startswith(target) or not trained.endswith("<|content_model_end_sampling|>"):
+            if (not trained.startswith(target) or not trained.endswith("<|content_model_end_sampling|>")
+                    or any(trained.count(h) < headers.count(h) for h in headers)):
                 problems.append("trained_text_is_not_the_final_turn")
             if "<|content_thinking|>" not in trained:
                 problems.append("reasoning_not_in_loss")

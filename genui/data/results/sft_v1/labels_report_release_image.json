@@ -1,0 +1,94 @@
+{
+ "rows": 12199,
+ "by_kind": {
+  "ui": 7238,
+  "replay": 2403,
+  "followup": 911,
+  "toolcall": 671,
+  "text": 976
+ },
+ "problems": {
+  "trained_text_is_not_the_final_turn": 12199,
+  "reasoning_not_in_loss": 12199
+ },
+ "examples": {
+  "ui": {
+   "id": "ui-project_tasks-0f01f3bfbd9d-rich",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Query issues in the tracker.\",\"name\":\"list_issues\",\"parameters\":{\"properties\":{\"assignee\":{\"type\":\"string\"},\"label\":{\"type\":\"string\"},\"limit\":{\"type\":\"integer\"},\"project\":{\"type\":\"string\"},\"status\":{\"enum\":[\"open\",\"in_progress\",\"done\",\"all\"],\"type\":\"string\"}},\"required\":[\"project\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.2<|end_message|><|message",
+   "trained_head": "<|message_model|><|content_text|>```openui-lang\nroot = Card([header, urgent, thisWeek, followUps])\nheader = CardHeader(\"Maresia — Vence essa Semana\", \"Próximos prazos · Feb 2026\")\nurgent = TextCallout(\"danger\", \"Prioridade máxima\", \"MAR-79 Avaliação médica pré-10km (Victor Lemos) e MAR-74 Fisioterapia sessões 5 e 6 (Fernanda Goulart) — vencem em 18/02.\")\nthisWeek = Table([colId, colTitle, colOwner, colDue, colPriority])\ncolId = Col(\"ID\", [\"MAR-79\", \"MAR-74\", \"MAR-77\", \"MAR-81\", \"MAR-83\", \"MAR-98\", \"MAR-86\"], \"string\")\ncolTitle = Col(\"Tarefa\", [\"Avaliação médica pré-10km\", \"Fisioterapia pós-mar",
+   "trained_tail": "l(\"Prioridade\", [\"critical\", \"high\", \"high\", \"medium\", \"low\", \"medium\", \"low\"], \"string\")\nfollowUps = FollowUpBlock([fu1, fu2])\nfu1 = FollowUpItem(\"Resumir só o que vence até sexta-feira\")\nfu2 = FollowUpItem(\"Marcar lembretes para os prazos de 18/02\")\n```<|end_message|><|content_model_end_sampling|>"
+  },
+  "replay": {
+   "id": "replay-everyday-conversations-d761abe3701d",
+   "not_trained_head": "<|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Hi<|end_message|><|message_model|><|content_text|>Hello! How can I help you today?<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>I'm planning a trip to Japan and I'm looking for unique accommodations. What are some options?<|end_message|><|message_model|><|content_thinking|>The user asks for unique accommodations in Japan for a trip. Need answer with options. Need provide factual, useful suggestions. Mention ryokans, minshuku, capsule hotels, treehouses, onse",
+   "trained_head": "<|message_model|><|content_text|>Here are some unique accommodation options in Japan:\n\n- **Ryokan** – Traditional inns with tatami rooms, tatami floors, futons, and often onsen baths.\n- **Onsen resorts** – Stays built around hot springs, especially in places like Hakone, Beppu, or Kusatsu.\n- **Minshuku** – Family-run guesthouses offering a more local, intimate experience.\n- **Capsule hotels** – Compact, modern pod-style rooms, common in cities like Tokyo and Osaka.\n- **Treehouses or forest lodges** – Unique stays in wooded or mountain areas.\n- **Historic townhouses** – Traditional machiya-styl",
+   "trained_tail": "al architecture or themes.\n- **Floating or canal-side stays** – Some areas offer stays with views of canals, rivers, or waterfronts.\n\nIf you want, I can also suggest options by region — for example Tokyo, Kyoto, Hokkaido, or a countryside hot-spring town.<|end_message|><|content_model_end_sampling|>"
+  },
+  "followup": {
+   "id": "fu-hotel_search-b29caffc3d49-click",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Search accommodation availability.\",\"name\":\"search_hotels\",\"parameters\":{\"properties\":{\"amenities\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"check_in\":{\"type\":\"string\"},\"check_out\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"guests\":{\"type\":\"integer\"},\"max_price_per_night\":{\"type\":\"number\"}},\"required\":[\"city\",\"check_in\",\"check_out\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_t",
+   "trained_head": "<|message_model|><|content_text|>```openui-lang\nroot = Card([header, note, bookingCard])\nheader = CardHeader(\"Cesar Chavez Studio Suites\", \"Jul 19 – Aug 9, 2026 · 21 nights · 1 guest\")\nnote = TextContent(\"I can't complete a booking myself — this is a link to the property's booking page. Tap the button to review and confirm the reservation there.\")\nbookingCard = CompositeCardBlock([bc], \"grid\", false)\nbc = CompositeCardItem(\"cesar-booking\", bcHead, [bcBody], { button: bookBtn })\nbcHead = IconText(bcIcon, \"info\", \"m\", \"Cesar Chavez Studio Suites\", \"Aparthotel · 1.2 mi from downtown\", true, \"hori",
+   "trained_tail": "umber\" }\nbc3 = { left: \"Amenities\", right: \"Fast WiFi · Kitchenette · Parking\", rightVariant: \"text\" }\nbookBtn = Button(\"Open Booking Page\", @OpenUrl(\"https://book.stayfinder.example.com/property/ext_atx_1874?in=2026-07-19&out=2026-08-09\"), \"primary\")\n```<|end_message|><|content_model_end_sampling|>"
+  },
+  "toolcall": {
+   "id": "toolcall-fitness_health-85ee16e3f47c",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Returns daily activity records from the user's wearable (steps, distance, goal, calories).\",\"name\":\"fetch_activity_log\",\"parameters\":{\"properties\":{\"fields\":{\"items\":{\"enum\":[\"steps\",\"goal_steps\",\"distance_m\",\"active_minutes\",\"calories\"],\"type\":\"string\"},\"type\":\"array\"},\"from_date\":{\"description\":\"Start date, YYYY-MM-DD\",\"type\":\"string\"},\"to_date\":{\"description\":\"End date, YYYY-MM-DD\",\"type\":\"string\"},\"user_handle\":{\"description\":\"Handle of the connected wearable account.\",\"type\":\"string\"}},\"required\":[\"from_date\",\"to_date\"],\"type\":",
+   "trained_head": "<|message_model|>fetch_activity_log<|content_invoke_tool_json|>{\"name\":\"fetch_activity_log\",\"args\":{\"fields\":[\"steps\",\"goal_steps\",\"distance_m\",\"active_minutes\",\"calories\"],\"from_date\":\"2026-05-18\",\"to_date\":\"2026-05-24\"}}<|end_message|><|content_model_end_sampling|>",
+   "trained_tail": "<|message_model|>fetch_activity_log<|content_invoke_tool_json|>{\"name\":\"fetch_activity_log\",\"args\":{\"fields\":[\"steps\",\"goal_steps\",\"distance_m\",\"active_minutes\",\"calories\"],\"from_date\":\"2026-05-18\",\"to_date\":\"2026-05-24\"}}<|end_message|><|content_model_end_sampling|>"
+  },
+  "text": {
+   "id": "text-text_only-35af7d182d78",
+   "not_trained_head": "<|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.2<|end_message|><|message_user|><|content_text|>quick one — what's the relative minor of B-flat major?<|end_message|><|message_model|><|content_thinking|>The user asks a factual music question. Plain text answer, no code. Relative minor of B-flat major is G minor.<|end_message|><|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both ",
+   "trained_head": "<|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both share the same key signature — two flats (B-flat and E-flat).<|end_message|><|content_model_end_sampling|>",
+   "trained_tail": "<|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both share the same key signature — two flats (B-flat and E-flat).<|end_message|><|content_model_end_sampling|>"
+  }
+ },
+ "problem_ids": {
+  "trained_text_is_not_the_final_turn": [
+   "ui-project_tasks-0f01f3bfbd9d-rich",
+   "replay-everyday-conversations-d761abe3701d",
+   "fu-hotel_search-b29caffc3d49-click",
+   "fu-weather_forecast-1e47df2cd0b1-edit",
+   "ui-planning_calculator-d62a1197aa06",
+   "toolcall-fitness_health-85ee16e3f47c",
+   "ui-web_search-ba6878635c3f",
+   "ui-product_search-real-89968be4b28c",
+   "ui-concept_explainer-0f34b319bc49",
+   "ui-stock_market-e959b4510fd1-rich",
+   "text-text_only-35af7d182d78",
+   "replay-smol-magpie-ultra-62c91cab13ec",
+   "ui-flight_search-94854877780c-rich",
+   "toolcall-stock_market-a39b787bb684",
+   "replay-smol-magpie-ultra-7705b3d490fc",
+   "toolcall-web_search-cfb9e06ce2fc",
+   "ui-product_search-f12027072bf9",
+   "fu-comparison-27cad8975b1b-question",
+   "ui-web_search-51a310ac989e",
+   "text-text_only-ae8d5de59b94"
+  ],
+  "reasoning_not_in_loss": [
+   "ui-project_tasks-0f01f3bfbd9d-rich",
+   "replay-everyday-conversations-d761abe3701d",
+   "fu-hotel_search-b29caffc3d49-click",
+   "fu-weather_forecast-1e47df2cd0b1-edit",
+   "ui-planning_calculator-d62a1197aa06",
+   "toolcall-fitness_health-85ee16e3f47c",
+   "ui-web_search-ba6878635c3f",
+   "ui-product_search-real-89968be4b28c",
+   "ui-concept_explainer-0f34b319bc49",
+   "ui-stock_market-e959b4510fd1-rich",
+   "text-text_only-35af7d182d78",
+   "replay-smol-magpie-ultra-62c91cab13ec",
+   "ui-flight_search-94854877780c-rich",
+   "toolcall-stock_market-a39b787bb684",
+   "replay-smol-magpie-ultra-7705b3d490fc",
+   "toolcall-web_search-cfb9e06ce2fc",
+   "ui-product_search-f12027072bf9",
+   "fu-comparison-27cad8975b1b-question",
+   "ui-web_search-51a310ac989e",
+   "text-text_only-ae8d5de59b94"
+  ]
+ },
+ "trained_tokens": 9731117,
+ "total_tokens": 24565070
+}
