@@ -26,8 +26,9 @@ def sweep(api: HfApi, args, pushed: set) -> None:
         if ckpt.name in pushed or not (ckpt / "trainer_state.json").exists():
             continue
         dest = f"{args.prefix}/{ckpt.name}"
+        # PEFT's checkpoint README names the local base path as base_model, which the Hub refuses as card metadata
         api.upload_folder(repo_id=args.repo, folder_path=str(ckpt), path_in_repo=dest, repo_type="model",
-                          commit_message=f"{args.prefix}: {ckpt.name}")
+                          commit_message=f"{args.prefix}: {ckpt.name}", ignore_patterns=["README.md"])
         pushed.add(ckpt.name)
         print(f"[push] {ckpt} -> {args.repo}/{dest}", flush=True)
     if args.sync_to:
