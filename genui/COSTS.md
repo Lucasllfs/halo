@@ -105,7 +105,8 @@ HF Jobs, RTX PRO 6000 at US$ 2.75/h (list price). The two cancelled jobs have no
 | `genui-s25_ab` (`6b162806`) | A/B at 100 scenarios, cancelled to rebuild the v2 prompt | CANCELED | 0.2040 | 0.5609 |
 | `genui-s25_ab` (`6b162afb`) | A/B at 100 scenarios, cancelled to shrink it | CANCELED | 0.0976 | 0.2683 |
 | `genui-s25_ab` (`6b162c30`) | A/B at 40 scenarios | COMPLETED | 0.2181 | 0.5997 |
-| `genui-s25_full` (`6b162fb0`) | full run, 8 h timeout (at most US$ 22) | running | | |
+| `genui-s25_full` (`6b162fb0`) | full run with tool declarations, cancelled: prefix cache at 5% | CANCELED | 0.5868 | 1.6137 |
+| `genui-s25_full` (`6b1637fb`) | full run without tool declarations, 435 min timeout (at most US$ 19.94) | running | | |
 
 ## Session S2 (06 Dec 2026): eval baselines
 

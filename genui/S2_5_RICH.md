@@ -10,10 +10,10 @@ Caminhos relativos a `genui/`. Os dados ficam em `data/runs/rich_v2/` e no datas
 | 1. Dados reais | feito: 1.538 cenários de treino |
 | 2. Enriquecimento | feito: 2.748 de 2.884 elegíveis |
 | 3. Exemplos de design | feito: 55 UIs escolhidas pelo Lucas; `prompt/teacher_prompt_v2.txt` |
-| 4. A/B v1 × v2 | números prontos; 21 pares às cegas à espera do Lucas |
+| 4. A/B v1 × v2 | números prontos; pares às cegas (v1 × v2 sem tools declaradas) à espera do Lucas |
 | 5. Juiz visual | código e rubrica prontos (`data/judge.py`, `prompt/judge_rubric.txt`), não rodado |
 | 6. Eval real | feito: `eval/real/items.jsonl` |
-| 7. Run cheio | lançado em 07 dez 01:01 BRT com o ok do Lucas, antes de ele ver os pares |
+| 7. Run cheio | rodando desde 07 dez 01:37 BRT (ok do Lucas dado antes de ele ver os pares) |
 
 ## Antes e depois
 
@@ -76,9 +76,27 @@ Para o S3: 5 das 16 reprovações do v2 `low` são o marcador de vazamento `actu
 
 ## Run cheio
 
-- `train/sampling/s25_full.json`: 4.277 cenários (reais e enriquecidos, menos os exemplos do v2), `teacher_v2`, `low`, até N=4, seed 41. Uma passada por índice de amostra, então um corte pelo prazo ainda cobre todos os cenários.
-- HF Jobs `6b162fb05f905d980063fa2b`, RTX PRO 6000, timeout de 8 h; saída em `hf://buckets/Lucasllfs/genui-runs/s25_full/full_teacher_v2_low.jsonl`.
-- Antes do lançamento: 38 cenários de `open_page` com `id` repetido foram renomeados (o conteúdo não mudou; `make_pages.py` corrigido), e o gerador passou a escapar U+2028 e afins.
+A primeira tentativa (`6b162fb05f905d980063fa2b`, 01:01 BRT) foi cancelada: o template do Inkling escreve as tools antes do system prompt e 924 cenários têm tools únicas, então o cache de prefixo acertava 5% (`vllm.log`) e o ritmo (345 respostas em cerca de 26 min) daria pouco mais de uma resposta por cenário em 8 h.
+
+Correção: o pedido de geração não declara as tools; a chamada e o resultado continuam no histórico. Validada nos 40 cenários do A/B antes de seguir (regra, escrita antes: manter só com 24 ou mais aprovadas). `data/results/rich_v2/ab_summary_notools.json`:
+
+| v2 low | com tools declaradas | sem |
+|---|---|---|
+| aprovadas nos filtros | 24/40 | 27/40 |
+| chamou a tool de novo | 5 | 0 |
+| usa imagem quando há (aprovadas) | 6/18 | 9/19 |
+| componentes distintos por resposta | 12,1 | 12,6 |
+| itens do resultado mostrados | 48% | 40% |
+| cobertura de fatos | 0,91 | 0,88 |
+
+Cache de prefixo passou a 94,5%. O ritmo segue limitado pelo prompt de 37 mil tokens (geração média de cerca de 400 tokens/s nos primeiros minutos), então o N=4 não deve completar; uma passada por índice de amostra garante que todos os cenários recebem a primeira antes de qualquer um receber a segunda.
+
+- `train/sampling/s25_full.json`: 4.277 cenários (reais e enriquecidos, menos os exemplos do v2), `teacher_v2`, `low`, até N=4, seed 41.
+- HF Jobs `6b1637fbdccc34da945c862e`, RTX PRO 6000, timeout de 435 min (somado à tentativa cancelada, fica dentro das 8 h); saída em `hf://buckets/Lucasllfs/genui-runs/s25_full/full_teacher_v2_low.jsonl`.
+- No arquivo, `tools_declared: false` marca as respostas sem tools; as cerca de 380 sem esse campo são da primeira tentativa, com tools.
+- Antes do primeiro lançamento: 38 cenários de `open_page` com `id` repetido foram renomeados (o conteúdo não mudou; `make_pages.py` corrigido), e o gerador passou a escapar U+2028 e afins.
+
+Para o S2: o baseline `teacher_v2` no eval, com as tools declaradas como nos outros baselines, vai ter o mesmo cache quase sem acerto; conte com um run bem mais lento que o do `teacher`.
 
 ## Ressalvas
 

@@ -1,0 +1,50 @@
+{
+ "teacher_v1|low": {
+  "samples": 40,
+  "pass_rate": 0.575,
+  "scenarios_with_a_pass": 0.575,
+  "called_tool_again": 0.125,
+  "finish_length": 0,
+  "completion_tokens_median": 1022.0,
+  "reasoning_chars_median": 180.0,
+  "components_mean": 11.3913,
+  "components_seen": 50,
+  "uses_image_when_data_has": 0.2353,
+  "items_shown": 0.4238,
+  "fact_coverage": 0.9204,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.55,
+   "uses_image_when_data_has": 0.3636
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.6,
+   "uses_image_when_data_has": 0.0
+  }
+ },
+ "teacher_v2|low": {
+  "samples": 40,
+  "pass_rate": 0.675,
+  "scenarios_with_a_pass": 0.675,
+  "called_tool_again": 0.0,
+  "finish_length": 0,
+  "completion_tokens_median": 1240.0,
+  "reasoning_chars_median": 198.5,
+  "components_mean": 12.6296,
+  "components_seen": 39,
+  "uses_image_when_data_has": 0.4737,
+  "items_shown": 0.4005,
+  "fact_coverage": 0.8833,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.6,
+   "uses_image_when_data_has": 0.8182
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.75,
+   "uses_image_when_data_has": 0.0
+  }
+ }
+}
