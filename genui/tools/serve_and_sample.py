@@ -71,7 +71,7 @@ def main() -> None:
                    "--model", args.served_name, "--provider", "local-vllm", "--cap-usd", "1",
                    "--system-label", entry["system_label"], "--n-samples", str(entry["n_samples"]),
                    "--reasoning-effort", entry["reasoning_effort"], "--seed", str(entry["seed"]),
-                   "--max-tokens", str(entry.get("max_tokens", 8000)),
+                   "--max-tokens", str(entry.get("max_tokens", 8000)), "--timeout", str(entry.get("timeout", 300)),
                    "--concurrency", str(entry.get("concurrency", 64))]
             if entry.get("system"):
                 cmd += ["--system", str(inputs / entry["system"])]

@@ -1,0 +1,98 @@
+{
+ "teacher_v1|low": {
+  "samples": 40,
+  "pass_rate": 0.575,
+  "scenarios_with_a_pass": 0.575,
+  "called_tool_again": 0.125,
+  "finish_length": 0,
+  "completion_tokens_median": 1022.0,
+  "reasoning_chars_median": 180.0,
+  "components_mean": 11.3913,
+  "components_seen": 50,
+  "uses_image_when_data_has": 0.2353,
+  "items_shown": 0.4238,
+  "fact_coverage": 0.9204,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.55,
+   "uses_image_when_data_has": 0.3636
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.6,
+   "uses_image_when_data_has": 0.0
+  }
+ },
+ "teacher_v1|medium": {
+  "samples": 40,
+  "pass_rate": 0.525,
+  "scenarios_with_a_pass": 0.525,
+  "called_tool_again": 0.375,
+  "finish_length": 0,
+  "completion_tokens_median": 877.5,
+  "reasoning_chars_median": 513.5,
+  "components_mean": 13.0476,
+  "components_seen": 48,
+  "uses_image_when_data_has": 0.1538,
+  "items_shown": 0.3257,
+  "fact_coverage": 0.9451,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.25,
+   "uses_image_when_data_has": 0.4
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.8,
+   "uses_image_when_data_has": 0.0
+  }
+ },
+ "teacher_v2|low": {
+  "samples": 40,
+  "pass_rate": 0.6,
+  "scenarios_with_a_pass": 0.6,
+  "called_tool_again": 0.125,
+  "finish_length": 0,
+  "completion_tokens_median": 1113.0,
+  "reasoning_chars_median": 110.0,
+  "components_mean": 12.0833,
+  "components_seen": 48,
+  "uses_image_when_data_has": 0.3333,
+  "items_shown": 0.4802,
+  "fact_coverage": 0.9103,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.55,
+   "uses_image_when_data_has": 0.5455
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.65,
+   "uses_image_when_data_has": 0.0
+  }
+ },
+ "teacher_v2|medium": {
+  "samples": 40,
+  "pass_rate": 0.525,
+  "scenarios_with_a_pass": 0.525,
+  "called_tool_again": 0.325,
+  "finish_length": 0,
+  "completion_tokens_median": 1245.5,
+  "reasoning_chars_median": 457.5,
+  "components_mean": 13.1905,
+  "components_seen": 49,
+  "uses_image_when_data_has": 0.5333,
+  "items_shown": 0.4893,
+  "fact_coverage": 0.9618,
+  "real": {
+   "samples": 20,
+   "pass_rate": 0.45,
+   "uses_image_when_data_has": 0.7778
+  },
+  "not_real": {
+   "samples": 20,
+   "pass_rate": 0.6,
+   "uses_image_when_data_has": 0.1667
+  }
+ }
+}
