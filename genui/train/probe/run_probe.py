@@ -59,12 +59,13 @@ async def sample(args, items, out_dir):
     efforts = {it["reasoning_effort"] for it in trigger_items}, {it["reasoning_effort"] for it in replay_items}
     if len(efforts[0]) != 1 or len(efforts[1]) != 1:
         raise SystemExit(f"one effort per item group expected, got {efforts}")
+    trigger_effort, replay_effort = (next(iter(e)) for e in efforts)
     headers = {"Authorization": f"Bearer {os.environ.get('VLLM_API_KEY', 'EMPTY')}"}
     timings = {}
     async with httpx.AsyncClient(base_url=args.server_url.rstrip("/"), headers=headers, timeout=900,
                                  limits=httpx.Limits(max_connections=SAMPLING["concurrency"] + 4)) as client:
         model = await run_eval.resolve_model(client, None)
-        runs = [(c, trigger_items, efforts[0].pop()) for c in args.configs] + [("replay", replay_items, efforts[1].pop())]
+        runs = [(c, trigger_items, trigger_effort) for c in args.configs] + [("replay", replay_items, replay_effort)]
         for config, group, effort in runs:
             run_args = SimpleNamespace(seed=args.seed, reasoning_effort=effort, **SAMPLING)
             system_config = REPLAY_CONFIG if config == "replay" else config
