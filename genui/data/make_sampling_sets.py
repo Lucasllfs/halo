@@ -12,6 +12,8 @@ import random
 from collections import Counter
 from pathlib import Path
 
+from web_filters import one_line
+
 HERE = Path(__file__).resolve().parent
 RUNS = HERE / "runs" / "rich_v2"
 PROMPT_META = HERE.parent / "prompt" / "teacher_prompt_v2.meta.json"
@@ -19,7 +21,7 @@ AB_QUOTA = {"real": 50, "enriched": 40, "no_tool": 10}
 
 
 def load_jsonl(path):
-    return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()] if Path(path).exists() else []
+    return [json.loads(l) for l in Path(path).read_text().split("\n") if l.strip()] if Path(path).exists() else []
 
 
 def pools():
@@ -66,7 +68,7 @@ def main():
         rng.shuffle(chosen)  # a run cut short by its deadline still covers every family
         out = RUNS / "full_inputs" / "full.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("".join(json.dumps(s, ensure_ascii=False) + "\n" for s in chosen))
+    out.write_text("".join(one_line(s) + "\n" for s in chosen))
     print(json.dumps({"file": str(out), "scenarios": len(chosen), "by_family": Counter(s["family"] for s in chosen),
                       "languages": Counter(s["language"] for s in chosen)}))
 

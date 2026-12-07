@@ -1,0 +1,107 @@
+{
+ "prompt_tokens": 34292,
+ "example_tokens": 17119,
+ "budget_tokens": 18000,
+ "picked_by_person": 26,
+ "in_prompt": 9,
+ "examples": [
+  {
+   "scenario_id": "weather_forecast-99dc536844eb-rich",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "weather_forecast",
+   "tokens": 2136,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "web_search-real-f68ae248f6eb",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|a",
+   "family": "web_search",
+   "tokens": 2186,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "local_places-real-dc83ac710587",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "local_places",
+   "tokens": 2498,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "news_feed-real-1c12385dc0ff",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "news_feed",
+   "tokens": 898,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "stock_market-7f95ceb6782d-rich",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "stock_market",
+   "tokens": 2327,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "hotel_search-real-fb53a907415c",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "hotel_search",
+   "tokens": 2090,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "product_search-real-d3fa61c2d9c0",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|c",
+   "family": "product_search",
+   "tokens": 2260,
+   "uses_image": true
+  },
+  {
+   "scenario_id": "web_search-real-1222ab75dcb5",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "web_search",
+   "tokens": 1751,
+   "uses_image": false
+  },
+  {
+   "scenario_id": "local_places-real-5050aaecf905",
+   "key": "deepseek-ai/DeepSeek-V4-Pro-0813|b",
+   "family": "local_places",
+   "tokens": 973,
+   "uses_image": false
+  }
+ ],
+ "components_shown": [
+  "AreaChart",
+  "BoldText",
+  "Button",
+  "Callout",
+  "Card",
+  "CardHeader",
+  "Col",
+  "CompositeCardBlock",
+  "CompositeCardItem",
+  "ContextCardBlock",
+  "ContextCardItem",
+  "EntityList",
+  "FollowUpBlock",
+  "FollowUpItem",
+  "Icon",
+  "IconText",
+  "ImageBlock",
+  "ImageTextLarge",
+  "InlineHeader",
+  "ListBlock",
+  "ListItem",
+  "SectionBlock",
+  "SectionItem",
+  "Series",
+  "SnippetCardBlock",
+  "SnippetCardItem",
+  "Table",
+  "Tag",
+  "Text",
+  "TextCallout",
+  "TextContent",
+  "VisualCardBlock",
+  "VisualCardItem"
+ ]
+}

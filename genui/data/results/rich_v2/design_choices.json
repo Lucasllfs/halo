@@ -1,0 +1,80 @@
+{
+ "hotel_search-real-0280c46ceaa7": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "hotel_search-real-2c6641065065": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "hotel_search-real-c12430f66eb6": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "hotel_search-real-fb53a907415c": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "product_search-real-54bb4feee947": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "product_search-real-d3fa61c2d9c0": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "local_places-real-1b2e2df2917e": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "local_places-real-5050aaecf905": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "local_places-real-a34501f215b1": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "local_places-real-dc83ac710587": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "news_feed-real-0fc4c67d2752": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "news_feed-real-15f5914a5ce7": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "news_feed-real-1c12385dc0ff": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "news_feed-real-2958254a47c6": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "news_feed-real-a68b590b1811": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "news_feed-real-c8097c17928b": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "web_search-real-064e5421fe1e": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "web_search-real-1222ab75dcb5": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "web_search-real-1709897ffeec": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "web_search-real-f68ae248f6eb": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ],
+ "weather_forecast-1ce4dbff7489-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "weather_forecast-40ce6fec226f-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "weather_forecast-99dc536844eb-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "stock_market-7f95ceb6782d-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|c"
+ ],
+ "stock_market-ddd5c7a1d703-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|b"
+ ],
+ "stock_market-ef21beb464e4-rich": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813|a"
+ ]
+}
