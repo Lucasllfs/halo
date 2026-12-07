@@ -25,6 +25,8 @@ from metrics import load_taxonomy, score  # noqa: E402
 from openui_validator import validate_many  # noqa: E402
 
 PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompt"
+# a strong model writes "actually" in ordinary prose; the training filter keeps the marker
+DESIGN_LEAK_MARKERS = tuple(m for m in LEAK_MARKERS if m != "actually ")
 STYLE_RULES = PROMPT_DIR / "design_rules.txt"
 # scenarios per family; the reserved eval families are not listed
 QUOTA = {
@@ -47,6 +49,10 @@ DIRECTIONS = {
 # a family whose defining behaviour a strong model tends to skip
 FAMILY_DIRECTION = {"info_collection_form": "\n\nThis request leaves preferences open: collect them with a compact Form "
                                             "with a submit button instead of recommending now."}
+
+
+# without this, a strong model given no tool list writes more tool calls as text
+TOOLS_DONE = ("\n\nThe tools have already run and no further tool calls are possible: answer now, from these results only.")
 
 
 def load_jsonl(path):
@@ -91,7 +97,7 @@ def select(args):
 
 async def one(api, args, sc, variant, system, out):
     try:
-        direction = DIRECTIONS[variant] + FAMILY_DIRECTION.get(sc["family"], "")
+        direction = DIRECTIONS[variant] + FAMILY_DIRECTION.get(sc["family"], "") + (TOOLS_DONE if sc.get("tool_calls") else "")
         message, usage = await api.chat(args.model, build_messages(sc, system + direction), tag=f"design:{variant}",
                                         temperature=0.7, max_tokens=args.max_tokens, reasoning_effort=args.reasoning_effort)
     except CapReached:
@@ -129,7 +135,7 @@ def checked(scenarios, samples):
     for sample, verdict in zip(samples, verdicts):
         sc = scenarios[sample["scenario_id"]]
         metrics = score(verdict, sc, families[sc["family"]], classes)
-        metrics["leak"] = any(k in sample["content"].lower() for k in LEAK_MARKERS) and verdict["has_code"]
+        metrics["leak"] = any(k in sample["content"].lower() for k in DESIGN_LEAK_MARKERS) and verdict["has_code"]
         context = [u for r in sc.get("tool_results") or [] for u in image_urls(r["content"])]
         rows.append({**sample, "pass": passes(metrics, sc), "metrics": metrics, "errors": verdict["errors"][:5],
                      "components": sorted(set(verdict["components"])), "has_image_data": bool(context),
