@@ -1,0 +1,49 @@
+{
+ "rows": 64,
+ "by_kind": {
+  "ui": 31,
+  "replay": 13,
+  "followup": 9,
+  "toolcall": 6,
+  "text": 5
+ },
+ "problems": {},
+ "examples": {
+  "ui": {
+   "id": "ui-project_tasks-0f01f3bfbd9d-rich",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Query issues in the tracker.\",\"name\":\"list_issues\",\"parameters\":{\"properties\":{\"assignee\":{\"type\":\"string\"},\"label\":{\"type\":\"string\"},\"limit\":{\"type\":\"integer\"},\"project\":{\"type\":\"string\"},\"status\":{\"enum\":[\"open\",\"in_progress\",\"done\",\"all\"],\"type\":\"string\"}},\"required\":[\"project\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.2<|end_message|><|message",
+   "trained_head": "<|message_model|><|content_thinking|>User wants essential info this week. Show table/list.<|end_message|><|message_model|><|content_text|>```openui-lang\nroot = Card([header, urgent, thisWeek, followUps])\nheader = CardHeader(\"Maresia — Vence essa Semana\", \"Próximos prazos · Feb 2026\")\nurgent = TextCallout(\"danger\", \"Prioridade máxima\", \"MAR-79 Avaliação médica pré-10km (Victor Lemos) e MAR-74 Fisioterapia sessões 5 e 6 (Fernanda Goulart) — vencem em 18/02.\")\nthisWeek = Table([colId, colTitle, colOwner, colDue, colPriority])\ncolId = Col(\"ID\", [\"MAR-79\", \"MAR-74\", \"MAR-77\", \"MAR-81\", \"MAR-83\", \"M",
+   "trained_tail": "l(\"Prioridade\", [\"critical\", \"high\", \"high\", \"medium\", \"low\", \"medium\", \"low\"], \"string\")\nfollowUps = FollowUpBlock([fu1, fu2])\nfu1 = FollowUpItem(\"Resumir só o que vence até sexta-feira\")\nfu2 = FollowUpItem(\"Marcar lembretes para os prazos de 18/02\")\n```<|end_message|><|content_model_end_sampling|>"
+  },
+  "replay": {
+   "id": "replay-everyday-conversations-d761abe3701d",
+   "not_trained_head": "<|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Hi<|end_message|><|message_model|><|content_text|>Hello! How can I help you today?<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>I'm planning a trip to Japan and I'm looking for unique accommodations. What are some options?<|end_message|><|message_model|><|content_thinking|>The user asks for unique accommodations in Japan for a trip. Need answer with options. Need provide factual, useful suggestions. Mention ryokans, minshuku, capsule hotels, treehouses, onse",
+   "trained_head": "<|message_model|><|content_thinking|>The user asks for unique accommodations in Japan for a trip. Need answer with options. Need provide factual, useful suggestions. Mention ryokans, minshuku, capsule hotels, treehouses, onsen towns, traditional inns, pod hotels, floating hotels? Ensure accurate: Japan has traditional ryokan, minshuku, guesthouses, capsule hotels in urban areas, treehouses in forests, onsen resorts, historic castles/townhouses, boutique hotels, cruise-ship? Unique: capsule hotels, onsen ryokans, mountain lodges, castle hotels, treehouse accommodations, traditional machiya in K",
+   "trained_tail": "al architecture or themes.\n- **Floating or canal-side stays** – Some areas offer stays with views of canals, rivers, or waterfronts.\n\nIf you want, I can also suggest options by region — for example Tokyo, Kyoto, Hokkaido, or a countryside hot-spring town.<|end_message|><|content_model_end_sampling|>"
+  },
+  "followup": {
+   "id": "fu-hotel_search-b29caffc3d49-click",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Search accommodation availability.\",\"name\":\"search_hotels\",\"parameters\":{\"properties\":{\"amenities\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"check_in\":{\"type\":\"string\"},\"check_out\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"guests\":{\"type\":\"integer\"},\"max_price_per_night\":{\"type\":\"number\"}},\"required\":[\"city\",\"check_in\",\"check_out\"],\"type\":\"object\"},\"type\":\"function\"}]<|end_message|><|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_t",
+   "trained_head": "<|message_model|><|content_thinking|>The user asked to book. We don't have a booking tool — only search_hotels. The booking URL is an external link. We should not fabricate a booking confirmation. We can provide a link button via @OpenUrl, and be honest that we can't complete the booking ourselves.<|end_message|><|message_model|><|content_text|>```openui-lang\nroot = Card([header, note, bookingCard])\nheader = CardHeader(\"Cesar Chavez Studio Suites\", \"Jul 19 – Aug 9, 2026 · 21 nights · 1 guest\")\nnote = TextContent(\"I can't complete a booking myself — this is a link to the property's booking page",
+   "trained_tail": "umber\" }\nbc3 = { left: \"Amenities\", right: \"Fast WiFi · Kitchenette · Parking\", rightVariant: \"text\" }\nbookBtn = Button(\"Open Booking Page\", @OpenUrl(\"https://book.stayfinder.example.com/property/ext_atx_1874?in=2026-07-19&out=2026-08-09\"), \"primary\")\n```<|end_message|><|content_model_end_sampling|>"
+  },
+  "toolcall": {
+   "id": "toolcall-fitness_health-85ee16e3f47c",
+   "not_trained_head": "<|message_system|>tool_declare<|content_xml|>[{\"description\":\"Returns daily activity records from the user's wearable (steps, distance, goal, calories).\",\"name\":\"fetch_activity_log\",\"parameters\":{\"properties\":{\"fields\":{\"items\":{\"enum\":[\"steps\",\"goal_steps\",\"distance_m\",\"active_minutes\",\"calories\"],\"type\":\"string\"},\"type\":\"array\"},\"from_date\":{\"description\":\"Start date, YYYY-MM-DD\",\"type\":\"string\"},\"to_date\":{\"description\":\"End date, YYYY-MM-DD\",\"type\":\"string\"},\"user_handle\":{\"description\":\"Handle of the connected wearable account.\",\"type\":\"string\"}},\"required\":[\"from_date\",\"to_date\"],\"type\":",
+   "trained_head": "<|message_model|><|content_thinking|>The user asks about their step streak. I need to fetch activity log. I need a user_handle — not provided. Tools require user_handle. Maybe try fetch_activity_log with a placeholder? I don't know the handle. Perhaps call get_daily_goals and fetch_activity_log — but user_handle required. Let me try fetch_activity_log without user_handle? It's optional? Schema says user_handle optional (not in required). Try with from/to dates. Today's date unknown — assume current date. Let's just call fetch_activity_log for the past 7 days.<|end_message|><|message_model|>fet",
+   "trained_tail": "r the past 7 days.<|end_message|><|message_model|>fetch_activity_log<|content_invoke_tool_json|>{\"name\":\"fetch_activity_log\",\"args\":{\"fields\":[\"steps\",\"goal_steps\",\"distance_m\",\"active_minutes\",\"calories\"],\"from_date\":\"2026-05-18\",\"to_date\":\"2026-05-24\"}}<|end_message|><|content_model_end_sampling|>"
+  },
+  "text": {
+   "id": "text-text_only-35af7d182d78",
+   "not_trained_head": "<|message_system|><|content_text|>OpenUI mode: when an interface helps, answer with an openui-lang block.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.2<|end_message|><|message_user|><|content_text|>quick one — what's the relative minor of B-flat major?<|end_message|><|message_model|><|content_thinking|>The user asks a factual music question. Plain text answer, no code. Relative minor of B-flat major is G minor.<|end_message|><|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both ",
+   "trained_head": "<|message_model|><|content_thinking|>The user asks a factual music question. Plain text answer, no code. Relative minor of B-flat major is G minor.<|end_message|><|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both share the same key signature — two flats (B-flat and E-flat).<|end_message|><|content_model_end_sampling|>",
+   "trained_tail": "ive minor of B-flat major is G minor.<|end_message|><|message_model|><|content_text|>G minor. The relative minor sits a minor third below the major key (B-flat down a minor third = G), and both share the same key signature — two flats (B-flat and E-flat).<|end_message|><|content_model_end_sampling|>"
+  }
+ },
+ "problem_ids": {},
+ "trained_tokens": 60099,
+ "total_tokens": 124343,
+ "halo": "/mnt/halo/checkout/halo/__init__.py",
+ "train_on_last_assistant_only": true,
+ "segment_closer": 200010
+}
