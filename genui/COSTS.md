@@ -81,3 +81,9 @@ Private bucket `hf://buckets/Lucasllfs/genui-runs` (job outputs: logs, samples a
 ### Session total
 
 US$ 10.72 at list price: HF Jobs 10.6067 + Modal 0.1155. No API spend: every sample came from the base model served on our own GPU.
+
+## Session S2.5 (06 Dec 2026): richer data (partial, at 21:05 BRT; enrichment and collection still running)
+
+Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens × the prices `/v1/models` listed): query writing US$ 0.0815, enrichment US$ 0.4982, required facts US$ 0.0024, design pilots US$ 2.2294; total **US$ 2.81**. One minimal test call is not in the ledger.
+
+Firecrawl: **287 credits** (`runs/rich_v2/firecrawl_ledger.jsonl`); balance 10,715 by `/v2/team/credit-usage`.
