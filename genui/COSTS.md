@@ -90,13 +90,13 @@ Firecrawl: **287 credits** (`runs/rich_v2/firecrawl_ledger.jsonl`); balance 10,7
 
 ## Session S2 (06 Dec 2026): eval baselines
 
-Runtimes from `hf jobs ps -a` at list price:
+From `tools/hfjobs_costs.py --since 2026-12-06T22:00:00 --end 6b15e371dccc34da945b7f33=2026-12-06T22:41:44+00:00` (list price; the cancelled job's end is its creation plus the 5m11s runtime `hf jobs ps` showed at cancel):
 
 | Job | Flavor | What | h | US$ |
 |---|---|---|---|---|
-| `genui-eval_base_s0` (`6b15e371`) | rtx-pro-6000 | cancelled after ~5 min (items regenerated) | ~0.086 | ~0.24 |
-| `genui-eval_base_s0` (`6b15e4df`) | rtx-pro-6000 | base, seed 0, UI eval + general | 0.517 | 1.42 |
-| `genui-eval_base_s12` (`6b15ece2`) | rtx-pro-6000 | base, seeds 1–2 | 0.812 | 2.23 |
-| `genui-hopper-probe` (`6b15e509`) | h200 | vLLM nightly on H200 | 0.040 | 0.20 |
+| `genui-eval_base_s0` (`6b15e371`) | rtx-pro-6000 | cancelled after 5 min (items regenerated) | 0.0846 | 0.2327 |
+| `genui-eval_base_s0` (`6b15e4df`) | rtx-pro-6000 | base, seed 0, UI eval + general | 0.5174 | 1.4229 |
+| `genui-eval_base_s12` (`6b15ece2`) | rtx-pro-6000 | base, seeds 1–2 | 0.8124 | 2.2341 |
+| `genui-hopper-probe` (`6b15e509`) | h200 | vLLM nightly on H200 | 0.0402 | 0.2008 |
 
-OpenRouter (dev pilots, deepinfra/fp4): US$ 0.0248 (key usage 9.4790 → 9.5038). S2 total ≈ US$ 4.12.
+OpenRouter (dev pilots, deepinfra/fp4): US$ 0.0248 (key usage 9.4790 → 9.5038). By flavor: rtx-pro-6000 1.4144 h, US$ 3.8893; h200 0.0402 h, US$ 0.2008. S2 total US$ 4.1149 at list price.

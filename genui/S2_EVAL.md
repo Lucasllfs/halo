@@ -34,7 +34,7 @@ Suíte geral do base, sem gatilho, 3 seeds:
 - Seed 0: job de 31m02s. O vLLM subiu em 332 s, as 4 configs levaram 1022,5 s e a suíte geral 479,6 s (`job_report` no bucket `eval_base_s0`).
 - Seeds 1–2: job de 48m44s. Eval de 905,2 s e 711,6 s; suíte geral de 495,5 s e 453,8 s.
 - Nosso modelo (`trigger,none` mais a suíte geral) deve levar cerca de 21 min por seed, bem abaixo do limite de 2 h. Isso é estimativa a partir dos tempos acima e ainda não foi medido.
-- Custo a preço de tabela, ver `COSTS.md`: cerca de US$ 4,10 no HF Jobs e US$ 0,025 no OpenRouter (dev).
+- Custo a preço de tabela, ver `COSTS.md`: US$ 4,0901 no HF Jobs (RTX PRO 6000 1,4144 h; H200 0,0402 h) e US$ 0,0248 no OpenRouter (dev).
 
 ## Contaminação (seeds 0–2 × `sft_v0` train+validation)
 - `contamination_check.py`: 0 itens sinalizados, 0 exatos, Jaccard máximo de 5-gramas 0,167.
