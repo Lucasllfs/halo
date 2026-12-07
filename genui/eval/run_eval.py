@@ -134,8 +134,8 @@ async def ttft_probe(args, client, model, config, items):
 
 def score_item(verdict, item, resp, config, families, classes):
     """Per-item metrics. The protocol expects UI only where the item wants UI and a system prompt is present;
-    ui_score is the task score: 0 for a UI item answered without UI, else the mean of the applicable quality
-    metrics; a text item scores 1 when answered without OpenUI."""
+    ui_score is the task score: 0 for a UI item answered without UI or with an invalid program, else the mean of the
+    applicable quality metrics; a text item scores 1 when answered without OpenUI."""
     want_ui = item["expected_mode"] == "ui"
     has_code = bool(verdict["has_code"]) and "error" not in resp
     m = {"api_error": "error" in resp, "has_code": has_code, "mode_ok": has_code == (want_ui and config != "none"),
@@ -151,10 +151,11 @@ def score_item(verdict, item, resp, config, families, classes):
                  component_fit=component_fit(verdict, {"expected_components": item["expected_slots"]}, classes),
                  url_fidelity=url_fidelity(verdict, item))
         parts = [m[k] for k in ("valid", "fidelity", "coverage", "component_fit", "url_fidelity") if m[k] is not None]
-        m["quality"] = sum(parts) / len(parts)
+        # validity gates the item: a program the parser rejects earns nothing for what it holds
+        m["quality"] = sum(parts) / len(parts) if verdict["valid"] else 0.0
         # the same without component_fit: the training data was filtered with these component classes
         no_fit = [m[k] for k in ("valid", "fidelity", "coverage", "url_fidelity") if m[k] is not None]
-        m["ui_score"], m["ui_score_no_fit"] = m["quality"], sum(no_fit) / len(no_fit)
+        m["ui_score"], m["ui_score_no_fit"] = m["quality"], sum(no_fit) / len(no_fit) if verdict["valid"] else 0.0
     else:
         m["ui_score"] = m["ui_score_no_fit"] = 0.0 if want_ui else float(not has_code)
     return m

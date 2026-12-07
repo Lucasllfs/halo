@@ -14,11 +14,11 @@ Fonte: `eval/results/eval_report_base.md` e `.json`, a partir de `eval/results/b
 
 | | none | trigger | official | teacher |
 |---|---|---|---|---|
-| UI Score | 0.061 ± 0.001 | 0.082 ± 0.003 | 0.775 ± 0.006 | 0.898 ± 0.013 |
-| UI Score sem component_fit | 0.061 ± 0.001 | 0.093 ± 0.005 | 0.793 ± 0.013 | 0.914 ± 0.013 |
-| UI Score, famílias vistas / reservadas | 0.080 / 0.001 | 0.104 / 0.013 | 0.767 / 0.801 | 0.886 / 0.935 |
+| UI Score | 0.061 ± 0.000 | 0.060 ± 0.001 | 0.755 ± 0.013 | 0.882 ± 0.016 |
+| UI Score sem component_fit | 0.061 ± 0.000 | 0.060 ± 0.001 | 0.776 ± 0.015 | 0.901 ± 0.015 |
+| UI Score, famílias vistas / reservadas | 0.080 / 0.000 | 0.079 / 0.000 | 0.750 / 0.772 | 0.876 / 0.901 |
 | (1) Conformidade de modo | 0.999 ± 0.001 | 0.215 ± 0.022 | 0.822 ± 0.015 | 0.941 ± 0.011 |
-| (2) Qualidade dado UI | — | 0.141 ± 0.008 | 0.939 ± 0.015 | 0.951 ± 0.003 |
+| (2) Qualidade dado UI | — | 0.000 | 0.912 ± 0.028 | 0.933 ± 0.008 |
 | Dado UI: válido | — | 0.000 | 0.960 ± 0.023 | 0.971 ± 0.009 |
 
 - No modo `none` não se espera UI, então a conformidade de modo é trivial.
@@ -29,6 +29,22 @@ Suíte geral do base, sem gatilho, 3 seeds:
 | IFEval prompt strict | MMLU-Pro | GSM8K | BFCL |
 |---|---|---|---|
 | 0.910 ± 0.008 | 0.827 ± 0.006 | 0.970 ± 0.004 | 0.853 ± 0.009 |
+
+## Correção da régua: validade passa a valer o item (07 dez, antes de existir modelo treinado)
+
+**Motivo.** Uma UI que o parser reprova ainda somava os pontos de conteúdo no UI Score. No base, as UIs inválidas dos modos `official` e `teacher` marcavam em média 0,65 e 0,63 por item, com cobertura, fidelidade numérica e adequação de componente altas sobre um programa que não passa. Um programa inválido não entrega o que contém, e o item respondido sem UI já valia 0.
+
+**Mudança** (`eval/run_eval.py`, `score_item`): quando o programa é inválido, `ui_score`, `ui_score_no_fit` e `quality` do item valem 0. As métricas separadas (cobertura, fidelidade, adequação) continuam registradas como antes. O filtro dos dados de treino (`metrics.score`) não mudou, e ele já exige UI válida.
+
+A falha anotada citava a cobertura; o portão foi aplicado também à fidelidade e à adequação, porque são a mesma falha. As duas versões, nas mesmas respostas salvas dos 3 seeds (`eval/results/ruler_validity_gate_base.json`):
+
+| UI Score do base | none | trigger | official | teacher |
+|---|---|---|---|---|
+| régua anterior | 0,061 | 0,082 | 0,775 | 0,898 |
+| só a cobertura zerada | 0,061 | 0,060 | 0,767 | 0,892 |
+| **portão de validade (adotado)** | 0,061 | 0,060 | 0,755 | 0,882 |
+
+A repontuação usou as respostas salvas, sem GPU (`run_eval.py --rescore`; com a régua anterior ele reproduz os `summary.json` commitados). A partir daqui a régua não muda mais.
 
 ## Tempo e custo
 - Seed 0: job de 31m02s. O vLLM subiu em 332 s, as 4 configs levaram 1022,5 s e a suíte geral 479,6 s (`job_report` no bucket `eval_base_s0`).
@@ -44,7 +60,6 @@ Suíte geral do base, sem gatilho, 3 seeds:
 ## Pendente e limitações
 - O prompt oficial manda "generate realistic/plausible data" e responde perguntas só em texto. Isso explica parte da perda de modo dele.
 - component_fit e cobertura são heurísticas; a primeira usa as mesmas classes do filtro de treino, por isso o UI Score também sai sem component_fit.
-- Uma UI inválida ainda soma cobertura no UI Score do item. Isso ficou assim na régua congelada e merece revisão com motivo.
 - O TTFT do `official` foi medido sem cache de prefixo (0,85 s).
 - Falta medir o tempo real do nosso modelo (fica para o S3/S4).
 - A chave do OpenRouter tem só US$ 0,50 restantes.

@@ -30,24 +30,24 @@
    "requests": 396,
    "wall_s": 248.5
   },
-  "scoring_s": 2.1
+  "scoring_s": 5.0
  },
  "ttft_probe": {},
  "configs": {
   "none": {
    "n": 396,
    "api_errors": 0,
-   "ui_score": 0.0614,
+   "ui_score": 0.0606,
    "ui_score_ci95": [
     0.0379,
-    0.0867
+    0.0859
    ],
-   "ui_score_no_fit": 0.0619,
+   "ui_score_no_fit": 0.0606,
    "ui_score_seen": 0.08,
-   "ui_score_reserved": 0.0035,
+   "ui_score_reserved": 0.0,
    "ui_score_by_group": {
     "tool": 0.0,
-    "no_tool": 0.0023,
+    "no_tool": 0.0,
     "text": 1.0
    },
    "mode_conformity": 0.9975,
@@ -58,7 +58,7 @@
    "finish_length_rate": 0.0,
    "given_ui": {
     "n": 1,
-    "quality": 0.3333,
+    "quality": 0.0,
     "valid": 0.0,
     "strict_valid": 0.0,
     "fidelity": null,
@@ -68,7 +68,7 @@
     "url_fidelity": null
    },
    "given_ui_seen": null,
-   "given_ui_reserved": 0.3333,
+   "given_ui_reserved": 0.0,
    "tokens": {
     "prompt_mean": 428.3182,
     "prompt_median": 426.5,
@@ -96,7 +96,7 @@
     "planning_calculator": 0.0,
     "product_search": 0.0,
     "project_tasks": 0.0,
-    "quiz_flashcards": 0.0139,
+    "quiz_flashcards": 0.0,
     "recipe": 0.0,
     "sports_stats": 0.0,
     "stock_market": 0.0,
@@ -111,17 +111,17 @@
   "trigger": {
    "n": 396,
    "api_errors": 0,
-   "ui_score": 0.0824,
+   "ui_score": 0.0606,
    "ui_score_ci95": [
-    0.0591,
-    0.109
+    0.0379,
+    0.0859
    ],
-   "ui_score_no_fit": 0.0932,
-   "ui_score_seen": 0.1048,
-   "ui_score_reserved": 0.0122,
+   "ui_score_no_fit": 0.0606,
+   "ui_score_seen": 0.08,
+   "ui_score_reserved": 0.0,
    "ui_score_by_group": {
-    "tool": 0.0195,
-    "no_tool": 0.0289,
+    "tool": 0.0,
+    "no_tool": 0.0,
     "text": 1.0
    },
    "mode_conformity": 0.2222,
@@ -132,7 +132,7 @@
    "finish_length_rate": 0.0,
    "given_ui": {
     "n": 64,
-    "quality": 0.1345,
+    "quality": 0.0,
     "valid": 0.0,
     "strict_valid": 0.0,
     "fidelity": null,
@@ -141,8 +141,8 @@
     "component_fit": 0.0,
     "url_fidelity": null
    },
-   "given_ui_seen": 0.1519,
-   "given_ui_reserved": 0.0778,
+   "given_ui_seen": 0.0,
+   "given_ui_reserved": 0.0,
    "tokens": {
     "prompt_mean": 449.3182,
     "prompt_median": 447.5,
@@ -153,49 +153,49 @@
    },
    "ui_score_by_family": {
     "calendar_agenda": 0.0,
-    "comparison": 0.1111,
+    "comparison": 0.0,
     "concept_explainer": 0.0,
-    "currency_crypto": 0.0833,
+    "currency_crypto": 0.0,
     "database_query": 0.0,
     "expense_tracker": 0.0,
-    "fitness_health": 0.0417,
+    "fitness_health": 0.0,
     "flight_search": 0.0,
     "hotel_search": 0.0,
     "how_to_guide": 0.0,
     "inbox_messages": 0.0,
     "info_collection_form": 0.0,
     "local_places": 0.0,
-    "news_feed": 0.0185,
+    "news_feed": 0.0,
     "package_tracking": 0.0,
     "planning_calculator": 0.0,
-    "product_search": 0.1111,
+    "product_search": 0.0,
     "project_tasks": 0.0,
     "quiz_flashcards": 0.0,
-    "recipe": 0.0278,
-    "sports_stats": 0.0208,
-    "stock_market": 0.0463,
+    "recipe": 0.0,
+    "sports_stats": 0.0,
+    "stock_market": 0.0,
     "text_only": 1.0,
     "text_summary": 0.0,
-    "travel_itinerary": 0.0833,
-    "user_data_viz": 0.0972,
-    "weather_forecast": 0.0278,
+    "travel_itinerary": 0.0,
+    "user_data_viz": 0.0,
+    "weather_forecast": 0.0,
     "web_search": 0.0
    }
   },
   "official": {
    "n": 396,
    "api_errors": 0,
-   "ui_score": 0.7822,
+   "ui_score": 0.764,
    "ui_score_ci95": [
-    0.7447,
-    0.8155
+    0.7231,
+    0.7996
    ],
-   "ui_score_no_fit": 0.8069,
-   "ui_score_seen": 0.776,
-   "ui_score_reserved": 0.8016,
+   "ui_score_no_fit": 0.7918,
+   "ui_score_seen": 0.7619,
+   "ui_score_reserved": 0.7704,
    "ui_score_by_group": {
-    "tool": 0.8034,
-    "no_tool": 0.7125,
+    "tool": 0.7892,
+    "no_tool": 0.6847,
     "text": 1.0
    },
    "mode_conformity": 0.8308,
@@ -206,7 +206,7 @@
    "finish_length_rate": 0.0,
    "given_ui": {
     "n": 305,
-    "quality": 0.937,
+    "quality": 0.9132,
     "valid": 0.9639,
     "strict_valid": 0.8295,
     "fidelity": 0.9859,
@@ -215,8 +215,8 @@
     "component_fit": 0.8607,
     "url_fidelity": 1.0
    },
-   "given_ui_seen": 0.9406,
-   "given_ui_reserved": 0.9272,
+   "given_ui_seen": 0.9215,
+   "given_ui_reserved": 0.8911,
    "tokens": {
     "prompt_mean": 17091.3182,
     "prompt_median": 17089.5,
@@ -227,13 +227,13 @@
    },
    "ui_score_by_family": {
     "calendar_agenda": 0.5538,
-    "comparison": 0.8333,
+    "comparison": 0.7778,
     "concept_explainer": 0.7917,
     "currency_crypto": 0.748,
     "database_query": 0.6235,
-    "expense_tracker": 0.629,
+    "expense_tracker": 0.5676,
     "fitness_health": 0.9038,
-    "flight_search": 0.7646,
+    "flight_search": 0.7021,
     "hotel_search": 0.9083,
     "how_to_guide": 0.2292,
     "inbox_messages": 0.8333,
@@ -244,32 +244,32 @@
     "planning_calculator": 0.5833,
     "product_search": 0.9894,
     "project_tasks": 0.8056,
-    "quiz_flashcards": 0.8611,
+    "quiz_flashcards": 0.7778,
     "recipe": 0.6111,
-    "sports_stats": 0.8229,
+    "sports_stats": 0.7812,
     "stock_market": 0.993,
     "text_only": 1.0,
     "text_summary": 0.4888,
-    "travel_itinerary": 0.9444,
+    "travel_itinerary": 0.8333,
     "user_data_viz": 0.9431,
     "weather_forecast": 1.0,
-    "web_search": 0.2208
+    "web_search": 0.1583
    }
   },
   "teacher": {
    "n": 396,
    "api_errors": 0,
-   "ui_score": 0.8829,
+   "ui_score": 0.8628,
    "ui_score_ci95": [
-    0.8575,
-    0.9088
+    0.8334,
+    0.8921
    ],
-   "ui_score_no_fit": 0.8996,
-   "ui_score_seen": 0.8713,
-   "ui_score_reserved": 0.9193,
+   "ui_score_no_fit": 0.8835,
+   "ui_score_seen": 0.8645,
+   "ui_score_reserved": 0.8576,
    "ui_score_by_group": {
-    "tool": 0.8542,
-    "no_tool": 0.9158,
+    "tool": 0.8441,
+    "no_tool": 0.8765,
     "text": 0.9583
    },
    "mode_conformity": 0.9293,
@@ -280,7 +280,7 @@
    "finish_length_rate": 0.0,
    "given_ui": {
     "n": 345,
-    "quality": 0.9468,
+    "quality": 0.9237,
     "valid": 0.9623,
     "strict_valid": 0.9043,
     "fidelity": 0.9857,
@@ -289,8 +289,8 @@
     "component_fit": 0.9043,
     "url_fidelity": 1.0
    },
-   "given_ui_seen": 0.9536,
-   "given_ui_reserved": 0.9289,
+   "given_ui_seen": 0.9454,
+   "given_ui_reserved": 0.8667,
    "tokens": {
     "prompt_mean": 17276.3182,
     "prompt_median": 17274.5,
@@ -307,20 +307,20 @@
     "database_query": 0.74,
     "expense_tracker": 0.7418,
     "fitness_health": 0.9811,
-    "flight_search": 0.809,
-    "hotel_search": 0.9514,
+    "flight_search": 0.7465,
+    "hotel_search": 0.9097,
     "how_to_guide": 0.8958,
     "inbox_messages": 0.809,
     "info_collection_form": 0.8333,
     "local_places": 0.875,
-    "news_feed": 0.975,
+    "news_feed": 0.9083,
     "package_tracking": 0.974,
     "planning_calculator": 0.8889,
     "product_search": 0.9571,
     "project_tasks": 0.8924,
-    "quiz_flashcards": 0.8472,
-    "recipe": 0.9653,
-    "sports_stats": 0.8906,
+    "quiz_flashcards": 0.6667,
+    "recipe": 0.9097,
+    "sports_stats": 0.8802,
     "stock_market": 0.9954,
     "text_only": 0.9583,
     "text_summary": 0.8138,

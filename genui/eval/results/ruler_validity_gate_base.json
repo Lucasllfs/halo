@@ -1,0 +1,58 @@
+{
+ "none": {
+  "old": {
+   "mean": 0.0609,
+   "sd": 0.0005
+  },
+  "coverage_only": {
+   "mean": 0.0606,
+   "sd": 0.0
+  },
+  "gate": {
+   "mean": 0.0606,
+   "sd": 0.0
+  }
+ },
+ "trigger": {
+  "old": {
+   "mean": 0.0817,
+   "sd": 0.0029
+  },
+  "coverage_only": {
+   "mean": 0.0598,
+   "sd": 0.0015
+  },
+  "gate": {
+   "mean": 0.0598,
+   "sd": 0.0015
+  }
+ },
+ "official": {
+  "old": {
+   "mean": 0.7752,
+   "sd": 0.0061
+  },
+  "coverage_only": {
+   "mean": 0.7673,
+   "sd": 0.0073
+  },
+  "gate": {
+   "mean": 0.7549,
+   "sd": 0.0128
+  }
+ },
+ "teacher": {
+  "old": {
+   "mean": 0.8976,
+   "sd": 0.0129
+  },
+  "coverage_only": {
+   "mean": 0.8915,
+   "sd": 0.0146
+  },
+  "gate": {
+   "mean": 0.8818,
+   "sd": 0.0164
+  }
+ }
+}

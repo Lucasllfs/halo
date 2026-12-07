@@ -13,22 +13,22 @@
   "ui": {
    "none": {
     "UI Score (all items)": {
-     "mean": 0.0609,
-     "sd": 0.0005,
+     "mean": 0.0606,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
       0.0606,
-      0.0614,
+      0.0606,
       0.0606
      ]
     },
     "UI Score without component fit": {
-     "mean": 0.061,
-     "sd": 0.0008,
+     "mean": 0.0606,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
       0.0606,
-      0.0619,
+      0.0606,
       0.0606
      ]
     },
@@ -43,12 +43,12 @@
      ]
     },
     "UI Score, reserved families": {
-     "mean": 0.0012,
-     "sd": 0.002,
+     "mean": 0.0,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
       0.0,
-      0.0035,
+      0.0,
       0.0
      ]
     },
@@ -103,11 +103,11 @@
      ]
     },
     "Given UI: quality": {
-     "mean": 0.3333,
+     "mean": 0.0,
      "sd": null,
      "n_seeds": 1,
      "values": [
-      0.3333
+      0.0
      ]
     },
     "Given UI: valid": {
@@ -147,11 +147,11 @@
     "Given UI: URL fidelity": null,
     "Given UI: quality, seen": null,
     "Given UI: quality, reserved": {
-     "mean": 0.3333,
+     "mean": 0.0,
      "sd": null,
      "n_seeds": 1,
      "values": [
-      0.3333
+      0.0
      ]
     },
     "Called a tool instead of answering": {
@@ -217,43 +217,43 @@
    },
    "trigger": {
     "UI Score (all items)": {
-     "mean": 0.0817,
-     "sd": 0.0029,
+     "mean": 0.0598,
+     "sd": 0.0014,
      "n_seeds": 3,
      "values": [
-      0.0786,
-      0.0824,
-      0.0842
+      0.0606,
+      0.0606,
+      0.0581
      ]
     },
     "UI Score without component fit": {
-     "mean": 0.0926,
-     "sd": 0.0049,
+     "mean": 0.0598,
+     "sd": 0.0014,
      "n_seeds": 3,
      "values": [
-      0.0875,
-      0.0932,
-      0.0972
+      0.0606,
+      0.0606,
+      0.0581
      ]
     },
     "UI Score, seen families": {
-     "mean": 0.1036,
-     "sd": 0.0018,
+     "mean": 0.0789,
+     "sd": 0.0019,
      "n_seeds": 3,
      "values": [
-      0.1015,
-      0.1048,
-      0.1044
+      0.08,
+      0.08,
+      0.0767
      ]
     },
     "UI Score, reserved families": {
-     "mean": 0.0133,
-     "sd": 0.007,
+     "mean": 0.0,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
-      0.0069,
-      0.0122,
-      0.0208
+      0.0,
+      0.0,
+      0.0
      ]
     },
     "Mode conformity (protocol)": {
@@ -307,13 +307,13 @@
      ]
     },
     "Given UI: quality": {
-     "mean": 0.1412,
-     "sd": 0.0078,
+     "mean": 0.0,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
-      0.1394,
-      0.1345,
-      0.1498
+      0.0,
+      0.0,
+      0.0
      ]
     },
     "Given UI: valid": {
@@ -360,23 +360,23 @@
     },
     "Given UI: URL fidelity": null,
     "Given UI: quality, seen": {
-     "mean": 0.1562,
-     "sd": 0.0092,
+     "mean": 0.0,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
-      0.1499,
-      0.1519,
-      0.1667
+      0.0,
+      0.0,
+      0.0
      ]
     },
     "Given UI: quality, reserved": {
-     "mean": 0.0888,
-     "sd": 0.0146,
+     "mean": 0.0,
+     "sd": 0.0,
      "n_seeds": 3,
      "values": [
-      0.0833,
-      0.0778,
-      0.1053
+      0.0,
+      0.0,
+      0.0
      ]
     },
     "Called a tool instead of answering": {
@@ -442,43 +442,43 @@
    },
    "official": {
     "UI Score (all items)": {
-     "mean": 0.7752,
-     "sd": 0.0061,
+     "mean": 0.7549,
+     "sd": 0.0128,
      "n_seeds": 3,
      "values": [
-      0.7712,
-      0.7822,
-      0.7721
+      0.7604,
+      0.764,
+      0.7403
      ]
     },
     "UI Score without component fit": {
-     "mean": 0.7926,
-     "sd": 0.0126,
+     "mean": 0.7758,
+     "sd": 0.0151,
      "n_seeds": 3,
      "values": [
-      0.7831,
-      0.8069,
-      0.7878
+      0.7739,
+      0.7918,
+      0.7618
      ]
     },
     "UI Score, seen families": {
-     "mean": 0.7668,
-     "sd": 0.0081,
+     "mean": 0.7495,
+     "sd": 0.0151,
      "n_seeds": 3,
      "values": [
-      0.7639,
-      0.776,
-      0.7605
+      0.754,
+      0.7619,
+      0.7327
      ]
     },
     "UI Score, reserved families": {
-     "mean": 0.8015,
-     "sd": 0.0071,
+     "mean": 0.7717,
+     "sd": 0.0082,
      "n_seeds": 3,
      "values": [
-      0.7943,
-      0.8016,
-      0.8085
+      0.7804,
+      0.7704,
+      0.7642
      ]
     },
     "Mode conformity (protocol)": {
@@ -532,13 +532,13 @@
      ]
     },
     "Given UI: quality": {
-     "mean": 0.9386,
-     "sd": 0.0151,
+     "mean": 0.9122,
+     "sd": 0.0284,
      "n_seeds": 3,
      "values": [
-      0.9544,
-      0.937,
-      0.9243
+      0.94,
+      0.9132,
+      0.8833
      ]
     },
     "Given UI: valid": {
@@ -612,23 +612,23 @@
      ]
     },
     "Given UI: quality, seen": {
-     "mean": 0.9443,
-     "sd": 0.0179,
+     "mean": 0.9208,
+     "sd": 0.0295,
      "n_seeds": 3,
      "values": [
-      0.9637,
-      0.9406,
-      0.9285
+      0.95,
+      0.9215,
+      0.891
      ]
     },
     "Given UI: quality, reserved": {
-     "mean": 0.9234,
-     "sd": 0.009,
+     "mean": 0.8893,
+     "sd": 0.0253,
      "n_seeds": 3,
      "values": [
-      0.9299,
-      0.9272,
-      0.9131
+      0.9136,
+      0.8911,
+      0.8631
      ]
     },
     "Called a tool instead of answering": {
@@ -694,43 +694,43 @@
    },
    "teacher": {
     "UI Score (all items)": {
-     "mean": 0.8976,
-     "sd": 0.0129,
+     "mean": 0.8818,
+     "sd": 0.0164,
      "n_seeds": 3,
      "values": [
-      0.9026,
-      0.8829,
-      0.9073
+      0.8914,
+      0.8628,
+      0.8911
      ]
     },
     "UI Score without component fit": {
-     "mean": 0.9141,
-     "sd": 0.0126,
+     "mean": 0.901,
+     "sd": 0.0154,
      "n_seeds": 3,
      "values": [
-      0.922,
-      0.8996,
-      0.9207
+      0.9127,
+      0.8835,
+      0.9067
      ]
     },
     "UI Score, seen families": {
-     "mean": 0.8857,
-     "sd": 0.0129,
+     "mean": 0.8757,
+     "sd": 0.0098,
      "n_seeds": 3,
      "values": [
-      0.8897,
-      0.8713,
-      0.8962
+      0.8825,
+      0.8645,
+      0.8801
      ]
     },
     "UI Score, reserved families": {
-     "mean": 0.9347,
-     "sd": 0.0133,
+     "mean": 0.9008,
+     "sd": 0.0376,
      "n_seeds": 3,
      "values": [
-      0.9427,
       0.9193,
-      0.9421
+      0.8576,
+      0.9256
      ]
     },
     "Mode conformity (protocol)": {
@@ -784,13 +784,13 @@
      ]
     },
     "Given UI: quality": {
-     "mean": 0.9507,
-     "sd": 0.0033,
+     "mean": 0.9327,
+     "sd": 0.0083,
      "n_seeds": 3,
      "values": [
-      0.9526,
-      0.9468,
-      0.9526
+      0.94,
+      0.9237,
+      0.9343
      ]
     },
     "Given UI: valid": {
@@ -864,23 +864,23 @@
      ]
     },
     "Given UI: quality, seen": {
-     "mean": 0.9555,
-     "sd": 0.0016,
+     "mean": 0.9436,
+     "sd": 0.0053,
      "n_seeds": 3,
      "values": [
-      0.9564,
-      0.9536,
-      0.9565
+      0.9478,
+      0.9454,
+      0.9376
      ]
     },
     "Given UI: quality, reserved": {
-     "mean": 0.9379,
-     "sd": 0.0078,
+     "mean": 0.9039,
+     "sd": 0.0323,
      "n_seeds": 3,
      "values": [
-      0.9427,
-      0.9289,
-      0.9421
+      0.9193,
+      0.8667,
+      0.9256
      ]
     },
     "Called a tool instead of answering": {
@@ -1185,7 +1185,7 @@
      "requests": 396,
      "wall_s": 248.4
     },
-    "scoring_s": 2.0
+    "scoring_s": 5.4
    },
    "1": {
     "none": {
@@ -1204,7 +1204,7 @@
      "requests": 396,
      "wall_s": 248.5
     },
-    "scoring_s": 2.1
+    "scoring_s": 5.0
    },
    "2": {
     "none": {
@@ -1223,7 +1223,7 @@
      "requests": 396,
      "wall_s": 226.8
     },
-    "scoring_s": 2.3
+    "scoring_s": 6.0
    }
   },
   "general_timings": {
