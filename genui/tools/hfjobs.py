@@ -64,8 +64,10 @@ def stage() -> Path:
 
 
 def stage_eval() -> None:
-    """The eval code under /genui/eval, with the files it imports from data/ and the frozen prompts."""
+    """The eval code under /genui/eval, with the files it imports from data/, the render probe and the frozen prompts."""
     shutil.copytree(GENUI / "eval", STAGE / "eval", ignore=shutil.ignore_patterns("__pycache__", ".deps", "runs", "results"))
+    for name in ("render_probe.py", "render_probe.sh"):
+        shutil.copy2(GENUI / "tools" / name, STAGE / "tools" / name)
     for name in ("families.yaml", "sample_responses.py"):
         shutil.copy2(GENUI / "data" / name, STAGE / "data" / name)
 
@@ -74,8 +76,8 @@ def eval_script(tag: str, runs: list[str], model_dir: str) -> str:
     run_args = " ".join(f"--run {shlex.quote(r)}" for r in runs)
     return f"""set -x
 {WORKDIR}
-{FETCH}
 cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
+{FETCH}
 python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/halo/eval/{tag} --sync-to /outputs/{tag} {run_args}
 """
 

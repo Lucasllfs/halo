@@ -1,0 +1,65 @@
+{
+ "ui_after_tool_low": {
+  "equal": true,
+  "served_tokens": 224,
+  "local_tokens": 224,
+  "effort": "low",
+  "served_effort_line": "Thinking effort level: 0.2"
+ },
+ "no_tool_low": {
+  "equal": true,
+  "served_tokens": 46,
+  "local_tokens": 46,
+  "effort": "low",
+  "served_effort_line": "Thinking effort level: 0.2"
+ },
+ "toolcall_low": {
+  "equal": true,
+  "served_tokens": 144,
+  "local_tokens": 144,
+  "effort": "low",
+  "served_effort_line": "Thinking effort level: 0.2"
+ },
+ "followup_low": {
+  "equal": true,
+  "served_tokens": 255,
+  "local_tokens": 255,
+  "effort": "low",
+  "served_effort_line": "Thinking effort level: 0.2"
+ },
+ "followup_with_history_reasoning_low": {
+  "equal": true,
+  "served_tokens": 84,
+  "local_tokens": 84,
+  "effort": "low",
+  "served_effort_line": "Thinking effort level: 0.2"
+ },
+ "replay_high": {
+  "equal": true,
+  "served_tokens": 25,
+  "local_tokens": 25,
+  "effort": "high",
+  "served_effort_line": "Thinking effort level: 0.9"
+ },
+ "replay_toolcall_high": {
+  "equal": true,
+  "served_tokens": 123,
+  "local_tokens": 123,
+  "effort": "high",
+  "served_effort_line": "Thinking effort level: 0.9"
+ },
+ "replay_system_high": {
+  "equal": true,
+  "served_tokens": 31,
+  "local_tokens": 31,
+  "effort": "high",
+  "served_effort_line": "Thinking effort level: 0.9"
+ },
+ "no_effort": {
+  "equal": true,
+  "served_tokens": 25,
+  "local_tokens": 25,
+  "effort": null,
+  "served_effort_line": "Thinking effort level: 0.9"
+ }
+}
