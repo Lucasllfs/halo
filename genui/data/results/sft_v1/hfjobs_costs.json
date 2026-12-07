@@ -1,0 +1,99 @@
+{
+ "jobs": [
+  {
+   "id": "6b16b91b6189de81a1f4699e",
+   "name": "genui-eval_base_s3",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-07 13:50:21.195000+00:00",
+   "finished": "2026-12-07 14:55:56.733000+00:00",
+   "hours": 1.0932,
+   "usd_list": 3.0063
+  },
+  {
+   "id": "6b16c4442d75eb8a069af61c",
+   "name": "genui-labels_v1",
+   "flavor": "cpu-upgrade",
+   "status": "ERROR",
+   "started": "2026-12-07 14:35:53.408000+00:00",
+   "finished": "2026-12-07 14:38:13.293000+00:00",
+   "hours": 0.0389,
+   "usd_list": 0.0012
+  },
+  {
+   "id": "6b16c548c52f695927177cfc",
+   "name": "genui-labels_v1_repo",
+   "flavor": "cpu-upgrade",
+   "status": "ERROR",
+   "started": "2026-12-07 14:40:13.759000+00:00",
+   "finished": "2026-12-07 14:43:21.459000+00:00",
+   "hours": 0.0521,
+   "usd_list": 0.0016
+  },
+  {
+   "id": "6b16c622c52f695927178026",
+   "name": "genui-labels_v1_repo2",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-07 14:43:50.960000+00:00",
+   "finished": "2026-12-07 14:46:49.475000+00:00",
+   "hours": 0.0496,
+   "usd_list": 0.0015
+  },
+  {
+   "id": "6b16c6eec52f695927178498",
+   "name": "genui-smoke_v1",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-07 14:47:18.289000+00:00",
+   "finished": "2026-12-07 14:52:45.385000+00:00",
+   "hours": 0.0909,
+   "usd_list": 0.4543
+  },
+  {
+   "id": "6b16c916c52f6959271791d8",
+   "name": "genui-smoke_v1_vllm",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-07 14:56:28.819000+00:00",
+   "finished": "2026-12-07 15:07:41.875000+00:00",
+   "hours": 0.187,
+   "usd_list": 0.5141
+  },
+  {
+   "id": "6b16cc0d2d75eb8a069b2d59",
+   "name": "genui-smoke_v1_200",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-07 15:09:08.609000+00:00",
+   "finished": "2026-12-07 15:23:51.713000+00:00",
+   "hours": 0.2453,
+   "usd_list": 1.2265
+  },
+  {
+   "id": "6b16cf96c52f69592717bcac",
+   "name": "genui-smoke_v1_200_vllm",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-07 15:26:34.284000+00:00",
+   "finished": "2026-12-07 15:38:23.549000+00:00",
+   "hours": 0.197,
+   "usd_list": 0.5418
+  }
+ ],
+ "by_flavor": {
+  "rtx-pro-6000": {
+   "hours": 1.4772,
+   "usd_list": 4.0622
+  },
+  "h200": {
+   "hours": 0.3362,
+   "usd_list": 1.6808
+  },
+  "cpu-upgrade": {
+   "hours": 0.1406,
+   "usd_list": 0.0043
+  }
+ },
+ "total_usd_list": 5.7473
+}

@@ -123,3 +123,30 @@ From `tools/hfjobs_costs.py --since 2026-12-06T22:00:00 --end 6b15e371dccc34da94
 | `genui-hopper-probe` (`6b15e509`) | h200 | vLLM nightly on H200 | 0.0402 | 0.2008 |
 
 OpenRouter (dev pilots, deepinfra/fp4): US$ 0.0248 (key usage 9.4790 → 9.5038). By flavor: rtx-pro-6000 1.4144 h, US$ 3.8893; h200 0.0402 h, US$ 0.2008. S2 total US$ 4.1149 at list price.
+
+## Session S3 (07 Dec 2026): SFT v1, smoke test, extra baselines
+
+Nebius Token Factory, reasoning rewrite and decision check (cap US$ 2). Source: `data/results/sft_v1/rewrite_ledger.jsonl` (token counts times list price per model, 7,470 calls).
+
+| Model | Tokens in / out | US$ |
+|---|---|---|
+| `openai/gpt-oss-120b` (editor) | 2,317,142 / 556,465 | 0.6815 |
+| `Qwen3-30B-A3B-Instruct-2507` (fallback editor and judge) | 1,051,908 / 81,305 | 0.1296 |
+| **Total in the ledger** | | **0.8111** |
+
+One run was stopped to restart at higher concurrency and is not in the ledger: about US$ 0.02, an estimate.
+
+HF Jobs (cap US$ 10), from `tools/hfjobs_costs.py --since 2026-12-07T13:00:00` (list price), saved in `data/results/sft_v1/hfjobs_costs.json`:
+
+| Job | Flavor | What | h | US$ |
+|---|---|---|---|---|
+| `genui-eval_base_s3` (`6b16b91b`) | rtx-pro-6000 | render probe, `teacher_v2` and real-data baselines, 3 seeds | 1.0932 | 3.0063 |
+| `genui-labels_v1` (`6b16c444`) | cpu-upgrade | label check with the release image's code (found the masked reasoning) | 0.0389 | 0.0012 |
+| `genui-labels_v1_repo` (`6b16c548`) | cpu-upgrade | label check with this checkout (bug in the check for multi-call rows) | 0.0521 | 0.0016 |
+| `genui-labels_v1_repo2` (`6b16c622`) | cpu-upgrade | label check, 0 problems | 0.0496 | 0.0015 |
+| `genui-smoke_v1` (`6b16c6ee`) | h200 | 20 SFT steps | 0.0909 | 0.4543 |
+| `genui-smoke_v1_vllm` (`6b16c916`) | rtx-pro-6000 | merge, vLLM, 25 requests | 0.1870 | 0.5141 |
+| `genui-smoke_v1_200` (`6b16cc0d`) | h200 | 200 SFT steps (follow-up) | 0.2453 | 1.2265 |
+| `genui-smoke_v1_200_vllm` (`6b16cf96`) | rtx-pro-6000 | merge, vLLM, same 25 requests | 0.1970 | 0.5418 |
+
+S3 HF Jobs: US$ 5.7473 at list price (rtx-pro-6000 1.4772 h, h200 0.3362 h, cpu-upgrade 0.1406 h).
