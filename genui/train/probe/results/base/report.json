@@ -1,0 +1,342 @@
+{
+ "label": "base",
+ "model": "inkling-2-mini",
+ "items": "items.jsonl",
+ "items_sha256": "fdd81243f116bfc7961b7d94a153310639d5e1ea20a78c205dcbad71b9173aee",
+ "seed": 0,
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "max_tokens": 8192,
+  "concurrency": 64,
+  "extra_body": {}
+ },
+ "timings": {
+  "trigger": {
+   "requests": 210,
+   "wall_s": 398.9
+  },
+  "official": {
+   "requests": 210,
+   "wall_s": 403.1
+  },
+  "replay": {
+   "requests": 30,
+   "wall_s": 66.4
+  }
+ },
+ "configs": {
+  "trigger": {
+   "n": 210,
+   "api_errors": 0,
+   "probe_ui_score": 0.1869,
+   "probe_ui_score_ci95": [
+    0.1344,
+    0.2403
+   ],
+   "ui_score_first_turn_ui": 0.0,
+   "ui_score_first_turn_ui_no_fit": 0.0,
+   "valid_ui_first_turn": {
+    "k": 0,
+    "n": 150,
+    "rate": 0.0
+   },
+   "valid_ui_all_expected_ui": {
+    "k": 7,
+    "n": 159,
+    "rate": 0.044
+   },
+   "valid_given_ui_first_turn": {
+    "k": 0,
+    "n": 34,
+    "rate": 0.0
+   },
+   "decision_accuracy": {
+    "k": 87,
+    "n": 210,
+    "rate": 0.4143
+   },
+   "decision_by_expected": {
+    "ui": {
+     "k": 42,
+     "n": 159,
+     "rate": 0.2642
+    },
+    "text": {
+     "k": 30,
+     "n": 33,
+     "rate": 0.9091
+    },
+    "tool": {
+     "k": 15,
+     "n": 18,
+     "rate": 0.8333
+    }
+   },
+   "confusion": {
+    "text->text": 30,
+    "text->ui": 3,
+    "tool->text": 3,
+    "tool->tool": 15,
+    "ui->text": 109,
+    "ui->tool": 8,
+    "ui->ui": 42
+   },
+   "by_kind": {
+    "ui": {
+     "n": 150,
+     "ui_score": 0.0,
+     "decision": {
+      "k": 34,
+      "n": 150,
+      "rate": 0.2267
+     }
+    },
+    "text": {
+     "n": 22,
+     "ui_score": 1.0,
+     "decision": {
+      "k": 22,
+      "n": 22,
+      "rate": 1.0
+     }
+    },
+    "toolcall": {
+     "n": 18,
+     "ui_score": 1.0,
+     "decision": {
+      "k": 15,
+      "n": 18,
+      "rate": 0.8333
+     }
+    },
+    "followup": {
+     "n": 20,
+     "ui_score": 0.6941,
+     "decision": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8
+     }
+    }
+   },
+   "given_ui_first_turn": {
+    "fidelity": null,
+    "coverage": 0.6271,
+    "component_fit": 0.0,
+    "url_fidelity": null
+   },
+   "invalid_ui_error_codes": {
+    "fatal": 34,
+    "unknown-component": 2,
+    "no-root": 1,
+    "incomplete": 1
+   },
+   "invalid_ui_items_by_first_error": {
+    "fatal": 33,
+    "no-root": 1,
+    "unknown-component": 1
+   },
+   "tokens": {
+    "completion_median": 458.5,
+    "completion_mean": 562.7476,
+    "reasoning_median": 83.5,
+    "finish_length": 0
+   },
+   "tokens_by_kind": {
+    "ui": {
+     "completion_median": 520.0,
+     "completion_mean": 639.74,
+     "reasoning_median": 83.5,
+     "finish_length": 0
+    },
+    "text": {
+     "completion_median": 186.0,
+     "completion_mean": 242,
+     "reasoning_median": 127.0,
+     "finish_length": 0
+    },
+    "toolcall": {
+     "completion_median": 106.0,
+     "completion_mean": 132.3889,
+     "reasoning_median": 48.5,
+     "finish_length": 0
+    },
+    "followup": {
+     "completion_median": 528.0,
+     "completion_mean": 725.45,
+     "reasoning_median": 70.0,
+     "finish_length": 0
+    }
+   }
+  },
+  "official": {
+   "n": 210,
+   "api_errors": 0,
+   "probe_ui_score": 0.796,
+   "probe_ui_score_ci95": [
+    0.7453,
+    0.8492
+   ],
+   "ui_score_first_turn_ui": 0.7562,
+   "ui_score_first_turn_ui_no_fit": 0.7788,
+   "valid_ui_first_turn": {
+    "k": 121,
+    "n": 150,
+    "rate": 0.8067
+   },
+   "valid_ui_all_expected_ui": {
+    "k": 129,
+    "n": 159,
+    "rate": 0.8113
+   },
+   "valid_given_ui_first_turn": {
+    "k": 121,
+    "n": 127,
+    "rate": 0.9528
+   },
+   "decision_accuracy": {
+    "k": 185,
+    "n": 210,
+    "rate": 0.881
+   },
+   "decision_by_expected": {
+    "ui": {
+     "k": 135,
+     "n": 159,
+     "rate": 0.8491
+    },
+    "text": {
+     "k": 32,
+     "n": 33,
+     "rate": 0.9697
+    },
+    "tool": {
+     "k": 18,
+     "n": 18,
+     "rate": 1.0
+    }
+   },
+   "confusion": {
+    "text->text": 32,
+    "text->ui": 1,
+    "tool->tool": 18,
+    "ui->text": 20,
+    "ui->tool": 4,
+    "ui->ui": 135
+   },
+   "by_kind": {
+    "ui": {
+     "n": 150,
+     "ui_score": 0.7562,
+     "decision": {
+      "k": 127,
+      "n": 150,
+      "rate": 0.8467
+     }
+    },
+    "text": {
+     "n": 22,
+     "ui_score": 1.0,
+     "decision": {
+      "k": 22,
+      "n": 22,
+      "rate": 1.0
+     }
+    },
+    "toolcall": {
+     "n": 18,
+     "ui_score": 1.0,
+     "decision": {
+      "k": 18,
+      "n": 18,
+      "rate": 1.0
+     }
+    },
+    "followup": {
+     "n": 20,
+     "ui_score": 0.8703,
+     "decision": {
+      "k": 18,
+      "n": 20,
+      "rate": 0.9
+     }
+    }
+   },
+   "given_ui_first_turn": {
+    "fidelity": 0.9907,
+    "coverage": 0.8594,
+    "component_fit": 0.8504,
+    "url_fidelity": 0.9954
+   },
+   "invalid_ui_error_codes": {
+    "unresolved-reference": 6
+   },
+   "invalid_ui_items_by_first_error": {
+    "unresolved-reference": 6
+   },
+   "tokens": {
+    "completion_median": 936.5,
+    "completion_mean": 931.781,
+    "reasoning_median": 71.5,
+    "finish_length": 0
+   },
+   "tokens_by_kind": {
+    "ui": {
+     "completion_median": 1092.5,
+     "completion_mean": 1153,
+     "reasoning_median": 68.0,
+     "finish_length": 0
+    },
+    "text": {
+     "completion_median": 250.0,
+     "completion_mean": 270.0909,
+     "reasoning_median": 119.0,
+     "finish_length": 0
+    },
+    "toolcall": {
+     "completion_median": 89.0,
+     "completion_mean": 108,
+     "reasoning_median": 25.0,
+     "finish_length": 0
+    },
+    "followup": {
+     "completion_median": 408.5,
+     "completion_mean": 741.9,
+     "reasoning_median": 125.5,
+     "finish_length": 0
+    }
+   }
+  }
+ },
+ "replay": {
+  "n": 30,
+  "api_errors": 0,
+  "with_reasoning": {
+   "k": 30,
+   "n": 30,
+   "rate": 1.0
+  },
+  "tool_call_when_expected": {
+   "k": 10,
+   "n": 10,
+   "rate": 1.0
+  },
+  "tool_call_when_not_expected": {
+   "k": 0,
+   "n": 20,
+   "rate": 0.0
+  },
+  "openui_without_trigger": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0
+  },
+  "tokens": {
+   "completion_median": 569.0,
+   "completion_mean": 956.4667,
+   "reasoning_median": 278.5,
+   "finish_length": 0
+  }
+ }
+}

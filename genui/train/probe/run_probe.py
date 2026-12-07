@@ -75,6 +75,16 @@ async def sample(args, items, out_dir):
     return model, timings
 
 
+def failure_codes(verdict):
+    """Why the validator rejected a program: its error codes, or the state it reports without one."""
+    codes = [e.get("code") for e in verdict.get("errors") or []]
+    for flag, code in (("fatal", "fatal"), ("incomplete", "incomplete"), ("unclosed_fence", "unclosed-fence"),
+                       ("unresolved", "unresolved-reference")):
+        if verdict.get(flag):
+            codes.append(code)
+    return codes or ["unreported"]
+
+
 def predicted_action(resp, verdict):
     if resp.get("tool_calls"):
         return "tool"
@@ -126,10 +136,8 @@ def summarize_trigger(rows):
                     for k in ("ui", "text", "toolcall", "followup")},
         "given_ui_first_turn": {k: mean([m.get(k) for _, m, _, v in ui if v["has_code"]]) for k in
                                 ("fidelity", "coverage", "component_fit", "url_fidelity")},
-        "invalid_ui_error_codes": dict(Counter(e.get("code") for *_, v in invalid for e in v.get("errors") or [])
-                                       .most_common()),
-        "invalid_ui_items_by_first_error": dict(Counter((v.get("errors") or [{}])[0].get("code") for *_, v in invalid)
-                                                .most_common()),
+        "invalid_ui_error_codes": dict(Counter(c for *_, v in invalid for c in failure_codes(v)).most_common()),
+        "invalid_ui_items_by_first_error": dict(Counter(failure_codes(v)[0] for *_, v in invalid).most_common()),
         "tokens": tokens(rows),
         "tokens_by_kind": {k: tokens([x for x in rows if x[0]["probe_kind"] == k]) for k in ("ui", "text", "toolcall", "followup")},
     }
@@ -159,7 +167,8 @@ def write_report(out_dir, items, configs, header):
             for it, m, r, v in rows:
                 fh.write(json.dumps({"item_id": it["id"], "kind": it["probe_kind"], "family": it["family"],
                                      "expected": it["expected_action"], "predicted": predicted_action(r, v),
-                                     "errors": [e.get("code") for e in v.get("errors") or []], "metrics": m},
+                                     "errors": failure_codes(v) if v["has_code"] and not v["valid"] else [],
+                                     "metrics": m},
                                     ensure_ascii=False) + "\n")
     rows = score(replay_items, run_eval.load_jsonl(response_file(out_dir, "replay")), "replay", families, classes)
     report["replay"] = summarize_replay(rows)
