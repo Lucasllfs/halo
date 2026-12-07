@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparador OpenUI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dist/compare.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: var(--openui-font-body, Inter, system-ui, sans-serif); background: var(--openui-foreground, #fff); color: var(--openui-text-neutral-primary, #111); -webkit-font-smoothing: antialiased; }
+    .column { max-width: 720px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+    nav { position: sticky; top: 0; z-index: 10; background: var(--openui-foreground, #fff); font-size: 13px; color: var(--openui-text-neutral-secondary); }
+    nav .column { display: flex; gap: 8px; align-items: center; height: 52px; }
+    nav button, nav select { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+    nav button:hover:enabled, nav select:hover { background: var(--openui-sunk); }
+    nav button:disabled { opacity: .35; cursor: default; }
+    .spacer { flex: 1; }
+    main { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; padding-bottom: 64px; }
+    .meta { text-align: center; font-size: 12px; color: var(--openui-text-neutral-secondary); }
+    .openui-shell-thread-message-user__content { white-space: pre-wrap; max-width: 80%; }
+    /* sem moldura externa: o Card raiz ocupa a coluna do chat, como no chat do OpenUI */
+    .openui-shell-thread-message-assistant__content > .openui-card,
+    .openui-shell-thread-message-assistant__content > div > .openui-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .err { background: #fef2f2; color: #991b1b; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+    .note { font-size: 12px; color: var(--openui-text-neutral-secondary); overflow-wrap: anywhere; }
+    footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; font-size: 12px; color: var(--openui-text-neutral-secondary); }
+    footer summary { cursor: pointer; }
+    footer details[open] { width: 100%; }
+    footer > code { margin-left: auto; opacity: .6; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--openui-sunk, #f6f6f6); padding: 12px; border-radius: 12px; font-size: 12px; color: var(--openui-text-neutral-primary); }
+    .bar { display: flex; gap: 12px; align-items: center; height: 52px; padding: 0 20px; }
+    .request { max-width: 900px; margin: 0 auto; padding: 0 20px; font-size: 14px; }
+    .request p { white-space: pre-wrap; background: var(--openui-sunk, #f6f6f6); padding: 12px 16px; border-radius: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; padding: 0 16px; align-items: start; }
+    .cand { border: 2px solid var(--openui-border-default, #e5e5e5); border-radius: 14px; padding: 12px; min-width: 0; }
+    .cand.chosen { border-color: #16a34a; }
+    .cand > header { display: flex; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .cand > header button { font: inherit; padding: 6px 10px; border-radius: 8px; cursor: pointer; border: 1px solid #ccc; background: #fff; color: #111; }
+    .cand.chosen > header button { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .notes { opacity: .6; }
+    nav button { font: inherit; background: transparent; border: 0; cursor: pointer; }
+    nav button:disabled { opacity: .35; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="dist/compare.js"></script>
+</body>
+</html>

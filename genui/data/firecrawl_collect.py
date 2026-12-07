@@ -47,16 +47,18 @@ def scrape_body(spec):
 
 
 class Limiter:
-    """At most rpm request starts per minute; a 429 lowers the rate."""
+    """At most rpm request starts per minute; a 429 lowers the rate, a quiet stretch raises it again."""
 
     def __init__(self, rpm):
         self.rpm, self.starts, self.lock = rpm, deque(), asyncio.Lock()
-        self.throttled = 0
+        self.top, self.changed, self.throttled = rpm, time.monotonic(), 0
 
     async def slot(self):
         while True:
             async with self.lock:
                 now = time.monotonic()
+                if self.rpm < self.top and now - self.changed > 90:
+                    self.rpm, self.changed = self.rpm + 1, now
                 while self.starts and now - self.starts[0] > 60:
                     self.starts.popleft()
                 if len(self.starts) < self.rpm and (not self.starts or now - self.starts[-1] >= 30 / self.rpm):
@@ -64,9 +66,12 @@ class Limiter:
                     return
             await asyncio.sleep(0.2)
 
-    def slow_down(self):
+    def slow_down(self, message):
         self.throttled += 1
-        self.rpm = max(5, int(self.rpm * 0.7))
+        if self.throttled <= 3 or self.throttled % 25 == 0:
+            print(f"429 #{self.throttled} at {self.rpm} rpm: {message[:200]}", flush=True)
+        if time.monotonic() - self.changed > 20:  # one cut per burst of 429s
+            self.rpm, self.changed = max(6, self.rpm - 2), time.monotonic()
 
 
 async def call(client, limiter, mode, spec, out, state, cap):
@@ -81,7 +86,7 @@ async def call(client, limiter, mode, spec, out, state, cap):
                 resp = await client.post(f"{API}/{mode}", json=body)
                 status = resp.status_code
                 if status == 429:
-                    limiter.slow_down()
+                    limiter.slow_down(resp.text)
                     await asyncio.sleep(float(resp.headers.get("retry-after") or 20) + random.random() * 5)
                     continue
                 if status == 402:

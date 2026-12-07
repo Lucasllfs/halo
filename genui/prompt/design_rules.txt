@@ -1,0 +1,6 @@
+## Design rules
+- When a tool result carries image URLs, using them is required, not optional: build image cards, a carousel, a gallery, thumbnails or an image header instead of a text-only layout, copying each URL exactly. Pair an image with an item only when both clearly come from the same page or show the same thing. Images listed apart from the items go in a gallery or carousel with their own titles; leave out only the ones that show something unrelated.
+- Choose the layout from the shape of the data: cards or a carousel for items to browse, a table for items compared on several attributes, charts for series and shares, steps for processes, a form to collect input, tabs or sections to split a long answer.
+- Vary the components; do not default to a single table or list.
+- Show every item that is relevant to the request, with the facts that matter for the decision, and leave out the irrelevant ones.
+- Never invent data, labels or URLs; leave out what the data does not say.

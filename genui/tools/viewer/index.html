@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizador OpenUI</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dist/app.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: var(--openui-font-body, Inter, system-ui, sans-serif); background: var(--openui-foreground, #fff); color: var(--openui-text-neutral-primary, #111); -webkit-font-smoothing: antialiased; }
+    .column { max-width: 720px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+    nav { position: sticky; top: 0; z-index: 10; background: var(--openui-foreground, #fff); font-size: 13px; color: var(--openui-text-neutral-secondary); }
+    nav .column { display: flex; gap: 8px; align-items: center; height: 52px; }
+    nav button, nav select { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+    nav button:hover:enabled, nav select:hover { background: var(--openui-sunk); }
+    nav button:disabled { opacity: .35; cursor: default; }
+    .spacer { flex: 1; }
+    main { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; padding-bottom: 64px; }
+    .meta { text-align: center; font-size: 12px; color: var(--openui-text-neutral-secondary); }
+    .openui-shell-thread-message-user__content { white-space: pre-wrap; max-width: 80%; }
+    /* sem moldura externa: o Card raiz ocupa a coluna do chat, como no chat do OpenUI */
+    .openui-shell-thread-message-assistant__content > .openui-card,
+    .openui-shell-thread-message-assistant__content > div > .openui-card { padding: 0; border: 0; background: transparent; box-shadow: none; }
+    .err { background: #fef2f2; color: #991b1b; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+    .note { font-size: 12px; color: var(--openui-text-neutral-secondary); overflow-wrap: anywhere; }
+    footer { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; font-size: 12px; color: var(--openui-text-neutral-secondary); }
+    footer summary { cursor: pointer; }
+    footer details[open] { width: 100%; }
+    footer > code { margin-left: auto; opacity: .6; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--openui-sunk, #f6f6f6); padding: 12px; border-radius: 12px; font-size: 12px; color: var(--openui-text-neutral-primary); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="dist/app.js"></script>
+</body>
+</html>
