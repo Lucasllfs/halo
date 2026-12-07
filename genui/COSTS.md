@@ -82,7 +82,7 @@ Private bucket `hf://buckets/Lucasllfs/genui-runs` (job outputs: logs, samples a
 
 US$ 10.72 at list price: HF Jobs 10.6067 + Modal 0.1155. No API spend: every sample came from the base model served on our own GPU.
 
-## Session S2.5 (06–07 Dec 2026): richer data (up to the design examples; no GPU yet)
+## Session S2.5 (06–07 Dec 2026): richer data
 
 Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens × the prices `/v1/models` listed). One minimal test call is not in the ledger.
 
@@ -97,6 +97,15 @@ Baseten Model APIs, from `genui/data/runs/rich_v2/baseten_ledger.jsonl` (tokens 
 | **Total Baseten** | | | | **8.09** |
 
 Firecrawl: **4,950 credits** of the 6,000 cap (`runs/rich_v2/firecrawl_ledger.jsonl`: searches, page scrapes and 19 credits of probes).
+
+HF Jobs, RTX PRO 6000 at US$ 2.75/h (list price). The two cancelled jobs have no end time in the API; their end is the last timestamp in their logs.
+
+| Job | Purpose | Status | Hours | US$ (list) |
+|---|---|---|---|---|
+| `genui-s25_ab` (`6b162806`) | A/B at 100 scenarios, cancelled to rebuild the v2 prompt | CANCELED | 0.2040 | 0.5609 |
+| `genui-s25_ab` (`6b162afb`) | A/B at 100 scenarios, cancelled to shrink it | CANCELED | 0.0976 | 0.2683 |
+| `genui-s25_ab` (`6b162c30`) | A/B at 40 scenarios | COMPLETED | 0.2181 | 0.5997 |
+| `genui-s25_full` (`6b162fb0`) | full run, 8 h timeout (at most US$ 22) | running | | |
 
 ## Session S2 (06 Dec 2026): eval baselines
 

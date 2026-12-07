@@ -9,11 +9,11 @@ Caminhos relativos a `genui/`. Os dados ficam em `data/runs/rich_v2/` e no datas
 | 0. Diagnóstico | feito |
 | 1. Dados reais | feito: 1.538 cenários de treino |
 | 2. Enriquecimento | feito: 2.748 de 2.884 elegíveis |
-| 3. Exemplos de design | 146 UIs aprovadas à espera da escolha do Lucas |
-| 4. A/B v1 × v2 | preparado (`train/sampling/s25_ab.json`, `data/runs/rich_v2/ab_inputs/ab.jsonl`) |
+| 3. Exemplos de design | feito: 55 UIs escolhidas pelo Lucas; `prompt/teacher_prompt_v2.txt` |
+| 4. A/B v1 × v2 | números prontos; 21 pares às cegas à espera do Lucas |
 | 5. Juiz visual | código e rubrica prontos (`data/judge.py`, `prompt/judge_rubric.txt`), não rodado |
 | 6. Eval real | feito: `eval/real/items.jsonl` |
-| 7. Run cheio | não começado |
+| 7. Run cheio | lançado em 07 dez 01:01 BRT com o ok do Lucas, antes de ele ver os pares |
 
 ## Antes e depois
 
@@ -46,14 +46,39 @@ bash genui/eval/run_eval.sh --label <rotulo> --seed 0 --items genui/eval/real/it
 
 Reportar como subconjunto "dados reais", separado do gerador programático. São famílias que o treino também tem, de temas diferentes. Nenhuma URL dos itens aparece nos 1.538 cenários reais de treino (o `build_real_items.py` falha se aparecer; uma miniatura de notícia repetida foi pega assim e removida do treino). Contaminação contra SFT v0 + cenários novos (`data/results/rich_v2/contamination_real_eval.json`): 0 itens sinalizados, 0 exatos, Jaccard máximo de 5-gramas 0,109.
 
-Quando o `teacher_prompt_v2` existir, ele entra como quarto baseline: falta acrescentar a config em `eval/run_eval.py`.
+Para o S2: o `teacher_prompt_v2` é o quarto baseline, config `teacher_v2` em `eval/run_eval.py` (os padrões não mudaram). Ainda não rodado.
 
 ## Exemplos de design
 
 - Modelo: `deepseek-ai/DeepSeek-V4-Pro-0813`, escolhido num piloto de 6 cenários contra GLM-5.3 e Kimi-K3 (`data/runs/rich_v2/design/pilot*.jsonl`).
 - 63 cenários × 3 variantes: 146 de 189 passam no parser e nos filtros; imagem usada em 80 de 141 respostas com imagem disponível. Neste conjunto o marcador de vazamento `actually ` é ignorado (frase comum no texto desse modelo); o filtro de treino não mudou.
 - Regras de estilo: `prompt/design_rules.txt`. Escolhas: `data/runs/rich_v2/design/choices.json`.
-- O `teacher_prompt_v2` leva um subconjunto das escolhas dentro de 14 mil tokens (`data/build_teacher_v2.py`, lista em `prompt/teacher_prompt_v2.meta.json`).
+- `teacher_prompt_v2` = v1 + regras de estilo + 12 das 55 escolhas (orçamento de 20 mil tokens de exemplos; 37,2 mil tokens no total, 51 componentes, 5 exemplos com imagem). Os exemplos foram selecionados por código para variar famílias e componentes, com os dados de tool reduzidos ao que a resposta usa (`data/build_teacher_v2.py`, lista em `prompt/teacher_prompt_v2.meta.json`).
+
+## A/B v1 × v2
+
+40 cenários (20 reais, 16 enriquecidos, 4 sem tool), 1 resposta cada, nenhum usado nos exemplos (`data/results/rich_v2/ab_summary.json`, respostas em `data/runs/rich_v2/ab_out/`).
+
+| | v1 low | v2 low | v1 medium | v2 medium |
+|---|---|---|---|---|
+| aprovadas nos filtros | 23/40 | 24/40 | 21/40 | 21/40 |
+| chamou a tool de novo | 12,5% | 12,5% | 37,5% | 32,5% |
+| usa imagem quando há (aprovadas) | 4/17 | 6/18 | 2/13 | 8/15 |
+| componentes distintos por resposta | 11,4 | 12,1 | 13,0 | 13,2 |
+| itens do resultado mostrados | 42% | 48% | 33% | 49% |
+| tokens de saída (mediana) | 1.022 | 1.113 | 878 | 1.246 |
+
+Com esse tamanho, 23 contra 24 aprovadas não separa os prompts; a diferença de riqueza aponta a favor do v2, com amostras pequenas.
+
+Regra de lançamento, escrita antes de ver o v2: usar o v2 num nível de esforço só se ele aprovasse pelo menos tanto quanto o v1 nesse nível; entre os níveis que passam, o que aprova mais, e `low` se a diferença fosse de até 2. Resultado: v2 `low`.
+
+Para o S3: 5 das 16 reprovações do v2 `low` são o marcador de vazamento `actually ` dentro de frases normais (falso positivo). O filtro não foi alterado.
+
+## Run cheio
+
+- `train/sampling/s25_full.json`: 4.277 cenários (reais e enriquecidos, menos os exemplos do v2), `teacher_v2`, `low`, até N=4, seed 41. Uma passada por índice de amostra, então um corte pelo prazo ainda cobre todos os cenários.
+- HF Jobs `6b162fb05f905d980063fa2b`, RTX PRO 6000, timeout de 8 h; saída em `hf://buckets/Lucasllfs/genui-runs/s25_full/full_teacher_v2_low.jsonl`.
+- Antes do lançamento: 38 cenários de `open_page` com `id` repetido foram renomeados (o conteúdo não mudou; `make_pages.py` corrigido), e o gerador passou a escapar U+2028 e afins.
 
 ## Ressalvas
 
