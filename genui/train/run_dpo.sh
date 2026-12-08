@@ -16,6 +16,7 @@ OUT=${GENUI_OUT:-${HALO_DATA_ROOT:-/tmp}/genui-sft}
 MODEL_REV=fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
 DATA_ID=Lucasllfs/inkling-ui-data
 DPO_DATA_REV=${DPO_DATA_REV:?set DPO_DATA_REV to the inkling-ui-data commit that holds dpo_v1/train.jsonl}
+DPO_DATA_FILE=${DPO_DATA_FILE:-dpo_v1/train.jsonl}
 RECIPE="$REPO/genui/train/inkling2-mini-genui-dpo.yaml"
 
 OUT=$(cd "$OUT" && pwd)
@@ -40,20 +41,21 @@ if got != want:
 PY
 
 # 2. The pinned pairs, as a dataset of prompt / chosen / rejected text.
-python - "$OUT" "$DATA_ID" "$DPO_DATA_REV" <<'PY'
-import sys
+python - "$OUT" "$DATA_ID" "$DPO_DATA_REV" "$DPO_DATA_FILE" <<'PY'
+import shutil, sys
 from datasets import load_dataset
 from huggingface_hub import hf_hub_download
-out, data_id, rev = sys.argv[1:]
-path = hf_hub_download(data_id, "dpo_v1/train.jsonl", repo_type="dataset", revision=rev, local_dir=f"{out}/data")
+out, data_id, rev, name = sys.argv[1:]
+path = hf_hub_download(data_id, name, repo_type="dataset", revision=rev, local_dir=f"{out}/data")
+shutil.copy(path, f"{out}/data/dpo_pairs.jsonl")
 ds = load_dataset("json", data_files={"train": path})
 ds = ds.select_columns(["prompt", "chosen", "rejected"])
 ds.save_to_disk(f"{out}/data/dpo_v1_pairs")
-print(f"[run_dpo] pairs {data_id}@{rev[:8]}: {ds.num_rows}")
+print(f"[run_dpo] pairs {data_id}/{name}@{rev[:8]}: {ds.num_rows}")
 PY
 
 # 3. Halo's DPO tokenization of the first pairs must give the rendered texts' ids, terminators included.
-python genui/tools/check_pairs.py --pairs "$OUT/data/dpo_v1/train.jsonl" --model "$OUT/merged" --n 64 \
+python genui/tools/check_pairs.py --pairs "$OUT/data/dpo_pairs.jsonl" --model "$OUT/merged" --n 64 \
   --out "$OUT/pair_check.json" || { echo "[run_dpo] pair check failed: see $OUT/pair_check.json" >&2; exit 1; }
 
 # 4. The recipe with this run's paths.

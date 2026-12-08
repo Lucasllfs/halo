@@ -179,7 +179,7 @@ allow_patterns={patterns!r}, local_dir='{dest}')" || exit 1
 """
 
 
-def dpo_script(tag: str, sha: str, extra: list[str], sft_hub: str, dpo_rev: str) -> str:
+def dpo_script(tag: str, sha: str, extra: list[str], sft_hub: str, dpo_rev: str, dpo_file: str) -> str:
     """The SFT checkpoint ``sft_hub`` folded into the release's attention (run_sft.sh's last step), then run_dpo.sh;
     each DPO checkpoint is pushed to ADAPTER_REPO under ``tag``."""
     out = "/mnt/halo/genui-sft"
@@ -193,10 +193,10 @@ python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', 
   --name-map genui/tools/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
 {push} &
 PUSH=$!
-DPO_DATA_REV={dpo_rev} bash genui/train/run_dpo.sh {shlex.join(extra)}
+DPO_DATA_REV={dpo_rev} DPO_DATA_FILE={dpo_file} bash genui/train/run_dpo.sh {shlex.join(extra)}
 rc=$?
 kill $PUSH; {push} --once
-echo "{sha}" > /outputs/{tag}/COMMIT
+mkdir -p /outputs/{tag} && echo "{sha}" > /outputs/{tag}/COMMIT
 echo "[genui] run_dpo rc=$rc"
 exit $rc
 """
@@ -359,7 +359,8 @@ def main() -> None:
     ap.add_argument("--adapter-hub", action="append", default=[],
                     help=f"probe: a checkpoint folder of {ADAPTER_REPO}; repeat to fold several in turn (SFT, then DPO)")
     ap.add_argument("--sft-hub", default="sft1/checkpoint-642", help="dpo: the SFT checkpoint the DPO round starts from")
-    ap.add_argument("--dpo-rev", default=None, help="dpo: the inkling-ui-data commit holding dpo_v1/train.jsonl")
+    ap.add_argument("--dpo-rev", default=None, help="dpo: the inkling-ui-data commit holding the pairs")
+    ap.add_argument("--dpo-file", default="dpo_v1/train.jsonl", help="dpo: the pairs file in inkling-ui-data")
     ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
     ap.add_argument("--configs", default="trigger", help="probe: system prompts for the trigger-mode items")
     ap.add_argument("--flavor", default="h200")
@@ -393,7 +394,7 @@ def main() -> None:
     elif args.kind == "dpo":
         sha = stage_checkout(args.commit)
         print(f"[genui] dpo from commit {sha}, pairs at {args.dpo_rev}")
-        submit(f"genui-{args.tag}", HALO_IMAGE, dpo_script(args.tag, sha, args.sft_arg, args.sft_hub, args.dpo_rev),
+        submit(f"genui-{args.tag}", HALO_IMAGE, dpo_script(args.tag, sha, args.sft_arg, args.sft_hub, args.dpo_rev, args.dpo_file),
                args.flavor, args.timeout, args.dry_run)
     elif args.kind == "probe":
         stage_eval()
