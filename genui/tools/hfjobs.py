@@ -103,6 +103,19 @@ def stage_sft(src: Path) -> None:
     shutil.copytree(GENUI / "train" / "smoke_v1", STAGE / "train" / "smoke_v1")
 
 
+def pairs_script(tag: str, n: int) -> str:
+    """tools/check_pairs.py on the first ``n`` staged pairs, with Halo from the staged checkout (CPU)."""
+    return f"""set -x
+python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', revision='{MODEL_REV}', local_dir='/tmp/tok', allow_patterns=['*.json', '*.jinja'])"
+cp -r /genui/repo /tmp/repo && cat /tmp/repo/COMMIT && cd /tmp/repo && mkdir -p /tmp/pairs
+PYTHONPATH=/tmp/repo python /genui/tools/check_pairs.py --pairs /genui/pairs/train.jsonl --model /tmp/tok --n {n} \
+  --out /tmp/pairs/report.json
+rc=$?
+mkdir -p /outputs/{tag} && cp /tmp/pairs/report.json /outputs/{tag}/
+exit $rc
+"""
+
+
 def labels_script(tag: str) -> str:
     return f"""set -x
 mkdir -p /mnt/halo
@@ -339,7 +352,7 @@ VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MO
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe", "dpo"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe", "dpo", "pairs"])
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
@@ -360,6 +373,8 @@ def main() -> None:
                     help=f"probe: a checkpoint folder of {ADAPTER_REPO}; repeat to fold several in turn (SFT, then DPO)")
     ap.add_argument("--sft-hub", default="sft1/checkpoint-642", help="dpo: the SFT checkpoint the DPO round starts from")
     ap.add_argument("--dpo-rev", default=None, help="dpo: the inkling-ui-data commit holding the pairs")
+    ap.add_argument("--pairs", help="pairs: the rendered pairs (train/dpo/render_pairs.py) to check")
+    ap.add_argument("--n", type=int, default=400, help="pairs: how many of the first pairs to check")
     ap.add_argument("--dpo-file", default="dpo_v1/train.jsonl", help="dpo: the pairs file in inkling-ui-data")
     ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
     ap.add_argument("--configs", default="trigger", help="probe: system prompts for the trigger-mode items")
@@ -380,6 +395,12 @@ def main() -> None:
             stage_merge_smoke(Path(args.requests))
         submit(f"genui-{args.tag}", VLLM_IMAGE, eval_script(args.tag, args.run, MODEL_DIR, args.adapter), args.flavor,
                args.timeout, args.dry_run)
+    elif args.kind == "pairs":
+        stage_repo()
+        (STAGE / "pairs").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(args.pairs, STAGE / "pairs" / "train.jsonl")
+        shutil.copy2(GENUI / "tools" / "check_pairs.py", STAGE / "tools" / "check_pairs.py")
+        submit(f"genui-{args.tag}", HALO_IMAGE, pairs_script(args.tag, args.n), args.flavor, args.timeout, args.dry_run)
     elif args.kind == "labels":
         stage_sft(Path(args.sft))
         submit(f"genui-{args.tag}", HALO_IMAGE, labels_script(args.tag), args.flavor, args.timeout, args.dry_run)

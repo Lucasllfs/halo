@@ -1,7 +1,9 @@
-"""Render the pair specs of build_pairs.py as text pairs (prompt / chosen / rejected), the way the SFT rows render
-(data/render.py: the pinned release's chat template, the row's tools and reasoning effort), as S3's pairs_v1 did.
-Drops a pair whose prompt plus longer answer passes --max-length tokens, and a (c) pair whose chosen reasoning cites
-the teacher prompt (data/cite.py). Needs transformers 5.24 (genui/.cache/tfvenv).
+"""Write the pair specs of build_pairs.py as Halo DPO rows in the SFT rows' shape: ``prompt`` the chat up to the answer,
+``chosen`` / ``rejected`` the assistant turn, ``tools`` (JSON text) and ``reasoning_effort``, which Halo renders with
+the release's chat template. Beside them, the texts data/render.py renders (``text_*``), which tools/check_pairs.py
+compares with Halo's own rendering in the image. Drops a pair whose prompt plus longer answer passes --max-length
+tokens, and a (c) pair whose chosen reasoning cites the teacher prompt (data/cite.py). Needs transformers 5.24
+(genui/.cache/tfvenv).
 
     .cache/tfvenv/bin/python train/dpo/render_pairs.py --specs pairs/specs.jsonl --out pairs/train.jsonl
 """
@@ -51,8 +53,12 @@ def main():
             dropped[f"{s['rule']}_over_max_length"] += 1
             continue
         lengths.append(n_prompt + n_long)
+        tools = s["tools"]
         kept.append({"id": s["id"], "rule": s["rule"], "why": "+".join(s["why"]), "family": s["family"], "kind": s["kind"],
-                     "prompt": prompt, "chosen": chosen, "rejected": rejected})
+                     "prompt": s["messages"], "chosen": [s["chosen"]], "rejected": [s["rejected"]],
+                     "tools": tools if tools is None or isinstance(tools, str) else json.dumps(tools, ensure_ascii=False),
+                     "reasoning_effort": s["reasoning_effort"],
+                     "text_prompt": prompt, "text_chosen": chosen, "text_rejected": rejected})
     out = Path(args.out)
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept))
     lengths.sort()

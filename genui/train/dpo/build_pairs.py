@@ -23,9 +23,8 @@ HERE = Path(__file__).resolve().parent
 GENUI = HERE.parents[1]
 sys.path[:0] = [str(GENUI / "eval"), str(GENUI / "eval" / "validator"), str(GENUI / "data"), str(GENUI / "train" / "probe")]
 import run_eval  # noqa: E402
-from ab_report import items_shown, records  # noqa: E402
-from images import image_urls, uses_image  # noqa: E402
-from metrics import component_fit, load_taxonomy  # noqa: E402
+from metrics import load_taxonomy  # noqa: E402
+from richness import richness  # noqa: E402
 from openui_validator import validate_many  # noqa: E402
 from run_probe import predicted_action  # noqa: E402
 from sample_responses import build_messages  # noqa: E402
@@ -55,20 +54,6 @@ def spec(item, messages, chosen, rejected, rule, why, effort):
     return {"id": f"{rule}-{item['id']}", "item_id": item["id"], "rule": rule, "why": why, "family": item["family"],
             "kind": item["probe_kind"], "messages": messages, "tools": item.get("tools") or None,
             "reasoning_effort": effort, "chosen": chosen, "rejected": rejected}
-
-
-def records_of(item):
-    return sum(len(records(r["content"])) for r in item.get("tool_results") or [])
-
-
-def richness(item, content, verdict, families, classes):
-    context = [u for r in item.get("tool_results") or [] for u in image_urls(r["content"])]
-    shown = items_shown(item, content)
-    records = round(shown * n) if (shown is not None and (n := records_of(item))) else 0
-    fam = {"expected_components": item["expected_slots"]}
-    return {"has_image_data": bool(context), "uses_image": uses_image(verdict, context), "items_shown": shown,
-            "records_shown": records, "components": len(set(verdict["components"])),
-            "component_fit": component_fit(verdict, fam, classes)}
 
 
 def richer(target, ours):
@@ -125,7 +110,7 @@ def correction_and_richness(items, rows, r642, families, classes, counts):
         if score(it, target, tv, families, classes)["ui_score"] < score(it, resp["content"], v, families, classes)["ui_score"]:
             counts["b_target_lower_ui_score"] += 1
             continue
-        wins = richer(richness(it, target, tv, families, classes), richness(it, resp["content"], v, families, classes))
+        wins = richer(richness(it, target, tv, classes), richness(it, resp["content"], v, classes))
         if wins:
             picked["b"].append(spec(it, messages, chosen, turn(resp), "b", wins, it["reasoning_effort"]))
     return picked
@@ -180,8 +165,8 @@ def rare(items, teacher, r642, families, classes, counts):
             if tm["ui_score"] < om["ui_score"]:
                 counts["c_teacher_lower_ui_score"] += 1
                 continue
-            why = richer(richness(it, tresp["content"], t, families, classes),
-                         richness(it, oresp["content"], o, families, classes))
+            why = richer(richness(it, tresp["content"], t, classes),
+                         richness(it, oresp["content"], o, classes))
             if it["component"] not in o["components"]:
                 why = why + ["no_component"]
         if not why:

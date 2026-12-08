@@ -40,7 +40,7 @@ if got != want:
     sys.exit(f"[run_dpo] halo is imported from {got}, not from this checkout ({want})")
 PY
 
-# 2. The pinned pairs, as a dataset of prompt / chosen / rejected text.
+# 2. The pinned pairs: chat prompt, chosen and rejected assistant turns, tools and effort, as the SFT rows.
 python - "$OUT" "$DATA_ID" "$DPO_DATA_REV" "$DPO_DATA_FILE" <<'PY'
 import shutil, sys
 from datasets import load_dataset
@@ -49,7 +49,7 @@ out, data_id, rev, name = sys.argv[1:]
 path = hf_hub_download(data_id, name, repo_type="dataset", revision=rev, local_dir=f"{out}/data")
 shutil.copy(path, f"{out}/data/dpo_pairs.jsonl")
 ds = load_dataset("json", data_files={"train": path})
-ds = ds.select_columns(["prompt", "chosen", "rejected"])
+ds = ds.select_columns(["prompt", "chosen", "rejected", "tools", "reasoning_effort"])
 ds.save_to_disk(f"{out}/data/dpo_v1_pairs")
 print(f"[run_dpo] pairs {data_id}/{name}@{rev[:8]}: {ds.num_rows}")
 PY

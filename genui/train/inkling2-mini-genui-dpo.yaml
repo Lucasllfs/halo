@@ -13,6 +13,8 @@ lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v
 
 dataset:
 - dpo_v1  # run_dpo.sh: $GENUI_OUT/data/dpo_v1_pairs
+tools_field: tools
+reasoning_effort_field: reasoning_effort
 
 beta: 0.1
 loss_type: [sigmoid, sft]
