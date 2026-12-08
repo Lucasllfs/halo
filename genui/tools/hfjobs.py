@@ -306,7 +306,7 @@ def main() -> None:
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
-    ap.add_argument("--seeds", default="0", help="probe: sampling seeds, one probe run each, e.g. 1,2")
+    ap.add_argument("--seeds", default="0", help='probe: sampling seeds, one probe run each, e.g. 1,2; "" runs only the --run entries')
     ap.add_argument("--run", action="append", default=[], help='eval: e.g. "run_eval.sh --label base --seed 0"')
     ap.add_argument("--plan", default="train/sampling/s1_pilot.json")
     ap.add_argument("--inputs", default=str(GENUI / "data" / "runs" / "sampling_s1"))
@@ -355,7 +355,7 @@ def main() -> None:
         shutil.copytree(GENUI / "train" / "probe", STAGE / "train" / "probe", ignore=shutil.ignore_patterns("__pycache__", "results"))
         submit(f"genui-{args.tag}", VLLM_IMAGE,
                probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run,
-                            [int(s) for s in args.seeds.split(",")]), args.flavor,
+                            [int(s) for s in args.seeds.split(",") if s]), args.flavor,
                args.timeout, args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
