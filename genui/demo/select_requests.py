@@ -46,7 +46,7 @@ def main():
     parents = rng.sample([it for it in picked if it["demo_kind"] == "ui" and it["group"] == "tool"
                           and it["language"] == "en" and not it.get("edge_case")], len(FOLLOWUPS))
     picked += [{**parent, "id": parent["id"] + "-followup", "demo_kind": "followup", "parent_id": parent["id"],
-                "followup": text} for parent, text in zip(parents, FOLLOWUPS)]
+                "followup": text} for parent, text in zip(parents, FOLLOWUPS, strict=True)]
     no_trigger = [draw([i for i in ui if i["group"] == "no_tool"], 1)[0], draw(tool, 1)[0], draw(text, 1)[0]]
     picked += [{**it, "id": it["id"] + "-notrigger", "demo_kind": "no_trigger"} for it in no_trigger]
     Path(args.out).write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in picked))

@@ -280,8 +280,8 @@ python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/h
 
 
 def repro_script(tag: str, sha: str) -> str:
-    """run_sft.sh at ``sha`` for 10 steps, twice: as is (its merge step folds the hub's checkpoint-642, placed in the run
-    directory first), and with the full run's 22 warm-up steps, whose losses compare with train 1's. The merged model
+    """run_sft.sh at ``sha`` for 10 steps, twice: as is (its merge step folds the hub's checkpoint-642, copied into the
+    run directory once training has started, since Halo refuses a non-empty one at start), and with the full run's 22 warm-up steps, whose losses compare with train 1's. The merged model
     of the first run and the adapter then go to the private ADAPTER_REPO (root and adapter/)."""
     out, out2 = "/mnt/halo/genui-sft", "/mnt/halo/genui-sft-warmup"
     ckpt = "sft1/checkpoint-642"
@@ -289,7 +289,8 @@ def repro_script(tag: str, sha: str) -> str:
 {WORKDIR}
 {unpack_checkout(sha)}mkdir -p {out}/run /outputs/{tag}
 python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', allow_patterns=['{ckpt}/*'], local_dir='/mnt/halo/hub')" || exit 1
-cp -r /mnt/halo/hub/{ckpt} {out}/run/checkpoint-642
+(until [ -f {out}/run/checkpoint-2/trainer_state.json ]; do sleep 10; done; cp -r /mnt/halo/hub/{ckpt} {out}/run/checkpoint-642
+ echo "[genui] placed the hub checkpoint-642 beside the run's checkpoints") &
 GENUI_OUT={out} SFT_CHECKPOINT=642 bash genui/train/run_sft.sh --max_steps=10
 rc=$?
 cp {out}/train.log /outputs/{tag}/repro_asis_train.log
@@ -318,7 +319,10 @@ def final_script(tag: str, sha: str, seed: int) -> str:
     ours += [f"run_eval.sh --label ours --seed {seed} --configs trigger", "../demo/record.sh --label ours --system trigger"]
     base = [f"run_eval.sh --label base --seed {seed} --configs trigger,official",
             "../demo/record.sh --label base --system official"]
-    args = lambda runs: " ".join(f"--run {shlex.quote(r)}" for r in runs)
+
+    def args(runs):
+        return " ".join(f"--run {shlex.quote(r)}" for r in runs)
+
     return f"""set -x
 {WORKDIR}
 {unpack_checkout(sha)}export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
