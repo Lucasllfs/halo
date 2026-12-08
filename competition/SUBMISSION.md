@@ -5,48 +5,64 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-inkling
+- Model: thinkingmachines/Inkling-2-Mini
+- Best-use tracks: none
+- Team lead: @Lucasllfs
+- Branch of the public fork that holds the final code: ft-inkling-genui
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+A LoRA SFT with Halo on the text attention of Inkling 2 Mini. With a one-line system prompt the model answers chat
+requests with [OpenUI](https://github.com/thesysdev/openui) interfaces (openui-lang), which otherwise takes a system
+prompt of about 17,000 tokens on every request. Without that line it behaves as a chat model. The data pipeline, the
+deterministic eval and the merge tool for vLLM are in `genui/`; `halo/` and `scripts/` are unchanged.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+UI Score (0 to 1, our deterministic score), generator items, seeds 0, 1 and 2, same one-line prompt on both models:
+**base 0.0598, ours 0.7481**.
+
+Against the base model with the full official prompt, ours does not win everywhere:
+
+| Items | Base, official prompt | Ours, one line |
+|---|---|---|
+| Generator, seeds 0–2 | 0.7549 | 0.7481 |
+| Generator, new seed 20261213 | 0.7557 | 0.7105 |
+| Real search and page data | 0.6065 | 0.8194 |
+
+Other points, base with one line → ours: seen families 0.0789 → 0.8003; held-out families 0.0000 → 0.5848; real items
+0.0000 → 0.8194; new seed 0.0606 → 0.7105. Without the trigger: IFEval 0.9100 → 0.8971, MMLU-Pro 0.8273 → 0.8160,
+GSM8K 0.9700 → 0.9740, BFCL 0.8533 → 0.8222.
+
+Conditions: reasoning effort low, temperature 0.8, vLLM on one RTX PRO 6000. Details: `genui/S4_FINAL.md`.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+SFT_CHECKPOINT=642 bash genui/train/run_sft.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H200, Halo `hopper-1.3.0` image with this checkout at `/workspace`, about 165 minutes. It trains one epoch and
+merges checkpoint 642.
 
-The eval (`finetune.eval_command`) needs one **Blackwell GPU: RTX PRO 6000 or B200**. It serves the model on the
-upstream vLLM image for Inkling 2 Mini, pinned by digest
-(`vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc`, launch line in
-`genui/eval/vllm_serve.sh`). That image is built only for Blackwell (`TORCH_CUDA_ARCH_LIST=10.0+PTX 10.3+PTX`): on an
-H200 the engine stops at start-up with `no kernel image is available for execution on the device` in its Inkling 2
-convolution kernel, so Hopper cannot serve the model on that image. A generic vLLM nightly (`vllm/vllm-openai:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4`,
-vLLM 0.35.0rc1, built for sm_90 too) did serve it on one H200 with the same flags in a chat and tool-call probe
-(`genui/eval/hopper_probe/`); our reported numbers all come from the pinned image on an RTX PRO 6000.
-Training runs on one H200 on the Halo image.
+The eval (`finetune.eval_command`) needs one **Blackwell GPU (RTX PRO 6000 or B200)** and runs inside
+`vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc`. That image has no Hopper
+kernels; a generic vLLM nightly served the model on an H200 in a chat and tool-call probe only
+(`genui/eval/hopper_probe/`).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Inkling 2 Mini (base and teacher), OpenUI, HuggingFaceTB/smoltalk prompts, minishlab/potion-base-8M, and the IFEval,
+MMLU-Pro, GSM8K and BFCL benchmarks. Data generators are listed in `finetune.generated_with`.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- Held-out request families: 0.5848 against 0.7717 for the base with the full prompt.
+- Fewer of its UIs parse: 0.824 against 0.960.
+- IFEval, MMLU-Pro and BFCL fall without the trigger.
+- A DPO round on top did not help (validation probe 0.775 against 0.793) and is not in the model.
+- Not tested: human preference, browser rendering, other languages than English and Portuguese, long multi-turn chats.
 
 ## Acknowledgment
 

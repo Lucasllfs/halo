@@ -31,10 +31,14 @@ track: "ft-inkling"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Inkling-UI: native OpenUI generative UI for a local model from a one-line trigger (provisional)"
+title: "Inkling 2 Mini writes OpenUI interfaces from a one-line trigger instead of the full OpenUI prompt"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: >-
+  LoRA SFT with Halo on the text attention of Inkling 2 Mini. With a one-line system prompt the model answers
+  with openui-lang interfaces; without it, it chats and calls tools as before, with small drops on parts of a
+  general suite. The data pipeline, the deterministic eval and the vLLM merge tool are in genui/. Nothing in
+  halo/ or scripts/ changes.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +58,11 @@ base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "SFT_CHECKPOINT=642 bash genui/train/run_sft.sh"       # ONE command that reproduces your result
+  config: "genui/train/inkling2-mini-genui-sft.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 165     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +72,27 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "UI Score on generator eval items, system prompt = the one-line trigger for both models"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "mean score per item, 0 to 1"
+  baseline: 0.0598    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.7481       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "396 items per seed, generator seeds 0, 1 and 2 (item and sampling seed), temperature 0.8, top_p 0.95, reasoning_effort low, max_tokens 8192, vLLM image pinned by digest on one RTX PRO 6000. Baseline = thinkingmachines/Inkling-2-Mini@fcd43a42 with the same trigger. result.seed is the training seed."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "generator seeds 0-2, all items, trigger", baseline: 0.0598, value: 0.7481}
+    - {label: "generator seeds 0-2, families seen in training", baseline: 0.0789, value: 0.8003}
+    - {label: "generator seeds 0-2, families held out of training", baseline: 0.0000, value: 0.5848}
+    - {label: "real search and page items, 3 sampling seeds, trigger", baseline: 0.0000, value: 0.8194}
+    - {label: "new generator seed 20261213, 1 run, trigger", baseline: 0.0606, value: 0.7105}
+    - {label: "general, no trigger, IFEval prompt strict, 3 seeds", baseline: 0.9100, value: 0.8971}
+    - {label: "general, no trigger, MMLU-Pro 500, 3 seeds", baseline: 0.8273, value: 0.8160}
+    - {label: "general, no trigger, GSM8K 500, 3 seeds", baseline: 0.9700, value: 0.9740}
+    - {label: "general, no trigger, BFCL subset 300, 3 seeds", baseline: 0.8533, value: 0.8222}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +115,25 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/Lucasllfs/inkling-2-mini-openui"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "genui/train/inkling2-mini-genui-sft.yaml"            # path of the Halo config you trained with
+  command: "SFT_CHECKPOINT=642 bash genui/train/run_sft.sh"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/Lucasllfs/inkling-ui-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "genui/data/"      # path of the code that generated it
+  generated_with:
+    - "Nebius Token Factory: MiniMaxAI/MiniMax-M3.1-Flash"
+    - "Nebius Token Factory: deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    - "Nebius Token Factory: nvidia/nemotron-3-super-120b-a12b"
+    - "Nebius Token Factory: openai/gpt-oss-120b"
+    - "Nebius Token Factory: Qwen3-30B-A3B-Instruct-2507"
+    - "Baseten: DeepSeek-V4-Flash-0731"
+    - "Baseten: DeepSeek-V4-Pro-0813"
+    - "OpenRouter: thinkingmachines/inkling-2-mini"
+    - "Hugging Face Jobs, self-served vLLM: thinkingmachines/Inkling-2-Mini"
+                        # models that generated the data, each as "<service>: <model>"
+  eval_command: 'python3 genui/eval/serve_and_eval.py --model Lucasllfs/inkling-2-mini-openui --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"'      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "genui/eval/gen_items.py (items generated from the seed) and genui/eval/real/items.jsonl; results in genui/eval/results/"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -149,16 +172,45 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "https://huggingface.co/thinkingmachines/Inkling-2-Mini (base model and teacher, Apache-2.0)"
+  - "https://github.com/thesysdev/openui (@openuidev/lang-core 1.2.1 and react-ui 0.20.3: library, system prompt, parser, MIT)"
+  - "https://huggingface.co/datasets/HuggingFaceTB/smoltalk (revision 5feaf2fd, no-trigger replay prompts)"
+  - "https://huggingface.co/minishlab/potion-base-8M (embeddings of the train/eval duplicate check)"
+  - "IFEval (checker vendored in genui/eval/general/vendor), MMLU-Pro, GSM8K and BFCL v3 (general suite)"
+                    # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["genui/eval/results", "genui/train/logs", "genui/train/probe/results", "genui/data/results", "genui/demo/examples.json"]       # paths with logs, traces or profiles
+agents:
+  - {name: "Claude Code", model: "Claude Opus 5.5"}
+  - {name: "Claude Code", model: "Claude Sonnet 5.5"}
+                    # coding agents used: - {name: "Claude Code", model: "..."}
+notes: >-
+  The stronger comparison is against the base model with the full official OpenUI prompt (about 17,000 tokens per
+  request), UI Score: generator seeds 0-2, base 0.7549 and ours 0.7481; new seed 20261213, base 0.7557 and ours
+  0.7105; real items, base 0.6065 and ours 0.8194. So ours does not beat the long prompt on the generator items
+  and does on the real-data items. eval_command runs inside
+  vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc from the repository
+  root; for the base model use --model thinkingmachines/Inkling-2-Mini and --label base. Measured on one RTX PRO
+  6000: server start 344.1 s with the model download, then 267.8 to 466.3 s per seed, scoring included. The
+  training command needs the dataset to be public (or HF_TOKEN) and the Halo hopper-1.3.0 image with the
+  checkout at /workspace.
+# free form: anything else the judges should know
+limitations: >-
+  Below the base model with the full prompt on request families held out of training (0.5848 against 0.7717;
+  quiz_flashcards 0.141 against 0.782, package_tracking 0.562 against 0.898). On generator items 0.824 of the UIs
+  it writes parse, against 0.960 for the base with the full prompt. Without the trigger, the 3-seed means of
+  IFEval (-0.0129), MMLU-Pro (-0.0113) and BFCL (-0.0311) are below the base model; GSM8K is not. A DPO round
+  on top of the checkpoint did not help (validation probe 0.775 against 0.793) and is not part of the model.
+  Serving on the pinned vLLM image needs Blackwell. Not tested: human preference, rendering in a browser,
+  languages other than English and Portuguese, reasoning effort other than low for UI, long multi-turn chats,
+  other serving engines. The UI Score is our own heuristic and the checkpoint was chosen on a validation probe
+  of our own.
+# free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

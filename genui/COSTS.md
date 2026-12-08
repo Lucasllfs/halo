@@ -209,3 +209,15 @@ HF Jobs, from `tools/hfjobs_costs.py --since 2026-12-08T12:50:00` with the cance
 DPO round: US$ 26.3335 at list price (rtx-pro-6000 6.7001 h, h200 1.5812 h, cpu-upgrade 0.0494 h), of which US$ 2.8099 is the noise check (the first two rows).
 
 Nebius (rare-component scenarios, `data/gen_scenarios.py`, MiniMax-M3.1-Flash): US$ 0.6184 (`data/runs/rare_v1.log`) + US$ 0.3105 for the second batch (cumulative US$ 0.9289 in `data/runs/rare_v1_b.log`) = US$ 0.9289.
+
+## S4 final (08 Dec 2026): repro, upload, final eval, demo recording
+
+Cap US$ 15 of GPU. From `tools/hfjobs_costs.py --since 2026-12-08T19:00:00` (list price), saved in `train/logs/hfjobs_costs_final.json`:
+
+| Job | Flavor | What | h | US$ |
+|---|---|---|---|---|
+| `genui-repro_final` (`6b1859ce`) | h200 | failed before training: non-empty `output_dir` | 0.0206 | 0.1032 |
+| `genui-repro_final` (`6b185b2a`) | h200 | two 10-step reruns, merge of checkpoint-642, private upload | 0.3403 | 1.7013 |
+| `genui-final_642` (`6b186020`) | rtx-pro-6000 | final eval and demo recording | 1.0297 | 2.8316 |
+
+Total US$ 4.6361 at list price. No API spend.
