@@ -1,0 +1,104 @@
+{
+ "base": {
+  "per_seed": [
+   {
+    "valid_ui": 121,
+    "components": 12.47107438016529,
+    "image_when_data": [
+     7,
+     67
+    ],
+    "items_shown": 0.41612622690208895,
+    "ui_tokens": 1055
+   },
+   {
+    "valid_ui": 109,
+    "components": 12.486238532110091,
+    "image_when_data": [
+     7,
+     60
+    ],
+    "items_shown": 0.4304144448624968,
+    "ui_tokens": 1022
+   },
+   {
+    "valid_ui": 112,
+    "components": 12.848214285714286,
+    "image_when_data": [
+     5,
+     63
+    ],
+    "items_shown": 0.42210640868048277,
+    "ui_tokens": 1061.5
+   }
+  ]
+ },
+ "sft1-642": {
+  "per_seed": [
+   {
+    "valid_ui": 125,
+    "components": 13.208,
+    "image_when_data": [
+     13,
+     65
+    ],
+    "items_shown": 0.4300527912743822,
+    "ui_tokens": 1095
+   },
+   {
+    "valid_ui": 123,
+    "components": 12.886178861788618,
+    "image_when_data": [
+     14,
+     64
+    ],
+    "items_shown": 0.41874378814033986,
+    "ui_tokens": 1083
+   },
+   {
+    "valid_ui": 124,
+    "components": 13.290322580645162,
+    "image_when_data": [
+     16,
+     62
+    ],
+    "items_shown": 0.4559833806544333,
+    "ui_tokens": 1149.0
+   }
+  ]
+ },
+ "dpo2": {
+  "per_seed": [
+   {
+    "valid_ui": 122,
+    "components": 13.21311475409836,
+    "image_when_data": [
+     13,
+     64
+    ],
+    "items_shown": 0.4735053739364084,
+    "ui_tokens": 1125.0
+   },
+   {
+    "valid_ui": 122,
+    "components": 13.10655737704918,
+    "image_when_data": [
+     14,
+     63
+    ],
+    "items_shown": 0.4287689800620835,
+    "ui_tokens": 1191.0
+   },
+   {
+    "valid_ui": 120,
+    "components": 13.266666666666667,
+    "image_when_data": [
+     12,
+     62
+    ],
+    "items_shown": 0.47877176371152275,
+    "ui_tokens": 1126.0
+   }
+  ]
+ }
+}

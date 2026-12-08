@@ -221,3 +221,46 @@ Por família:
 | **total** | 545 | 480 | 42 | 133 | 1.200 |
 
 **Limite de 6.144 tokens.** As contagens acima são da primeira versão, com limite de 8.192 tokens (1.200 pares, revisão `6b8fe5ab`). Nessa versão, o treino `dpo1` (job `6b1819d7…`, commit `b34881a8`) parou no passo ~105 de 150 por falta de memória. O forward de um par longo tentou alocar 12,19 GiB para os logits de vocabulário cheio, com 132,4 GiB já em uso num H200 de 139,8 GiB (`train/logs/dpo1.log`). Só o `checkpoint-75` foi salvo; ele não é usado. A correção foi baixar o `max_length` do DPO para 6.144 e descartar os pares acima disso, a mesma regra de comprimento com o novo limite. Caem mais 20 pares pelo comprimento (3 de (a), 6 de (b), 11 de (d)), e o corte de 40% em (b) tira mais 4. Ficam 1.176: (a) 542, (b) 470, (c) 42, (d) 122 (`train/dpo/pairs/train_stats.json`; revisão `d7cd8cbe09a5ec33c602764c6fba14c6416ab618` do dataset). Os 1.176 estão entre os 1.200 que passaram pela checagem no Halo, com a mesma renderização. Treino `dpo2`: commit `fa8d507a`, do zero, 1 época.
+
+### Resultado do DPO (`dpo2`) e regra de aceite (08/dez)
+
+**Treino.** `dpo2` (job `6b182328`, commit `fa8d507a`, 1× H200): 147 passos (1.176 pares, batch efetivo 8), `train_runtime` 2.890 s, `train_loss` 0,6488 (`train/logs/dpo2.log`; curva em `train/logs/dpo2_curve.json`, um ponto a cada 5 passos). A acurácia das recompensas foi de 0,475 no primeiro ponto para 0,825 no último, e a margem de 0,074 para 0,544. Adapter em `Lucasllfs/inkling-2-mini-openui`, `dpo2/checkpoint-147`.
+
+**Avaliação.** Job `eval_dpo2` (`6b182f36`): o 642 fundido na atenção e o adapter do DPO fundido por cima, sonda e suíte geral, 3 seeds cada. O primeiro merge verifica `ok`. O segundo verifica os 1.178 tensores fora da atenção idênticos aos do 642 fundido e os 120 da atenção fundidos; o único "problema" acusado é o `genui_merge.json`, que o segundo merge reescreve (`train/probe/results/dpo2/merge_verify{_0,}.log`).
+
+Sonda (`train/probe/results/dpo2_seeds.md`; média ± dp, 3 seeds):
+
+| | base + oficial | 642 | dpo2 |
+|---|---|---|---|
+| UI Score da sonda | 0,759 ± 0,034 | **0,793 ± 0,013** | 0,775 ± 0,016 |
+| UI Score, UI de 1º turno | 0,715 ± 0,038 | 0,777 ± 0,014 | 0,760 ± 0,005 |
+| UI válida, 1º turno (de 150) | 114,0 ± 6,2 | **124,0 ± 1,0** | 121,3 ± 1,2 |
+| Decisão UI × texto × tool (de 210) | 180,3 ± 4,0 | 194,7 ± 1,5 | **196,0 ± 2,6** |
+| Pedido de texto em texto (de 33) | 31,0 ± 1,0 | 29,0 ± 1,0 | 28,0 ± 2,6 |
+| Cortadas em `max_tokens` (de 210) | 0,3 ± 0,6 | 0,0 ± 0,0 | 1,0 ± 1,0 |
+| Sem gatilho: tool quando deve (de 10) | 10,0 | 9,3 ± 0,6 | 9,7 ± 0,6 |
+| Sem gatilho: raciocina / OpenUI (de 30) | 30 / 0 | 30 / 0 | 30 / 0 |
+
+Riqueza das UIs válidas (`train/probe/results/richness_dpo2.md`):
+
+| | base + oficial | 642 | dpo2 |
+|---|---|---|---|
+| componentes distintos | 12,60 | 13,13 | 13,20 |
+| imagem usada quando o dado tem | 19/190 (10%) | 43/191 (23%) | 39/189 (21%) |
+| fração dos registros mostrada | 0,423 | 0,435 | 0,460 |
+| mediana de tokens por UI | 1.046 | 1.109 | 1.147 |
+
+Suíte geral (`eval/results/dpo2/general_seed{0,1,2}/summary.json`):
+
+| | 642, seeds 0/1/2 | 642 | dpo2, seeds 0/1/2 | dpo2 | diferença | ruído (maior dp) |
+|---|---|---|---|---|---|---|
+| IFEval | 0,9057 / 0,8928 / 0,8928 | 0,8971 | 0,8983 / 0,8799 / 0,8946 | 0,8909 | −0,0062 | 0,0097 |
+| MMLU-Pro | 0,814 / 0,824 / 0,810 | 0,8160 | 0,812 / 0,820 / 0,816 | 0,8160 | 0,0000 | 0,0072 |
+| GSM8K | 0,974 / 0,976 / 0,972 | 0,9740 | 0,968 / 0,978 / 0,972 | 0,9727 | −0,0013 | 0,0050 |
+| BFCL | 0,8333 / 0,8167 / 0,8167 | 0,8222 | 0,8167 / 0,8200 / 0,8333 | 0,8233 | +0,0011 | 0,0096 |
+
+O `finish_length` do MMLU-Pro ficou em 0,038 / 0,032 / 0,032, contra 0,032 nas 3 seeds do 642: a âncora (d) não reduziu os cortes.
+
+**Regra de aceite: não passa.** A decisão sobe (196,0 × 194,7), mas o UI Score da sonda (0,775 × 0,793) e a UI válida (121,3 × 124,0) ficam abaixo do 642. Na suíte geral, nenhuma nota cai além do ruído e nenhuma melhora. **Fica o 642.**
+
+**Análise de erros.** Nas 3 seeds, o dpo2 tem 63 UIs inválidas em pedidos de UI com resposta em UI, contra 48 do 642. Os erros do validador somam 153 `type-mismatch` contra 109, 49 `excess-args` contra 42 e 27 `unknown-component` contra 29. As decisões erradas em pedidos de UI caem: 19 contra 23 em texto e 4 contra 7 em tool. Hipótese, não testada: os pares de riqueza (b), 40% do total, puxam para UIs maiores (mais registros mostrados, mais tokens por UI), e cada argumento a mais é outra chance de errar o tipo; as correções de (a) não compensam isso. Um teste seria uma rodada só com (a), (c) e (d), sem orçamento nesta rodada.

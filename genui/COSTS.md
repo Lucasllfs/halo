@@ -175,3 +175,37 @@ HF Jobs (cap US$ 40 for steps 1–5), from `tools/hfjobs_costs.py --since 2026-1
 | `genui-general_sft1_642` (`6b1762c8`) | rtx-pro-6000 | general suite, checkpoint 642, seed 0 | 0.4129 | 1.1355 |
 
 S4 steps 1–5: US$ 30.2738 at list price (rtx-pro-6000 4.6962 h, h200 3.4718 h).
+
+### S4 DPO round (cap +US$ 30 of GPU, Nebius ≤ US$ 3)
+
+HF Jobs, from `tools/hfjobs_costs.py --since 2026-12-08T12:50:00` with the canceled jobs' ends in `train/logs/hfjobs_costs_dpo.cmd` (a canceled job's end is the creation time of the job launched in its place, read from the id; the pool job's end is the cancel time in its log), list price, saved in `train/logs/hfjobs_costs_dpo.json`:
+
+| Job | Flavor | What | h | US$ |
+|---|---|---|---|---|
+| `genui-general_sft1_642_s12` (`6b17ff76`) | rtx-pro-6000 | general suite, checkpoint 642, seeds 1 and 2 | 0.5614 | 1.5439 |
+| `genui-probe_base_official_s12` (`6b17ff7a`) | rtx-pro-6000 | probe, base + official prompt, seeds 1 and 2 | 0.4604 | 1.2660 |
+| `genui-dpo_pool642` (`6b1800a8`) | rtx-pro-6000 | 642, train scenarios with trigger (rules a, b), failed at start: item path relative to the job's working directory | 0.2099 | 0.5771 |
+| `genui-dpo_poolbase` (`6b1800ac`) | rtx-pro-6000 | base, replay without trigger (rule d), canceled before sampling | 0.0121 | 0.0333 |
+| `genui-dpo_poolbase` (`6b1800dd`) | rtx-pro-6000 | base, replay without trigger (rule d), failed at start: item path relative to the job's working directory | 0.1978 | 0.5441 |
+| `genui-dpo_rare642` (`6b18036d`) | rtx-pro-6000 | 642, rare-component scenarios (rule c), canceled: launched with the relative item path | 0.2127 | 0.5849 |
+| `genui-dpo_rareteacher` (`6b180372`) | rtx-pro-6000 | base + teacher_prompt_v2, rare-component scenarios (rule c), failed at start: item path relative to the job's working directory | 0.1937 | 0.5326 |
+| `genui-dpo_pool642` (`6b180412`) | rtx-pro-6000 | 642, train scenarios with trigger (rules a, b), failed at start: item path relative to the job's working directory | 0.2140 | 0.5885 |
+| `genui-dpo_poolbase` (`6b18041a`) | rtx-pro-6000 | base, replay without trigger (rule d), failed at start: item path relative to the job's working directory | 0.1937 | 0.5326 |
+| `genui-dpo_smoke` (`6b1804a3`) | h200 | DPO smoke, failed: Halo's DPO templates every pair, text pairs refused | 0.0250 | 0.1251 |
+| `genui-dpo_pairs_check_smoke` (`6b18058e`) | cpu-upgrade | tools/check_pairs.py on 140 throwaway pairs | 0.0215 | 0.0006 |
+| `genui-dpo_smoke2` (`6b180637`) | h200 | DPO smoke, 6 steps on throwaway pairs | 0.0769 | 0.3846 |
+| `genui-dpo_rare642` (`6b180671`) | rtx-pro-6000 | 642, rare-component scenarios (rule c), canceled: launched with the relative item path | 0.1040 | 0.2861 |
+| `genui-dpo_rareteacher` (`6b180677`) | rtx-pro-6000 | base + teacher_prompt_v2, rare-component scenarios (rule c), canceled: launched with the relative item path | 0.1024 | 0.2817 |
+| `genui-dpo_poolbase` (`6b1807ee`) | rtx-pro-6000 | base, replay without trigger (rule d) | 0.4679 | 1.2867 |
+| `genui-dpo_rareteacher` (`6b1807f2`) | rtx-pro-6000 | base + teacher_prompt_v2, rare-component scenarios (rule c) | 0.7437 | 2.0452 |
+| `genui-dpo_pool642` (`6b1807fc`) | rtx-pro-6000 | 642, train scenarios with trigger (rules a, b), canceled at 14:39 UTC by the budget cut (4,202 of 8,651 answered) | 1.0329 | 2.8405 |
+| `genui-dpo_rare642` (`6b180807`) | rtx-pro-6000 | 642, rare-component scenarios (rule c) | 0.5354 | 1.4724 |
+| `genui-dpo_replay642` (`6b180fdb`) | rtx-pro-6000 | 642, replay without trigger (rule d) | 0.4962 | 1.3647 |
+| `genui-dpo_v1_pairs_check` (`6b181935`) | cpu-upgrade | tools/check_pairs.py on the 1,200 dpo_v1 pairs | 0.0279 | 0.0008 |
+| `genui-dpo1` (`6b1819d7`) | h200 | DPO, out of memory at step ~105 (max_length 8192) | 0.6299 | 3.1497 |
+| `genui-dpo2` (`6b182328`) | h200 | DPO, 147 steps (max_length 6144) | 0.8494 | 4.2472 |
+| `genui-eval_dpo2` (`6b182f36`) | rtx-pro-6000 | probe and general suite, 3 seeds each, 642 + dpo2 | 0.9619 | 2.6452 |
+
+DPO round: US$ 26.3335 at list price (rtx-pro-6000 6.7001 h, h200 1.5812 h, cpu-upgrade 0.0494 h), of which US$ 2.8099 is the noise check (the first two rows).
+
+Nebius (rare-component scenarios, `data/gen_scenarios.py`, MiniMax-M3.1-Flash): US$ 0.6184 (`data/runs/rare_v1.log`) + US$ 0.3105 for the second batch (cumulative US$ 0.9289 in `data/runs/rare_v1_b.log`) = US$ 0.9289.

@@ -1,0 +1,249 @@
+{
+ "jobs": [
+  {
+   "id": "6b17ff766c85904311507f0e",
+   "name": "genui-general_sft1_642_s12",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:00:44.536000+00:00",
+   "finished": "2026-12-08 13:34:25.666000+00:00",
+   "hours": 0.5614,
+   "usd_list": 1.5439
+  },
+  {
+   "id": "6b17ff7a126924c4c84f8a20",
+   "name": "genui-probe_base_official_s12",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:00:48.524000+00:00",
+   "finished": "2026-12-08 13:28:25.873000+00:00",
+   "hours": 0.4604,
+   "usd_list": 1.266
+  },
+  {
+   "id": "6b1800a8126924c4c84f9b56",
+   "name": "genui-dpo_pool642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:05:52.535000+00:00",
+   "finished": "2026-12-08 13:18:27.997000+00:00",
+   "hours": 0.2099,
+   "usd_list": 0.5771
+  },
+  {
+   "id": "6b1800ac6c859043115090bf",
+   "name": "genui-dpo_poolbase",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-08 13:05:53.411000+00:00",
+   "finished": "2026-12-08 13:06:37+00:00",
+   "hours": 0.0121,
+   "usd_list": 0.0333
+  },
+  {
+   "id": "6b1800dd6c859043115093c3",
+   "name": "genui-dpo_poolbase",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:06:43.523000+00:00",
+   "finished": "2026-12-08 13:18:35.774000+00:00",
+   "hours": 0.1978,
+   "usd_list": 0.5441
+  },
+  {
+   "id": "6b18036d6c8590431150ab7f",
+   "name": "genui-dpo_rare642",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-08 13:17:39.279000+00:00",
+   "finished": "2026-12-08 13:30:25+00:00",
+   "hours": 0.2127,
+   "usd_list": 0.5849
+  },
+  {
+   "id": "6b1803726c8590431150ab9d",
+   "name": "genui-dpo_rareteacher",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:17:44.321000+00:00",
+   "finished": "2026-12-08 13:29:21.591000+00:00",
+   "hours": 0.1937,
+   "usd_list": 0.5326
+  },
+  {
+   "id": "6b180412126924c4c84fba31",
+   "name": "genui-dpo_pool642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:20:24.384000+00:00",
+   "finished": "2026-12-08 13:33:14.799000+00:00",
+   "hours": 0.214,
+   "usd_list": 0.5885
+  },
+  {
+   "id": "6b18041a126924c4c84fba62",
+   "name": "genui-dpo_poolbase",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:20:32.845000+00:00",
+   "finished": "2026-12-08 13:32:10.063000+00:00",
+   "hours": 0.1937,
+   "usd_list": 0.5326
+  },
+  {
+   "id": "6b1804a3126924c4c84fbdd3",
+   "name": "genui-dpo_smoke",
+   "flavor": "h200",
+   "status": "ERROR",
+   "started": "2026-12-08 13:22:56.223000+00:00",
+   "finished": "2026-12-08 13:24:26.274000+00:00",
+   "hours": 0.025,
+   "usd_list": 0.1251
+  },
+  {
+   "id": "6b18058e126924c4c84fc4f8",
+   "name": "genui-dpo_pairs_check_smoke",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:26:43.467000+00:00",
+   "finished": "2026-12-08 13:28:00.890000+00:00",
+   "hours": 0.0215,
+   "usd_list": 0.0006
+  },
+  {
+   "id": "6b180637126924c4c84fca45",
+   "name": "genui-dpo_smoke2",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:29:34.538000+00:00",
+   "finished": "2026-12-08 13:34:11.468000+00:00",
+   "hours": 0.0769,
+   "usd_list": 0.3846
+  },
+  {
+   "id": "6b1806716c8590431150c25e",
+   "name": "genui-dpo_rare642",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-08 13:30:31.480000+00:00",
+   "finished": "2026-12-08 13:36:46+00:00",
+   "hours": 0.104,
+   "usd_list": 0.2861
+  },
+  {
+   "id": "6b180677126924c4c84fcc33",
+   "name": "genui-dpo_rareteacher",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-08 13:30:37.290000+00:00",
+   "finished": "2026-12-08 13:36:46+00:00",
+   "hours": 0.1024,
+   "usd_list": 0.2817
+  },
+  {
+   "id": "6b1807ee6c8590431150ccc3",
+   "name": "genui-dpo_poolbase",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:36:52.437000+00:00",
+   "finished": "2026-12-08 14:04:56.825000+00:00",
+   "hours": 0.4679,
+   "usd_list": 1.2867
+  },
+  {
+   "id": "6b1807f2126924c4c84fd716",
+   "name": "genui-dpo_rareteacher",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:36:57.453000+00:00",
+   "finished": "2026-12-08 14:21:34.822000+00:00",
+   "hours": 0.7437,
+   "usd_list": 2.0452
+  },
+  {
+   "id": "6b1807fc6c8590431150cd28",
+   "name": "genui-dpo_pool642",
+   "flavor": "rtx-pro-6000",
+   "status": "CANCELED",
+   "started": "2026-12-08 13:37:07.510000+00:00",
+   "finished": "2026-12-08 14:39:06+00:00",
+   "hours": 1.0329,
+   "usd_list": 2.8405
+  },
+  {
+   "id": "6b1808076c8590431150cd8c",
+   "name": "genui-dpo_rare642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 13:37:17.854000+00:00",
+   "finished": "2026-12-08 14:09:25.359000+00:00",
+   "hours": 0.5354,
+   "usd_list": 1.4724
+  },
+  {
+   "id": "6b180fdb126924c4c8500e91",
+   "name": "genui-dpo_replay642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 14:10:41.568000+00:00",
+   "finished": "2026-12-08 14:40:28.024000+00:00",
+   "hours": 0.4962,
+   "usd_list": 1.3647
+  },
+  {
+   "id": "6b1819356c859043115143d2",
+   "name": "genui-dpo_v1_pairs_check",
+   "flavor": "cpu-upgrade",
+   "status": "COMPLETED",
+   "started": "2026-12-08 14:50:36.646000+00:00",
+   "finished": "2026-12-08 14:52:17.226000+00:00",
+   "hours": 0.0279,
+   "usd_list": 0.0008
+  },
+  {
+   "id": "6b1819d7126924c4c850504e",
+   "name": "genui-dpo1",
+   "flavor": "h200",
+   "status": "ERROR",
+   "started": "2026-12-08 14:53:19.318000+00:00",
+   "finished": "2026-12-08 15:31:07.092000+00:00",
+   "hours": 0.6299,
+   "usd_list": 3.1497
+  },
+  {
+   "id": "6b182328126924c4c85080f7",
+   "name": "genui-dpo2",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-08 15:33:03.487000+00:00",
+   "finished": "2026-12-08 16:24:01.436000+00:00",
+   "hours": 0.8494,
+   "usd_list": 4.2472
+  },
+  {
+   "id": "6b182f366c8590431151a6d0",
+   "name": "genui-eval_dpo2",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 16:24:28.548000+00:00",
+   "finished": "2026-12-08 17:22:11.364000+00:00",
+   "hours": 0.9619,
+   "usd_list": 2.6452
+  }
+ ],
+ "by_flavor": {
+  "rtx-pro-6000": {
+   "hours": 6.7001,
+   "usd_list": 18.4255
+  },
+  "h200": {
+   "hours": 1.5812,
+   "usd_list": 7.9066
+  },
+  "cpu-upgrade": {
+   "hours": 0.0494,
+   "usd_list": 0.0014
+  }
+ },
+ "total_usd_list": 26.3335
+}
