@@ -1,40 +1,41 @@
 {
- "pairs": 1200,
+ "pairs": 1176,
  "by_rule": {
-  "a": 545,
-  "b": 480,
+  "a": 542,
+  "b": 470,
   "c": 42,
-  "d": 133
+  "d": 122
  },
  "dropped": {
-  "a_over_max_length": 4,
+  "a_over_max_length": 7,
+  "b_over_max_length": 6,
   "c_chosen_cites_prompt": 12,
-  "d_over_max_length": 39,
-  "b_over_share_after_drops": 36
+  "d_over_max_length": 50,
+  "b_over_share_after_drops": 40
  },
  "by_family": {
-  "calendar_agenda": 37,
+  "calendar_agenda": 36,
   "comparison": 37,
   "concept_explainer": 52,
-  "currency_crypto": 36,
+  "currency_crypto": 35,
   "database_query": 18,
-  "expense_tracker": 24,
+  "expense_tracker": 23,
   "fitness_health": 17,
-  "flight_search": 35,
+  "flight_search": 30,
   "hotel_search": 83,
   "how_to_guide": 80,
-  "inbox_messages": 51,
-  "info_collection_form": 56,
+  "inbox_messages": 50,
+  "info_collection_form": 55,
   "local_places": 50,
   "news_feed": 54,
-  "planning_calculator": 54,
+  "planning_calculator": 53,
   "product_search": 68,
-  "project_tasks": 42,
+  "project_tasks": 41,
   "replay_everyday-conversations": 1,
-  "replay_numina-cot-100k": 15,
-  "replay_self-oss-instruct": 38,
-  "replay_smol-magpie-ultra": 61,
-  "replay_systemchats-30k": 12,
+  "replay_numina-cot-100k": 12,
+  "replay_self-oss-instruct": 35,
+  "replay_smol-magpie-ultra": 58,
+  "replay_systemchats-30k": 10,
   "replay_toolcall": 6,
   "stock_market": 32,
   "text_only": 33,
@@ -42,29 +43,29 @@
   "travel_itinerary": 53,
   "user_data_viz": 28,
   "weather_forecast": 15,
-  "web_search": 79
+  "web_search": 78
  },
  "by_rule_why": {
-  "a:invalid_ui": 355,
+  "a:invalid_ui": 352,
   "a:text_for_ui": 139,
   "a:ui_for_text": 51,
-  "b:components": 207,
+  "b:components": 202,
   "b:image": 84,
   "b:image+components": 51,
   "b:image+items": 5,
   "b:image+items+components": 4,
-  "b:items": 97,
-  "b:items+components": 32,
+  "b:items": 95,
+  "b:items+components": 29,
   "c:components": 3,
   "c:components+no_component": 3,
   "c:invalid_ui": 17,
   "c:no_component": 15,
   "c:wrong_decision": 4,
-  "d:longer": 133
+  "d:longer": 122
  },
  "tokens_prompt_plus_longer": {
-  "median": 2403,
-  "max": 8179,
-  "sum": 3094211
+  "median": 2368,
+  "max": 6142,
+  "sum": 2949583
  }
 }

@@ -38,7 +38,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--specs", default=str(HERE / "pairs" / "specs.jsonl"))
     ap.add_argument("--out", default=str(HERE / "pairs" / "train.jsonl"))
-    ap.add_argument("--max-length", type=int, default=8192)
+    ap.add_argument("--max-length", type=int, default=6144)  # the DPO recipe max_length
     args = ap.parse_args()
     tok = load_tokenizer()
     specs = [json.loads(l) for l in Path(args.specs).read_text().splitlines() if l.strip()]
