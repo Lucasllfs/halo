@@ -107,3 +107,60 @@ Resultados em `eval/results/sft1-642/general_seed0/summary.json` (job `general_s
 1. **UI Score da sonda, nosso só com o gatilho × base com o prompt oficial:** 0,793 ± 0,013 (3 seeds) × 0,796 (1 seed). Não chega a ser ≥ e fica dentro do ruído. Nos itens de UI de 1º turno o nosso fica acima (0,777 × 0,756). O que puxa a média para baixo é responder em texto quando o pedido é de texto (29,0 × 32 de 33).
 2. **UI válida e decisão:** 124,0 × 121 de 150 UIs válidas e 194,7 × 185 de 210 decisões certas. O nosso fica à frente nas duas.
 3. **Suíte geral:** há duas quedas maiores que o desvio entre seeds do base, MMLU-Pro (−0,013) e BFCL (−0,020), ambas com 1 seed.
+
+## Rodada 2: DPO a partir do 642 (critérios fixados em 08/dez, antes de qualquer amostra)
+
+Ok do Lucas em 08/dez. Tetos novos: +US$ 30 de GPU além dos US$ 40 dos passos 1–5, e Nebius até US$ 3. O 642 fica como reserva: se o DPO não passar na regra de aceite abaixo, a submissão é o 642.
+
+**Regras comuns.**
+- Só cenários do split de treino do SFT v1 (`data/runs/sft_v1/train.jsonl`), que não tem as famílias reservadas. Os cenários novos de (c) passam por `data/reserved.py` e pelo dedup contra o eval antes de entrar.
+- Régua determinística, sem juiz LLM:
+  - validade pelo validador do eval (`validate_many`, edições validadas como patch do programa anterior);
+  - decisão como na sonda (tool call → tool; bloco de código → UI; senão texto);
+  - métricas de `eval/metrics.py` e de `data/ab_report.py` (`items_shown`, `uses_image`).
+- Amostragem do 642 como na sonda: temperatura 0,8, top_p 0,95, `max_tokens` 8.192, o esforço de raciocínio da própria linha, seed 20261208.
+- Pares renderizados como texto (`prompt`/`chosen`/`rejected`, como `render_pair` da S3), com o gatilho como system em (a)–(c) e sem gatilho em (d). Pares acima de 8.192 tokens (prompt + resposta mais longa) ficam de fora e são contados.
+
+**(a) Correção, on-policy.** Uma amostra do 642 por linha de treino dos tipos ui, text e followup (o turno que a linha treina). Vira par quando:
+- o alvo é UI e a saída é UI inválida;
+- o alvo é UI e a saída é texto;
+- ou o alvo é texto e a saída é UI.
+
+A escolhida é a resposta-alvo do SFT (com o raciocínio da linha); a rejeitada é a saída do 642. Saída com tool call, ou alvo com tool call, não vira par. Uma segunda amostra só nos cenários que falharam, e só se faltarem pares.
+
+**(b) Riqueza.** Só quando as duas respostas são UIs válidas e a decisão está certa (alvo UI, primeiro turno). Vira par se o alvo for claramente mais rico em pelo menos um critério, sem perder em nenhum:
+- **imagem:** o dado tem URL de imagem (`has_image_data`), o alvo usa imagem e o 642 não;
+- **itens:** `items_shown` do alvo ≥ `items_shown` do 642 + 0,25, com pelo menos 2 registros a mais;
+- **componentes:** o alvo usa pelo menos 3 componentes distintos a mais e não tem `component_fit` menor.
+
+"Sem perder" quer dizer que o 642 não vence em nenhum dos três e que o `ui_score` do alvo é ≥ ao do 642. Comprimento não entra em nada. Os pares de (b) são no máximo 40% do total. Se passarem disso, a seleção é determinística, com seed 20261208 e prioridade imagem > itens > componentes.
+
+**(c) Componentes raros.**
+- **Cenários:** ~800 novos, gerados pelo `data/gen_scenarios.py` na Nebius com um modelo barato e só famílias de treino. Cada pedido deve pedir naturalmente um destes: Carousel, Accordion, Tabs, Form, Steps, ImageGallery, BarChart, LineChart, AreaChart, PieChart. Os cenários passam pelo filtro de temas reservados e pelo dedup contra o eval e a validação.
+- **Escolhida:** Inkling 2 Mini base com `prompt/teacher_prompt_v2.txt`, 1 resposta por cenário. Ela precisa passar no filtro de aprovação da S3 e usar de fato o componente pedido. O raciocínio passa pelo mesmo `citations()` da S3: se citar o prompt do professor, é reescrito com `data/rewrite_reasoning.py` ou o par cai.
+- **Rejeitada:** a saída do 642 com o gatilho, se for inválida, se errar a decisão, ou se for mais pobre. "Mais pobre" é o critério de (b) ou não usar o componente pedido que a escolhida usa, com `ui_score` da escolhida ≥ ao do 642. Sem diferença, sem par.
+
+**(d) Âncora sem gatilho.** Linhas de replay do treino cujo alvo não chama tool. Amostro o 642 e o base, sem gatilho, com o esforço da linha. Vira par quando o base termina (`finish_reason` stop, sem tool call) e o 642:
+- sai cortado (`finish_reason` length);
+- ou gasta ≥ 1,5× os tokens do base e pelo menos 400 tokens a mais.
+
+A escolhida é a resposta do base; a rejeitada, a do 642.
+
+**Total:** até ~2.500 pares, contados por tipo e família. Se passar, corto primeiro (b), até o limite de 40%, e depois (a), por amostragem estratificada por família com a mesma seed. Os pares e o código que os gera vão para o dataset privado (`Lucasllfs/inkling-ui-data`, pasta `dpo_v1/`).
+
+**Treino.**
+- Partida: o 642 fundido na atenção (`merge_attn_lora.py`). Treino um LoRA novo na atenção (mesma regex, r 32, alpha 64), e a referência do DPO é esse modelo fundido com o adapter desligado.
+- Perda `[sigmoid, sft]` com `loss_weights` `[1,0, 0,2]` (o termo de SFT na escolhida mantém o formato), beta 0,1, lr 5e-6 cosine com warmup de 10%, 1 época, batch 1 × GA 8, seed 42, `max_length` 8.192.
+- O modelo final é o LoRA novo fundido sobre o 642 fundido.
+- O `run.command` encadeia SFT (até o checkpoint 642) + DPO num script só.
+
+**Avaliação.**
+- Sonda com 3 seeds (0, 1, 2).
+- Métricas de riqueza na sonda, que não mudam a régua: componentes distintos por UI, uso de imagem quando o dado tem, `items_shown` e tokens da UI, comparados ao 642 nas mesmas 3 seeds.
+- Suíte geral com 3 seeds.
+
+**Regra de aceite.** O DPO substitui o 642 só se, na média das 3 seeds:
+- o UI Score da sonda, a UI válida do 1º turno e a decisão UI × texto × tool forem ≥ aos do 642;
+- e nenhuma nota da suíte geral (IFEval, MMLU-Pro, GSM8K, BFCL) ficar abaixo da do 642 por mais que o ruído.
+
+"Mais que o ruído" é uma diferença de médias maior que o maior desvio amostral entre seeds dos dois modelos naquela nota. Se qualquer condição falhar, fica o 642.
