@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # genui SFT, end to end on one GPU: download the pinned model and data, check what Halo will train on, train
-# (genui/train/inkling2-mini-genui-sft.yaml), and fold the last adapter into the release's attention.
+# (genui/train/inkling2-mini-genui-sft.yaml), and fold the last adapter (or checkpoint-$SFT_CHECKPOINT) into the
+# release's attention.
 #
 # Run from a clean checkout mounted at /workspace in public.ecr.aws/whitecircle/halo:hopper-1.3.0 (one H200):
 #   bash genui/train/run_sft.sh                      # the full run (~2.5 h)
@@ -89,8 +90,10 @@ EOF
 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} python scripts/training/sft.py "$OUT/config.yaml" "$@" 2>&1 \
   | tee "$OUT/train.log"
 
-# 7. Fold the last adapter into the release's BF16 attention; every other byte of the release is copied.
-LAST=$(ls -d "$OUT"/run/checkpoint-* | sort -V | tail -1)
+# 7. Fold the adapter into the release's BF16 attention; every other byte of the release is copied. The last
+#    checkpoint, or checkpoint-$SFT_CHECKPOINT when it is set (the one chosen on the validation probe).
+if [ -n "${SFT_CHECKPOINT:-}" ]; then LAST="$OUT/run/checkpoint-$SFT_CHECKPOINT"
+else LAST=$(ls -d "$OUT"/run/checkpoint-* | sort -V | tail -1); fi
 test -f "$LAST/trainer_state.json" || { echo "[run_sft] $LAST is incomplete" >&2; exit 1; }
 rm -rf "$OUT/merged"
 python genui/tools/merge_attn_lora.py merge --base "$OUT/model" --adapter "$LAST" --out "$OUT/merged" \

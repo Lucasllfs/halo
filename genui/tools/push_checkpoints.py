@@ -14,7 +14,8 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
-LOG_FILES = ("train.log", "config.yaml", "label_check.json", "label_check.log")
+LOG_FILES = ("train.log", "config.yaml", "label_check.json", "label_check.log", "dpo_train.log", "dpo_config.yaml",
+             "pair_check.json")
 
 
 def step_of(path: Path) -> int:

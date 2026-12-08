@@ -1,0 +1,41 @@
+# genui DPO round, on top of the SFT checkpoint chosen on the validation probe, folded into the attention (run_dpo.sh
+# writes the paths). A new attention LoRA is trained; with the adapter disabled the model is the SFT one, which is
+# therefore the DPO reference. Pairs: genui/train/dpo (rules in genui/S4_TRAIN.md).
+model_name_or_path: sft_merged  # run_dpo.sh: $GENUI_OUT/merged
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- dpo_v1  # run_dpo.sh: $GENUI_OUT/data/dpo_v1_pairs
+
+beta: 0.1
+loss_type: [sigmoid, sft]
+loss_weights: [1.0, 0.2]
+max_length: 8192
+truncation_mode: keep_end
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0.1
+num_train_epochs: 1.0
+seed: 42
+dataset_num_proc: 8
+
+output_dir: dpo_run  # run_dpo.sh: $GENUI_OUT/dpo_run
+save_strategy: steps
+save_steps: 0.5
+save_only_model: false
+eval_strategy: "no"
+logging_steps: 5
+report_to: none

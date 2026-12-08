@@ -166,6 +166,42 @@ def stage_checkout(commit: str) -> str:
     return sha
 
 
+def unpack_checkout(sha: str) -> str:
+    return f"""mkdir -p /mnt/halo/checkout && cp /genui/checkout.tar /mnt/halo/ && tar -xf /mnt/halo/checkout.tar -C /mnt/halo/checkout
+cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
+"""
+
+
+def fetch_adapters(hubs: list[str], dest: str) -> str:
+    patterns = [p for h in hubs for p in (f"{h}/adapter_*", f"{h}/trainer_state.json")]
+    return f"""python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', \
+allow_patterns={patterns!r}, local_dir='{dest}')" || exit 1
+"""
+
+
+def dpo_script(tag: str, sha: str, extra: list[str], sft_hub: str, dpo_rev: str) -> str:
+    """The SFT checkpoint ``sft_hub`` folded into the release's attention (run_sft.sh's last step), then run_dpo.sh;
+    each DPO checkpoint is pushed to ADAPTER_REPO under ``tag``."""
+    out = "/mnt/halo/genui-sft"
+    push = (f"python genui/tools/push_checkpoints.py --run-dir {out}/dpo_run --repo {ADAPTER_REPO} --prefix {tag} "
+            f"--logs {out} --sync-to /outputs/{tag}")
+    return f"""set -x
+{WORKDIR}
+{unpack_checkout(sha)}export GENUI_OUT={out} && mkdir -p {out}/dpo_run
+python3 -c "from huggingface_hub import snapshot_download as s; s('{MODEL_ID}', revision='{MODEL_REV}', local_dir='{out}/model', max_workers=16)" || exit 1
+{fetch_adapters([sft_hub], "/mnt/halo/adapters")}python genui/tools/merge_attn_lora.py merge --base {out}/model --adapter /mnt/halo/adapters/{sft_hub} --out {out}/merged \
+  --name-map genui/tools/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
+{push} &
+PUSH=$!
+DPO_DATA_REV={dpo_rev} bash genui/train/run_dpo.sh {shlex.join(extra)}
+rc=$?
+kill $PUSH; {push} --once
+echo "{sha}" > /outputs/{tag}/COMMIT
+echo "[genui] run_dpo rc=$rc"
+exit $rc
+"""
+
+
 def sft_script(tag: str, sha: str, extra: list[str], resume_hub: str | None) -> str:
     """``resume_hub`` (``<prefix>/checkpoint-N`` in ADAPTER_REPO) is downloaded into the run directory and resumed
     exactly (adapter, optimizer, scheduler, RNG); the new checkpoints go under the same prefix."""
@@ -181,9 +217,7 @@ mv /mnt/halo/resume/{resume_hub} {out}/run/{ckpt} && ls -la {out}/run/{ckpt}"""
             f"--logs {out} --sync-to /outputs/{tag}")
     return f"""set -x
 {WORKDIR}
-mkdir -p /mnt/halo/checkout && cp /genui/checkout.tar /mnt/halo/ && tar -xf /mnt/halo/checkout.tar -C /mnt/halo/checkout
-cd /mnt/halo/checkout && echo "[genui] checkout of {sha}"
-export GENUI_OUT={out} && mkdir -p {out}/run
+{unpack_checkout(sha)}export GENUI_OUT={out} && mkdir -p {out}/run
 {resume}
 {push} &
 PUSH=$!
@@ -197,25 +231,28 @@ exit $rc
 """
 
 
-def merge_snippet(adapter: str, merged: str, log_dir: str) -> str:
-    """Fold ``adapter`` into the release's attention at ``merged`` and verify every other byte is the release's."""
+def merge_snippet(adapter: str, merged: str, log: str, base: str = MODEL_DIR) -> str:
+    """Fold ``adapter`` into ``base``'s attention at ``merged`` and verify every other byte is ``base``'s."""
     tools = "/mnt/halo/genui/tools"
-    return f"""mkdir -p {log_dir}
-python3 {tools}/merge_attn_lora.py merge --base {MODEL_DIR} --adapter {adapter} --out {merged} \
+    return f"""mkdir -p {Path(log).parent}
+python3 {tools}/merge_attn_lora.py merge --base {base} --adapter {adapter} --out {merged} \
   --name-map {tools}/inkling2_mini_attn_name_map.json --base-revision {MODEL_REV} || exit 1
-python3 {tools}/merge_attn_lora.py verify --base {MODEL_DIR} --adapter {adapter} --merged {merged} \
-  --name-map {tools}/inkling2_mini_attn_name_map.json 2>&1 | tee {log_dir}/merge_verify.log
+python3 {tools}/merge_attn_lora.py verify --base {base} --adapter {adapter} --merged {merged} \
+  --name-map {tools}/inkling2_mini_attn_name_map.json 2>&1 | tee {log}
 """
 
 
-def probe_script(tag: str, label: str, configs: str, adapter_hub: str | None, runs: list[str],
+def probe_script(tag: str, label: str, configs: str, adapter_hubs: list[str], runs: list[str],
                  seeds: list[int]) -> str:
+    """The release, or the release with each of ``adapter_hubs`` folded in turn (SFT, then DPO), served and probed."""
     model_dir, merge = MODEL_DIR, ""
-    if adapter_hub:
-        model_dir = "/mnt/halo/merged/adapter"
-        merge = f"""python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', \
-allow_patterns=['{adapter_hub}/adapter_*', '{adapter_hub}/trainer_state.json'], local_dir='/mnt/halo/adapters')"
-{merge_snippet(f"/mnt/halo/adapters/{adapter_hub}", model_dir, f"/outputs/{tag}")}"""
+    if adapter_hubs:
+        merge = fetch_adapters(adapter_hubs, "/mnt/halo/adapters")
+        for i, hub in enumerate(adapter_hubs):
+            merged = "/mnt/halo/merged/adapter" if i == len(adapter_hubs) - 1 else f"/mnt/halo/merged/stage{i}"
+            log = f"/outputs/{tag}/merge_verify.log" if i == len(adapter_hubs) - 1 else f"/outputs/{tag}/merge_verify_{i}.log"
+            merge += merge_snippet(f"/mnt/halo/adapters/{hub}", merged, log, base=model_dir)
+            model_dir = merged
     run_args = " ".join(f"--run {shlex.quote(r)}" for r in
                         [*(f"../train/probe/run_probe.sh --label {label} --configs {configs} --seed {s}" for s in seeds),
                          *runs])
@@ -302,7 +339,7 @@ VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MO
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe", "dpo"])
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
@@ -319,7 +356,10 @@ def main() -> None:
     ap.add_argument("--resume-hub", default=None,
                     help="sft: resume from <prefix>/checkpoint-N of the adapter repo, e.g. sft1/checkpoint-428")
     ap.add_argument("--sft-arg", action="append", default=[], help="sft: an argument for run_sft.sh, e.g. --max_steps=10")
-    ap.add_argument("--adapter-hub", default=None, help=f"probe: a checkpoint folder of {ADAPTER_REPO}")
+    ap.add_argument("--adapter-hub", action="append", default=[],
+                    help=f"probe: a checkpoint folder of {ADAPTER_REPO}; repeat to fold several in turn (SFT, then DPO)")
+    ap.add_argument("--sft-hub", default="sft1/checkpoint-642", help="dpo: the SFT checkpoint the DPO round starts from")
+    ap.add_argument("--dpo-rev", default=None, help="dpo: the inkling-ui-data commit holding dpo_v1/train.jsonl")
     ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
     ap.add_argument("--configs", default="trigger", help="probe: system prompts for the trigger-mode items")
     ap.add_argument("--flavor", default="h200")
@@ -350,9 +390,17 @@ def main() -> None:
         print(f"[genui] sft from commit {sha}")
         submit(f"genui-{args.tag}", HALO_IMAGE, sft_script(args.tag, sha, args.sft_arg, args.resume_hub), args.flavor, args.timeout,
                args.dry_run)
+    elif args.kind == "dpo":
+        sha = stage_checkout(args.commit)
+        print(f"[genui] dpo from commit {sha}, pairs at {args.dpo_rev}")
+        submit(f"genui-{args.tag}", HALO_IMAGE, dpo_script(args.tag, sha, args.sft_arg, args.sft_hub, args.dpo_rev),
+               args.flavor, args.timeout, args.dry_run)
     elif args.kind == "probe":
         stage_eval()
-        shutil.copytree(GENUI / "train" / "probe", STAGE / "train" / "probe", ignore=shutil.ignore_patterns("__pycache__", "results"))
+        for part in ("probe", "dpo"):
+            shutil.rmtree(STAGE / "train" / part, ignore_errors=True)
+            shutil.copytree(GENUI / "train" / part, STAGE / "train" / part,
+                            ignore=shutil.ignore_patterns("__pycache__", "results", "pairs", ".gitignore"))
         submit(f"genui-{args.tag}", VLLM_IMAGE,
                probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run,
                             [int(s) for s in args.seeds.split(",") if s]), args.flavor,
