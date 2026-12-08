@@ -208,7 +208,8 @@ python3 {tools}/merge_attn_lora.py verify --base {MODEL_DIR} --adapter {adapter}
 """
 
 
-def probe_script(tag: str, label: str, configs: str, adapter_hub: str | None, runs: list[str]) -> str:
+def probe_script(tag: str, label: str, configs: str, adapter_hub: str | None, runs: list[str],
+                 seeds: list[int]) -> str:
     model_dir, merge = MODEL_DIR, ""
     if adapter_hub:
         model_dir = "/mnt/halo/merged/adapter"
@@ -216,7 +217,8 @@ def probe_script(tag: str, label: str, configs: str, adapter_hub: str | None, ru
 allow_patterns=['{adapter_hub}/adapter_*', '{adapter_hub}/trainer_state.json'], local_dir='/mnt/halo/adapters')"
 {merge_snippet(f"/mnt/halo/adapters/{adapter_hub}", model_dir, f"/outputs/{tag}")}"""
     run_args = " ".join(f"--run {shlex.quote(r)}" for r in
-                        [f"../train/probe/run_probe.sh --label {label} --configs {configs}", *runs])
+                        [*(f"../train/probe/run_probe.sh --label {label} --configs {configs} --seed {s}" for s in seeds),
+                         *runs])
     return f"""set -x
 {WORKDIR}
 cp -r /genui /mnt/halo/genui && export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
@@ -304,6 +306,7 @@ def main() -> None:
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
+    ap.add_argument("--seeds", default="0", help="probe: sampling seeds, one probe run each, e.g. 1,2")
     ap.add_argument("--run", action="append", default=[], help='eval: e.g. "run_eval.sh --label base --seed 0"')
     ap.add_argument("--plan", default="train/sampling/s1_pilot.json")
     ap.add_argument("--inputs", default=str(GENUI / "data" / "runs" / "sampling_s1"))
@@ -351,7 +354,8 @@ def main() -> None:
         stage_eval()
         shutil.copytree(GENUI / "train" / "probe", STAGE / "train" / "probe", ignore=shutil.ignore_patterns("__pycache__", "results"))
         submit(f"genui-{args.tag}", VLLM_IMAGE,
-               probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run), args.flavor,
+               probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run,
+                            [int(s) for s in args.seeds.split(",")]), args.flavor,
                args.timeout, args.dry_run)
     elif args.kind == "halo":
         submit(f"genui-{args.tag}", HALO_IMAGE, halo_script(args.tag, args.steps), args.flavor, args.timeout, args.dry_run)
