@@ -422,7 +422,7 @@ def main() -> None:
         for part in ("probe", "dpo"):
             shutil.rmtree(STAGE / "train" / part, ignore_errors=True)
             shutil.copytree(GENUI / "train" / part, STAGE / "train" / part,
-                            ignore=shutil.ignore_patterns("__pycache__", "results", "pairs", ".gitignore"))
+                            ignore=shutil.ignore_patterns("__pycache__", "results", "pairs", "samples", ".gitignore"))
         submit(f"genui-{args.tag}", VLLM_IMAGE,
                probe_script(args.tag, args.label or args.tag, args.configs, args.adapter_hub, args.run,
                             [int(s) for s in args.seeds.split(",") if s]), args.flavor,
