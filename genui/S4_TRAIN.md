@@ -219,3 +219,5 @@ Por família:
 | `weather_forecast` | 4 | 7 | 4 | 0 | 15 |
 | `web_search` | 41 | 38 | 0 | 0 | 79 |
 | **total** | 545 | 480 | 42 | 133 | 1.200 |
+
+**Limite de 6.144 tokens.** As contagens acima são da primeira versão, com limite de 8.192 tokens (1.200 pares, revisão `6b8fe5ab`). Nessa versão, o treino `dpo1` (job `6b1819d7…`, commit `b34881a8`) parou no passo ~105 de 150 por falta de memória. O forward de um par longo tentou alocar 12,19 GiB para os logits de vocabulário cheio, com 132,4 GiB já em uso num H200 de 139,8 GiB (`train/logs/dpo1.log`). Só o `checkpoint-75` foi salvo; ele não é usado. A correção foi baixar o `max_length` do DPO para 6.144 e descartar os pares acima disso, a mesma regra de comprimento com o novo limite. Caem 19 pares a mais, e o corte de 40% em (b) tira outros 10. Ficam 1.176: (a) 542, (b) 470, (c) 42, (d) 122 (`train/dpo/pairs/train_stats.json`; revisão `d7cd8cbe09a5ec33c602764c6fba14c6416ab618` do dataset). Os 1.176 estão entre os 1.200 que passaram pela checagem no Halo, com a mesma renderização. Treino `dpo2`: commit `fa8d507a`, do zero, 1 época.
