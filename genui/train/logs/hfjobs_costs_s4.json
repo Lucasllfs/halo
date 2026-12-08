@@ -79,17 +79,97 @@
    "finished": "2026-12-07 19:24:27.949000+00:00",
    "hours": 0.3582,
    "usd_list": 0.985
+  },
+  {
+   "id": "6b172d08ee3e16bc21b18d34",
+   "name": "genui-sft1_resume428",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-07 22:02:55.308000+00:00",
+   "finished": "2026-12-07 23:10:12.790000+00:00",
+   "hours": 1.1215,
+   "usd_list": 5.6076
+  },
+  {
+   "id": "6b173355d4e4160c761d3df1",
+   "name": "genui-probe_sft1_535",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-07 22:29:47.913000+00:00",
+   "finished": "2026-12-07 22:51:42.287000+00:00",
+   "hours": 0.3651,
+   "usd_list": 1.004
+  },
+  {
+   "id": "6b1756ddd4e4160c761eaa42",
+   "name": "genui-probe_sft1_642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 01:01:23.920000+00:00",
+   "finished": "2026-12-08 01:22:03.865000+00:00",
+   "hours": 0.3444,
+   "usd_list": 0.9472
+  },
+  {
+   "id": "6b1756e0d4e4160c761eaa71",
+   "name": "genui-probe_sft1_712",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 01:01:25.628000+00:00",
+   "finished": "2026-12-08 01:22:08.660000+00:00",
+   "hours": 0.3453,
+   "usd_list": 0.9495
+  },
+  {
+   "id": "6b175c43d4e4160c761ed745",
+   "name": "genui-probe_sft1_535_s12",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 01:24:26.107000+00:00",
+   "finished": "2026-12-08 01:49:41.035000+00:00",
+   "hours": 0.4208,
+   "usd_list": 1.1572
+  },
+  {
+   "id": "6b175c48ee3e16bc21b356e1",
+   "name": "genui-probe_sft1_642_s12",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 01:24:30.717000+00:00",
+   "finished": "2026-12-08 01:49:45.915000+00:00",
+   "hours": 0.4209,
+   "usd_list": 1.1574
+  },
+  {
+   "id": "6b175c50ee3e16bc21b3572e",
+   "name": "genui-probe_sft1_712_s12",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 01:24:38.757000+00:00",
+   "finished": "2026-12-08 01:49:30.022000+00:00",
+   "hours": 0.4142,
+   "usd_list": 1.1392
+  },
+  {
+   "id": "6b1762c8ee3e16bc21b39553",
+   "name": "genui-general_sft1_642",
+   "flavor": "rtx-pro-6000",
+   "status": "RUNNING",
+   "started": "2026-12-08 01:52:14.340000+00:00",
+   "finished": "2026-12-08 01:52:21.508678+00:00",
+   "hours": 0.002,
+   "usd_list": 0.0055
   }
  ],
  "by_flavor": {
   "rtx-pro-6000": {
-   "hours": 1.9726,
-   "usd_list": 5.4247
+   "hours": 4.2853,
+   "usd_list": 11.7847
   },
   "h200": {
-   "hours": 2.3503,
-   "usd_list": 11.7515
+   "hours": 3.4718,
+   "usd_list": 17.3591
   }
  },
- "total_usd_list": 17.1762
+ "total_usd_list": 29.1438
 }
