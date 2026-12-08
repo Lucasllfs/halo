@@ -171,3 +171,51 @@ A escolhida é a resposta do base; a rejeitada, a do 642.
 - e nenhuma nota da suíte geral (IFEval, MMLU-Pro, GSM8K, BFCL) ficar abaixo da do 642 por mais que o ruído.
 
 "Mais que o ruído" é uma diferença de médias maior que o maior desvio amostral entre seeds dos dois modelos naquela nota. Se qualquer condição falhar, fica o 642.
+
+### Pares (`dpo_v1`, 08/dez)
+
+Amostras em `train/dpo/samples/` (fora do git; respostas no bucket `genui-runs`, jobs `dpo_pool642`, `dpo_replay642`, `dpo_poolbase`, `dpo_rare642` e `dpo_rareteacher`, seed 20261208). Pares em `Lucasllfs/inkling-ui-data`, pasta `dpo_v1/`, revisão `6b8fe5ab3d305490860db2f633bd4b5caf2a5b58`, com o código que os gera (`dpo_v1/code/`). Contagens em `train/dpo/pairs/specs_stats.json` (antes da renderização) e `train/dpo/pairs/train_stats.json` (depois).
+
+- **Pool do 642:** o corte disparou às 14:39 UTC (`train/logs/dpo_pool642.log`). Chegaram ao bucket 4.202 dos 8.651 cenários com gatilho, sem erro: 4.142 com `stop`, 56 com chamada de tool e 4 cortados em `max_tokens`.
+- **(a) correção:** 355 UIs inválidas, 143 textos quando o alvo era UI e 51 UIs quando o alvo era texto. As 56 saídas com chamada de tool ficaram fora. O 642 falha em 549 de 4.202 cenários de treino (13.1%).
+- **(b) riqueza:** 765 candidatos passaram no critério; 307 foram descartados porque o alvo tinha `ui_score` menor. O limite de 40%, reaplicado depois dos descartes por comprimento, deixou 480.
+- **(c) componentes raros:** dos 831 cenários, o professor foi reprovado no filtro em 233 e não usou o componente pedido em 499; em 36 não houve diferença para o 642. Sobraram 54 pares. Outros 12 caíram porque o raciocínio do professor cita o prompt, e ficam 42.
+- **(d) âncora:** 172 pares: 39 com o 642 cortado e 133 com o 642 pelo menos 1,5× mais longo. Os 39 cortados passam de 8.192 tokens com o prompt e caem pela regra de comprimento; ficam 133.
+- **Total:** 1.200 pares, abaixo do teto de 1.600. Prompt + resposta mais longa: mediana de 2.403 tokens, máximo de 8.179, soma de 3.094.211.
+- **Checagem no Halo:** `tools/check_pairs.py` rodou nos 1.200 pares (job `dpo_v1_pairs_check`, imagem `hopper-1.3.0`, CPU). O texto que o pipeline de preferência do Halo renderiza é igual ao nosso e os ids são idênticos em todos (`train/logs/dpo_v1_pairs_check.log`). O DPO do Halo aplica o chat template a todo par, então os pares vão como conversa, no formato das linhas do SFT.
+
+Por família:
+
+| família | (a) | (b) | (c) | (d) | total |
+|---|---|---|---|---|---|
+| `calendar_agenda` | 20 | 17 | 0 | 0 | 37 |
+| `comparison` | 22 | 15 | 0 | 0 | 37 |
+| `concept_explainer` | 43 | 9 | 0 | 0 | 52 |
+| `currency_crypto` | 14 | 22 | 0 | 0 | 36 |
+| `database_query` | 8 | 9 | 1 | 0 | 18 |
+| `expense_tracker` | 17 | 5 | 2 | 0 | 24 |
+| `fitness_health` | 9 | 7 | 1 | 0 | 17 |
+| `flight_search` | 13 | 22 | 0 | 0 | 35 |
+| `hotel_search` | 30 | 53 | 0 | 0 | 83 |
+| `how_to_guide` | 65 | 12 | 3 | 0 | 80 |
+| `inbox_messages` | 16 | 35 | 0 | 0 | 51 |
+| `info_collection_form` | 34 | 11 | 11 | 0 | 56 |
+| `local_places` | 17 | 33 | 0 | 0 | 50 |
+| `news_feed` | 18 | 36 | 0 | 0 | 54 |
+| `planning_calculator` | 30 | 22 | 2 | 0 | 54 |
+| `product_search` | 24 | 44 | 0 | 0 | 68 |
+| `project_tasks` | 13 | 29 | 0 | 0 | 42 |
+| `replay_everyday-conversations` | 0 | 0 | 0 | 1 | 1 |
+| `replay_numina-cot-100k` | 0 | 0 | 0 | 15 | 15 |
+| `replay_self-oss-instruct` | 0 | 0 | 0 | 38 | 38 |
+| `replay_smol-magpie-ultra` | 0 | 0 | 0 | 61 | 61 |
+| `replay_systemchats-30k` | 0 | 0 | 0 | 12 | 12 |
+| `replay_toolcall` | 0 | 0 | 0 | 6 | 6 |
+| `stock_market` | 14 | 15 | 3 | 0 | 32 |
+| `text_only` | 33 | 0 | 0 | 0 | 33 |
+| `text_summary` | 22 | 11 | 0 | 0 | 33 |
+| `travel_itinerary` | 21 | 26 | 6 | 0 | 53 |
+| `user_data_viz` | 17 | 2 | 9 | 0 | 28 |
+| `weather_forecast` | 4 | 7 | 4 | 0 | 15 |
+| `web_search` | 41 | 38 | 0 | 0 | 79 |
+| **total** | 545 | 480 | 42 | 133 | 1.200 |

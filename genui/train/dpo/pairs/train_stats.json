@@ -1,0 +1,70 @@
+{
+ "pairs": 1200,
+ "by_rule": {
+  "a": 545,
+  "b": 480,
+  "c": 42,
+  "d": 133
+ },
+ "dropped": {
+  "a_over_max_length": 4,
+  "c_chosen_cites_prompt": 12,
+  "d_over_max_length": 39,
+  "b_over_share_after_drops": 36
+ },
+ "by_family": {
+  "calendar_agenda": 37,
+  "comparison": 37,
+  "concept_explainer": 52,
+  "currency_crypto": 36,
+  "database_query": 18,
+  "expense_tracker": 24,
+  "fitness_health": 17,
+  "flight_search": 35,
+  "hotel_search": 83,
+  "how_to_guide": 80,
+  "inbox_messages": 51,
+  "info_collection_form": 56,
+  "local_places": 50,
+  "news_feed": 54,
+  "planning_calculator": 54,
+  "product_search": 68,
+  "project_tasks": 42,
+  "replay_everyday-conversations": 1,
+  "replay_numina-cot-100k": 15,
+  "replay_self-oss-instruct": 38,
+  "replay_smol-magpie-ultra": 61,
+  "replay_systemchats-30k": 12,
+  "replay_toolcall": 6,
+  "stock_market": 32,
+  "text_only": 33,
+  "text_summary": 33,
+  "travel_itinerary": 53,
+  "user_data_viz": 28,
+  "weather_forecast": 15,
+  "web_search": 79
+ },
+ "by_rule_why": {
+  "a:invalid_ui": 355,
+  "a:text_for_ui": 139,
+  "a:ui_for_text": 51,
+  "b:components": 207,
+  "b:image": 84,
+  "b:image+components": 51,
+  "b:image+items": 5,
+  "b:image+items+components": 4,
+  "b:items": 97,
+  "b:items+components": 32,
+  "c:components": 3,
+  "c:components+no_component": 3,
+  "c:invalid_ui": 17,
+  "c:no_component": 15,
+  "c:wrong_decision": 4,
+  "d:longer": 133
+ },
+ "tokens_prompt_plus_longer": {
+  "median": 2403,
+  "max": 8179,
+  "sum": 3094211
+ }
+}
