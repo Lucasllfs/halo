@@ -154,22 +154,22 @@
    "id": "6b1762c8ee3e16bc21b39553",
    "name": "genui-general_sft1_642",
    "flavor": "rtx-pro-6000",
-   "status": "RUNNING",
+   "status": "COMPLETED",
    "started": "2026-12-08 01:52:14.340000+00:00",
-   "finished": "2026-12-08 01:52:21.508678+00:00",
-   "hours": 0.002,
-   "usd_list": 0.0055
+   "finished": "2026-12-08 02:17:00.796000+00:00",
+   "hours": 0.4129,
+   "usd_list": 1.1355
   }
  ],
  "by_flavor": {
   "rtx-pro-6000": {
-   "hours": 4.2853,
-   "usd_list": 11.7847
+   "hours": 4.6962,
+   "usd_list": 12.9147
   },
   "h200": {
    "hours": 3.4718,
    "usd_list": 17.3591
   }
  },
- "total_usd_list": 29.1438
+ "total_usd_list": 30.2738
 }

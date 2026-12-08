@@ -50,3 +50,60 @@ Análise dos erros (321 e 428):
 - Os erros de biblioteca caíram de 97 UIs inválidas no 107 para 22 no 321 e 26 no 428. O que sobra é assinatura: argumentos a mais em `ListItem`, `StepsItem` e `SnippetCardItem`; tipos trocados em `IconText` (`bold`/`subtitle`), `ContextCardItem`, `AreaChart` (rótulos numéricos) e `HorizontalBarChart`; e `TableRow`, que não existe.
 - A decisão por texto melhora devagar (20 → 26 de 33), e ainda saem UIs para perguntas curtas ("is postgres better than mysql", uma piada). Um dos "erros" é um clique que pede uma tabela, onde a UI é defensável: o rótulo da sonda vem do alvo do treino.
 - Respostas sem fim no raciocínio (3 no 321 e 1 no 428, de 210): laços de repetição em esforço low.
+
+### Retomada do 428 até o fim da época (ok do Lucas em 07/dez)
+
+Job `sft1_resume428` (`6b172d08`), commit `eb6ef279`. Em relação a `a7568ac1`, ele só muda `tools/hfjobs.py` e `tools/push_checkpoints.py`: a receita, `halo/` e `scripts/` são idênticos (`git diff a7568ac1 eb6ef279`). O job baixa `sft1/checkpoint-428` do repo privado e roda `run_sft.sh --resume_from_checkpoint=<checkpoint-428>`. Log: `train/logs/sft1_resume428.log`, com cópia de dentro do job em `train/logs/sft1_resume428_train.log`.
+
+- O Trainer pulou 1.712 lotes (428 passos × GA 4) e restaurou adapter, otimizador, scheduler e RNG.
+- Nos 22 registros que os dois runs compartilham (passos 430 a 535), a norma do gradiente é idêntica em todos. A perda é idêntica em 21; a exceção é o primeiro registro, porque a média do log cobre os passos 426–430 no treino 1 e só 429–430 na retomada. A perda de validação no passo 535 é a mesma nos dois (0,2364). A retomada é exata. As curvas estão em `train/logs/sft1_curves.json` (`resume_from_428`).
+- Perda de validação: 0,2364 (535), 0,2353 (642), 0,2351 (712). `train_runtime` da retomada: 3.905 s. A perda de treino média dos passos 429–712 foi 0,2493.
+
+| | 535 | 642 | 712 |
+|---|---|---|---|
+| UI Score da sonda (seed 0) | 0,775 | 0,805 | 0,774 |
+| UI válida, 1º turno (seed 0) | 124/150 | 125/150 | 123/150 |
+| Decisão (seed 0) | 192/210 | 196/210 | 189/210 |
+
+### Escolha do checkpoint: 642
+
+Os três últimos checkpoints passaram pela sonda com mais 2 seeds de amostragem (1 e 2). Média ± desvio amostral das 3 seeds em `train/probe/results/sft1_seeds.md` (`train/probe/seeds.py`). O base tem 1 seed na sonda.
+
+| | base, gatilho | base, oficial | 535 | 642 | 712 |
+|---|---|---|---|---|---|
+| UI Score da sonda | 0,187 | 0,796 | 0,780 ± 0,005 | **0,793 ± 0,013** | 0,784 ± 0,013 |
+| UI Score, UI de 1º turno | 0,000 | 0,756 | 0,772 ± 0,003 | 0,777 ± 0,014 | 0,776 ± 0,014 |
+| UI válida, 1º turno (de 150) | 0 | 121 | 123,0 ± 1,0 | 124,0 ± 1,0 | 124,7 ± 2,9 |
+| Decisão UI × texto × tool (de 210) | 87 | 185 | 192,0 ± 1,0 | 194,7 ± 1,5 | 192,3 ± 3,1 |
+| Pedido de texto em texto (de 33) | 30 | 32 | 27,7 ± 0,6 | 29,0 ± 1,0 | 27,3 ± 0,6 |
+| Cortadas em `max_tokens` (de 210) | 0 | 0 | 2,0 ± 1,7 | 0,0 ± 0,0 | 0,7 ± 1,2 |
+| Sem gatilho: raciocina (de 30) | 30 | 30 | 30,0 | 30,0 | 30,0 |
+| Sem gatilho: tool quando deve (de 10) | 10 | 10 | 9,7 ± 0,6 | 9,3 ± 0,6 | 9,7 ± 0,6 |
+| Sem gatilho: tool quando não deve / OpenUI | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+O 642 tem o maior UI Score e a melhor decisão, sem resposta cortada. No chat sem gatilho, faltou a tool em 2 de 30 casos nas 3 seeds:
+- `expense_tracker` ("groceries spend by month since june"): o modelo pediu o período antes de chamar a tool. O 712 fez o mesmo nesse item.
+- `inbox_messages`, seed 2: um laço no raciocínio que lista nomes de tools até 8.192 tokens.
+
+A diferença para o 535 e o 712 é de 1 item em 30 e fica dentro do ruído de uma amostra, então a regra fixada escolhe o 642.
+
+### Suíte geral no 642 (sem gatilho, 1 seed)
+
+Resultados em `eval/results/sft1-642/general_seed0/summary.json` (job `general_sft1_642`, merge verificado em `eval/results/sft1-642/merge_verify.log`). O base vem de `eval/results/base/general_seed{0,1,2}/summary.json`.
+
+| | base, seeds 0/1/2 | base, média ± dp | 642, seed 0 | diferença |
+|---|---|---|---|---|
+| IFEval prompt strict | 0,9187 / 0,9020 / 0,9094 | 0,9100 ± 0,0084 | 0,9057 | −0,0043 |
+| MMLU-Pro (500) | 0,834 / 0,822 / 0,826 | 0,8273 ± 0,0061 | 0,814 | −0,0133 |
+| GSM8K (500) | 0,974 / 0,968 / 0,968 | 0,9700 ± 0,0035 | 0,974 | +0,0040 |
+| BFCL (300) | 0,8600 / 0,8567 / 0,8433 | 0,8533 ± 0,0088 | 0,8333 | −0,0200 |
+
+- **MMLU-Pro:** 16 de 500 respostas batem no limite de 4.096 tokens, e as 16 estão erradas. No base foram 12, 8 e 11 (`finish_length` 0,024, 0,016 e 0,022). Os cortes não são laços de repetição (nenhum repete trecho no fim): são raciocínios longos em itens de engenharia e física. A resposta média passou de 675 para 760 tokens. Os cortes a mais (5 a 8 itens) explicam a maior parte da queda (6,7 itens).
+- **BFCL:** a queda se concentra em `parallel_multiple`, que caiu de 0,84 nas 3 seeds do base para 0,78 (3 itens de 50). `multiple` foi de 0,90 para 0,88. `simple` (0,87), `parallel` (0,78) e `irrelevance` (0,82) ficam dentro da faixa do base.
+- As duas quedas são de 1 seed só e passam do desvio do base: MMLU-Pro em 2,2 dp e BFCL em 2,3 dp. Os dois resultados também ficam abaixo da pior seed do base.
+
+## Gate G2 (08/dez)
+
+1. **UI Score da sonda, nosso só com o gatilho × base com o prompt oficial:** 0,793 ± 0,013 (3 seeds) × 0,796 (1 seed). Não chega a ser ≥ e fica dentro do ruído. Nos itens de UI de 1º turno o nosso fica acima (0,777 × 0,756). O que puxa a média para baixo é responder em texto quando o pedido é de texto (29,0 × 32 de 33).
+2. **UI válida e decisão:** 124,0 × 121 de 150 UIs válidas e 194,7 × 185 de 210 decisões certas. O nosso fica à frente nas duas.
+3. **Suíte geral:** há duas quedas maiores que o desvio entre seeds do base, MMLU-Pro (−0,013) e BFCL (−0,020), ambas com 1 seed.

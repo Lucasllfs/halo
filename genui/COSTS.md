@@ -165,5 +165,13 @@ HF Jobs (cap US$ 40 for steps 1–5), from `tools/hfjobs_costs.py --since 2026-1
 | `genui-probe_sft1_214` (`6b16f780`) | rtx-pro-6000 | probe, checkpoint 214 | 0.3517 | 0.9672 |
 | `genui-probe_sft1_321` (`6b16fd4c`) | rtx-pro-6000 | probe, checkpoint 321 | 0.3559 | 0.9786 |
 | `genui-probe_sft1_428` (`6b1702dd`) | rtx-pro-6000 | probe, checkpoint 428 | 0.3582 | 0.9850 |
+| `genui-sft1_resume428` (`6b172d08`) | h200 | train 1 resumed exactly from checkpoint 428 to step 712 | 1.1215 | 5.6076 |
+| `genui-probe_sft1_535` (`6b173355`) | rtx-pro-6000 | probe, checkpoint 535 | 0.3651 | 1.0040 |
+| `genui-probe_sft1_642` (`6b1756dd`) | rtx-pro-6000 | probe, checkpoint 642 | 0.3444 | 0.9472 |
+| `genui-probe_sft1_712` (`6b1756e0`) | rtx-pro-6000 | probe, checkpoint 712 | 0.3453 | 0.9495 |
+| `genui-probe_sft1_535_s12` (`6b175c43`) | rtx-pro-6000 | probe seeds 1 and 2, checkpoint 535 | 0.4208 | 1.1572 |
+| `genui-probe_sft1_642_s12` (`6b175c48`) | rtx-pro-6000 | probe seeds 1 and 2, checkpoint 642 | 0.4209 | 1.1574 |
+| `genui-probe_sft1_712_s12` (`6b175c50`) | rtx-pro-6000 | probe seeds 1 and 2, checkpoint 712 | 0.4142 | 1.1392 |
+| `genui-general_sft1_642` (`6b1762c8`) | rtx-pro-6000 | general suite, checkpoint 642, seed 0 | 0.4129 | 1.1355 |
 
-S4 so far: US$ 17.1762 at list price (rtx-pro-6000 1.9726 h, h200 2.3503 h).
+S4 steps 1–5: US$ 30.2738 at list price (rtx-pro-6000 4.6962 h, h200 3.4718 h).
