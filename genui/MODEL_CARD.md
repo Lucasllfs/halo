@@ -7,9 +7,12 @@ datasets:
 language: [en, pt]
 tags: [openui, generative-ui, tool-use, lora]
 ---
-# Inkling 2 Mini, OpenUI from a one-line trigger
+# Inkling 2 Mini: generative UI for local models
 
-Built for the White Circle Halo Competition (track `ft-inkling`). With the system prompt below, the model answers chat
+**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/inkling-ui
+
+An open model you can host yourself that answers with interfaces (cards, charts, tables, forms) instead of a column of
+text, from an 18-token system prompt. Built for the White Circle Halo Competition (track `ft-inkling`). With the system prompt below, the model answers chat
 requests with [OpenUI Lang](https://github.com/thesysdev/openui) interfaces when an interface helps, instead of
 needing the full OpenUI system prompt (about 17,000 tokens per request on the eval items).
 
@@ -65,8 +68,8 @@ Paths in the submission repository: `genui/eval/results/final/`, `genui/eval/res
 
 ## Limitations
 
-- On the generator items the model does not beat the base model with the official prompt overall, and it is well below
-  it on request families held out of training (worst: quizzes and flashcards, 0.141 against 0.782).
+- On the generator items the model is on par with the base model carrying the official prompt overall (0.7481 against
+  0.7549), and below it on request families held out of training (worst: quizzes and flashcards, 0.141 against 0.782).
 - Of the UIs it writes on generator items, 82% pass the OpenUI parser, against 96% for the base with the full prompt.
 - IFEval, MMLU-Pro and BFCL, averaged over 3 seeds, are lower than the base model; answers are somewhat longer.
 - A DPO round on top of this checkpoint did not improve it and is not part of these weights.

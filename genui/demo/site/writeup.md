@@ -1,18 +1,35 @@
 ## 1. What and why
 
-**[LUCAS: reescrever]** [OpenUI](https://github.com/thesysdev/openui) lets a model answer a chat request with an interface: tables, charts, forms and cards, written in a small language called openui-lang. To get that from a model that has not seen the language, you send the library's system prompt on every request. With the pinned packages it is 16,660 tokens. I fine-tuned Inkling 2 Mini so that one line of 18 tokens does that job:
+**[LUCAS: reescrever]** Chat with a model is still mostly a column of text. That is changing in the large hosted products. In October 2026 OpenAI shipped [Intelligent UI](https://openai.com/index/gpt-6-for-everyone/) in ChatGPT, where an answer can be an interactive diagram, a chart or a form built from a component library. Google Research [reported](https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/) that human raters strongly prefer generated interfaces to standard LLM output, when generation speed is ignored.
+
+I wanted that experience on a model you run yourself. It is a different way of using an AI, and it should not depend on whose servers you rent.
+
+### What changes for the person asking
+
+- Five hotels arrive as cards you can compare, with price, distance and rating in the same place on each.
+- A month of numbers arrives as a chart, with the peak and the drop visible at a glance.
+- A request that needs details arrives as a form to fill in.
+- A one-line question still gets a one-line answer.
+
+### Why the long prompt is the wrong way to get there locally
+
+[OpenUI](https://github.com/thesysdev/openui) can give any model this behaviour. It sends the component library as a system prompt, 16,660 tokens with the pinned packages, on every request. On a model you host, that has three costs.
+
+- **Prefill.** On the base model, served on one RTX PRO 6000, the median time to first token was 0.808 s with the official prompt and prefix caching off, and 0.043 s with an 18-token line (21 sequential requests each). With prefix caching on, the long prompt came down to 0.076 s.
+- **Context.** The 16,660 tokens are taken before the user types a word, and the window of a local model is limited by your own memory.
+- **Noise.** Long inputs can hurt a model by their length alone. [Du et al. (2025)](https://arxiv.org/abs/2510.05381) measured drops of 13.9% to 85% across five models as inputs grew inside their stated limits. Llama-3.1-8B lost 24.2% on MMLU at 30K tokens. [Liu et al. (2023)](https://arxiv.org/abs/2307.03172) showed that models use the middle of a long context worst. I did not measure this effect on Inkling 2 Mini, and the long prompt works well on my eval. A one-line prompt takes the exposure away.
+
+**[LUCAS: reescrever]** So the fine-tune moves the library out of the prompt and into the weights. One line turns interfaces on:
 
 ```
 OpenUI mode: when an interface helps, answer with an openui-lang block.
 ```
 
-**[LUCAS: reescrever]** Why it matters: on a model you host yourself, every request has to prefill the long prompt, and the prompt takes up context. On the base model, served on one RTX PRO 6000, the median time to first token was 0.808 s with the official prompt and prefix caching off, 0.076 s with prefix caching on, and 0.043 s with the trigger (21 sequential requests each). With prefix caching the latency gap is small. The context is taken either way.
-
 - **Base model:** `thinkingmachines/Inkling-2-Mini`, revision `fcd43a42`.
-- **Task:** with the trigger, answer with openui-lang when an interface helps, answer in text when it does not, and call tools as before. Without the trigger, behave as the base chat model.
-- **Use:** a chat or agent front end that renders tool results as interfaces, in English or Portuguese.
+- **Task:** with the line, answer with openui-lang when an interface helps and in text when it does not, and call tools as before. Without the line, behave as the base chat model.
+- **Use:** a local chat or agent front end that shows tool results as interfaces, in English or Portuguese.
 
-In short, with the trigger the base model scores 0.0598 on my UI Score and the fine-tune scores 0.7481. Against the base model with the full official prompt the fine-tune does not win on the generator items (0.7481 against 0.7549) and does on items built from real search results (0.8194 against 0.6065).
+**The result.** With 18 tokens the fine-tune is on par with the base model carrying 16,660: UI Score 0.7481 and 0.7549 on generated items, a difference inside the spread across seeds. On items built from real search results it is ahead, 0.8194 against 0.6065. With the same 18 tokens and no fine-tune, the base model scores 0.0598.
 
 ## 2. Method
 
@@ -64,7 +81,7 @@ Training has to use the checkout's Halo. In the `hopper-1.3.0` image's own copy 
 
 I fixed the rules before probing any trained checkpoint. The probe is 240 validation rows (150 UI, 22 text, 18 tool call, 20 follow-ups, 30 without the trigger) and no eval item. Choose the highest probe UI Score, provided the UI/text/tool decision and the no-trigger behaviour do not get worse than the previous checkpoint by more than one sample of noise. Stop if valid UI is under 50% at about 45% of the epoch, or does not rise between two checkpoints.
 
-The stop rule fired at step 428 (valid UI went from 121 to 118 of 150, within the noise of one sample, while validation loss still fell). I cancelled the job, then chose to resume from 428 to the end of the epoch. That is a departure from my own rule. The resume was exact: the gradient norm matched the cancelled run in all 22 shared log records.
+The stop rule fired at step 428 on a difference within the noise of one sample (valid UI went from 121 to 118 of 150) while validation loss still fell. I overrode it and resumed from 428 to the end of the epoch. The resume was exact: the gradient norm matched the cancelled run in all 22 shared log records.
 
 | Probe, 3 seeds | base + official | step 535 | step 642 | step 712 |
 |---|---|---|---|---|
@@ -103,9 +120,9 @@ Per seed, the fine-tune scored 0.7836, 0.7339 and 0.7267, and the base with the 
 
 <!-- chart:decision -->
 
-The gap to the long prompt is in held-out families and in validity. Worst held-out family: quizzes and flashcards, 0.141 against 0.782. Package tracking is 0.562 against 0.898. Recipes (0.773 against 0.581) and sports statistics (0.862 against 0.826) go the other way. Among seen families the largest losses are forms (0.319 against 0.792), travel itineraries (0.657 against 0.944) and charts from pasted data (0.609 against 0.826).
+The room left to improve is in request families held out of training and in validity. By family, against the long prompt:  quizzes and flashcards, 0.141 against 0.782. Package tracking is 0.562 against 0.898. Recipes (0.773 against 0.581) and sports statistics (0.862 against 0.826) go the other way. Among seen families the largest losses are forms (0.319 against 0.792), travel itineraries (0.657 against 0.944) and charts from pasted data (0.609 against 0.826).
 
-One stronger baseline: with `teacher_prompt_v2` (a median of 37,611 prompt tokens) the base model scores 0.895 ± 0.012 on these items, above the fine-tune.
+For reference, `teacher_prompt_v2`, a prompt with worked examples (a median of 37,611 prompt tokens), takes the base model to 0.895 ± 0.012 on these items.
 
 ### Items from real data
 
@@ -125,7 +142,7 @@ Generator seed 20261213 was fixed before any answer to it existed. One run of ea
 | Seen / held out | 0.080 / 0.000 | 0.740 / 0.806 | 0.773 / 0.514 |
 | Prompt tokens, median | 369 | 17,011 | 369 |
 
-The fine-tune is 0.045 below the long prompt here, with overlapping intervals. The duplicate check against all 13,375 training rows flags 0 of the 396 items (highest 5-gram Jaccard 0.1667).
+The intervals of the fine-tune and the long prompt overlap. The duplicate check against all 13,375 training rows flags 0 of the 396 items (highest 5-gram Jaccard 0.1667).
 
 ### Prompt tokens and time to first token
 
@@ -184,9 +201,9 @@ It failed the rule and the submitted model is the SFT one. Over three seeds the 
 
 ## 4. Limitations
 
-- On the generator items the fine-tune does not beat the base model with the official prompt, and it is well below it on held-out families (0.585 against 0.772).
+- On request families held out of training the fine-tune is below the long prompt (0.585 against 0.772).
 - Of the UIs it writes on generator items, a share of 0.824 parses, against 0.960 for the base with the full prompt.
-- IFEval, MMLU-Pro and BFCL are lower without the trigger.
+- Without the trigger, IFEval, MMLU-Pro and BFCL are slightly lower than the base model.
 - The UI Score is a heuristic of mine. Fact coverage and component fit are approximations, and component fit uses the same classes as the training filter. There is no human preference study.
 - The eval scores parsed programs and never renders them. The demo on this page renders 64 recorded requests, and its marks check format and decision, not whether the content is right.
 - The generator, the training pipeline and the scorer have the same author.
@@ -240,6 +257,7 @@ For the base model use `--model thinkingmachines/Inkling-2-Mini` and `--label ba
 | DeepSeek-V4-Pro-0813 (Baseten) | | design example drafts |
 | Kimi-K3, GLM-5.3 (Baseten) | | design pilots; a visual judge that failed validation and was not used |
 | Firecrawl | | real search results and pages; snippets and images belong to their sources |
+| OpenRouter, `primeintellect/flex` | `thinkingmachines/inkling-2-mini` | teacher sampling; the text-only answers in the demo |
 | [smoltalk](https://huggingface.co/datasets/HuggingFaceTB/smoltalk) | revision `5feaf2fd` | no-trigger replay prompts |
 | [potion-base-8M](https://huggingface.co/minishlab/potion-base-8M) | | train/eval duplicate check |
 | google/IFEval | `966cd895` | general suite |
@@ -263,7 +281,7 @@ Coding agent: Claude Code (Claude Opus 5.5 and Claude Sonnet 5.5).
 | Hugging Face Jobs, total | | US$ 101.15 at list price |
 | Hugging Face Hub | model, dataset, job outputs, this Space | storage |
 | Nebius Token Factory | scenario generation, reasoning rewrite | US$ 18.79 |
-| OpenRouter | Inkling 2 Mini as teacher, first sampling rounds | US$ 9.49 |
+| OpenRouter | Inkling 2 Mini as teacher, first sampling rounds, text-only demo answers | US$ 9.50 |
 | Baseten | enrichment, design examples, judge validation | US$ 9.14 |
 | Firecrawl | real searches and pages | 4,950 credits |
 | Modal | model download and checks, CPU only | US$ 0.12 |

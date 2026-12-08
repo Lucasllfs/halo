@@ -18,6 +18,11 @@ vLLM (RTX PRO 6000, prefix caching on), temperature 0.8, top_p 0.95, reasoning e
 
 A follow-up is answered after each model's own first answer, and its UI is validated as a patch of that program.
 
+## Text-only answers
+
+`text_only.json` (`record_text.py`): the base model with no system prompt on the same 64 requests, one sample each,
+through OpenRouter (`primeintellect/flex`, no fallbacks) with the recording's sampling. No timings are kept.
+
 ## Site (writeup and demo)
 
 `site/` is a static Vite + React app with the pinned OpenUI packages. It renders `examples.json` as recorded; the

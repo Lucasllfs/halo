@@ -7,7 +7,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini
-- Best-use tracks: none
+- Best-use tracks: nebius, baseten, openrouter, firecrawl
+- Writeup and demo: https://huggingface.co/spaces/Lucasllfs/inkling-ui
 - Team lead: @Lucasllfs
 - Branch of the public fork that holds the final code: ft-inkling-genui
 

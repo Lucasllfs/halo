@@ -6,43 +6,37 @@ Caminhos relativos a `genui/`. Sem GPU e sem API paga. Nada foi tornado público
 
 **https://huggingface.co/spaces/Lucasllfs/inkling-ui** (estático, privado; abre com o login do Lucas).
 
-Conferido em 08/dez no commit `db1dbf9e` do Space: sem token, a página e a API respondem 401.
+## Versão 2 (08/dez, depois da revisão do Lucas)
 
-## O que foi feito
+Mudança de enquadramento, a pedido do Lucas: **Generative UI para modelos locais**.
 
-- `demo/site/`: Vite + React sem backend, `@openuidev/react-lang` 1.2.1 e `react-ui` 0.20.3 (as versões do treino e do eval). Preto, branco e cinza; as UIs dos modelos são mostradas em escala de cinza. Build: 5 arquivos, 4,2 MB.
-- Demo lado a lado com os 64 exemplos de `demo/examples.json`, código, raciocínio, tokens, TTFT e latência. Follow-ups são renderizados como patch do primeiro programa.
-- Writeup em inglês, `demo/site/writeup.md`, nas 8 seções pedidas. Gráficos em `demo/site/src/results.js`.
-- `demo/x_post.txt`: rascunho do post.
-- `COSTS.md`: nova seção com os totais por plataforma, que são os números da tabela "Platforms used".
+- **Demo principal:** texto puro (base sem system prompt) × interface (nosso modelo, 18 tokens). A comparação com o prompt de 16.660 tokens abre num botão.
+- **Texto puro:** não tínhamos essas respostas. Gravadas nos mesmos 64 pedidos via OpenRouter (`primeintellect/flex`), uma amostra cada, US$ 0,0051 (`demo/text_only.json`, `demo/record_text.py`). Sem TTFT nem latência, porque o servidor é outro.
+- **Layout:** largura total, cartões arredondados, cabeçalho de cada lado separado, sem barra de rolagem interna (botão "Show full answer").
+- **Seção 1** ampliada, com fontes lidas em 08/dez: [OpenAI, Intelligent UI](https://openai.com/index/gpt-6-for-everyone/), [Google Research, Generative UI](https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/), [Du et al. 2025](https://arxiv.org/abs/2510.05381), [Liu et al. 2023](https://arxiv.org/abs/2307.03172).
+- **Limite do argumento:** não medimos que o prompt longo piora o Inkling 2 Mini, e no nosso eval ele vai bem (o de 37 mil tokens vai melhor ainda). O writeup diz isso e não afirma redução de alucinação.
+- **Tom:** "on par" nos itens do gerador (0,7481 × 0,7549, dentro do desvio). As famílias reservadas continuam nas limitações.
 
-## Conferência no Space
+## Preparado para a publicação (tudo ainda privado)
 
-Chromium headless no endereço do Space, percorrendo os 64 exemplos:
+- Dataset: o Lucas liberou os trechos e imagens do Firecrawl. Varredura sem chaves e sem e-mails vindos da web; card atualizado (`fbf03228`).
+- Modelo: card atualizado; `sft1/`, `dpo1/`, `dpo2/` e `dpo_smoke2/` saíram da ponta (`07a9d95b`). **Continuam no histórico**, na revisão `aa14226c6baaf72489809702d8eec88060fb822e`.
+- Manifesto: `partner_tracks` = nebius, baseten, openrouter, firecrawl; seção 6 e `writeup` preenchidos; `final_review: false`. Modal ficou fora (só CPU).
 
-- 64 de 64 exibidos, nenhum painel vazio, nenhum crash do renderizador. Sem rolagem horizontal em 390 px.
-- Erros do nosso modelo marcados: **9**. Do base + oficial: **6**. A marca olha só formato e decisão, contra o modo esperado do item.
-- O renderizador acusa erro em 3 UIs, todas nossas (`package_tracking-013`, `info_collection_form-001`, `quiz_flashcards-017`). A mensagem aparece na página.
-- Os dados são fictícios: imagens de `img.example.com` não carregam. A página faz pedidos externos (imagens e favicons do Google para os links), sem chave e sem login.
+## Conferência
 
-## Escolhas minhas, para o Lucas conferir
-
-- O texto está em primeira pessoa ("I"), porque a participação é solo.
-- O writeup diz que a regra de parada disparou no 428 e que mesmo assim o treino foi retomado.
-- Inclui o baseline `teacher_v2` (0,895 nos itens do gerador, acima do nosso). Está no `S2_EVAL.md` e não estava no manifesto nem no card.
-- O post cita 0,7481 × 0,7549 e as duas direções (melhor em dados reais, pior em famílias novas).
+Chromium headless nos 64 exemplos, nos três lados: nenhum painel vazio, nenhum crash; 9 erros marcados no nosso modelo, 6 no base com o prompt longo; o renderizador acusa erro em 3 UIs nossas. Os dados são fictícios, e a página faz pedidos externos de imagens e favicons.
 
 ## Falta o Lucas
 
-1. Reescrever os dois trechos `[LUCAS: reescrever]` em `demo/site/writeup.md` (abertura e "why it matters"), tirar as marcas, e rodar `npm run build && python publish.py` em `demo/site/`.
-2. Ler o writeup inteiro no Space. Os números foram tirados dos relatórios.
-3. Aprovar o post (`demo/x_post.txt`); o link entra depois que o Space for público.
+1. Reescrever os trechos `[LUCAS: reescrever]` em `demo/site/writeup.md` (são três) e rodar `npm run build && python publish.py` em `demo/site/`.
+2. Ler o writeup no Space.
+3. Dar o ok explícito para publicar: Space, modelo, dataset e branch no fork público.
+4. Publicar o post (`demo/x_post.txt`) e mandar o link, que entra em `finetune.post`.
+5. Confirmar que as chaves coladas em sessões antigas foram trocadas.
 
-## Antes de publicar (S6)
+## Depois do ok
 
-- Os links do writeup para o modelo, o dataset e o fork só abrem depois de tornados públicos; o branch `ft-inkling-genui` ainda não está no fork público.
-- Dataset: decidir sobre a redistribuição dos trechos e imagens do Firecrawl (`S2_5_RICH.md`, Ressalvas).
-- Repo do modelo: ainda guarda `sft1/`, `dpo1/`, `dpo2/` e `dpo_smoke2/` (`S4_FINAL.md`).
-- Chaves coladas em chats de sessões anteriores (`S0_FUNDACAO.md`, `S1_SPIKE.md`): confirmar que foram trocadas antes de anexar as trajetórias.
-- Manifesto: `writeup`, `finetune.post`, `trajectories`, `partner_tracks`. O Space entra em `writeup`.
-- Regras: a ponta do `competition` mudou o prazo no próprio repo para **13/dez 23:59 PT** (14/dez 07:59 UTC), igual ao que já usávamos. O comentário do nosso `submission.yaml` ainda diz 10/dez.
+Tornar públicos Space, modelo e dataset; `git push public ft-inkling-genui`; trajetórias (limpar segredos e e-mail, comprimir, subir); `final_review: true` depois de ler a seção 7 do manifesto com o Lucas.
+
+Regras: a ponta do `competition` agora traz o prazo **13/dez 23:59 PT** (14/dez 07:59 UTC), o mesmo que já usávamos.
