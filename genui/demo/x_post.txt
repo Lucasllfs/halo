@@ -1,0 +1,5 @@
+I fine-tuned Inkling 2 Mini with Halo to write OpenUI interfaces from an 18-token prompt instead of 16,660.
+
+UI Score 0.7481 (base with the full prompt: 0.7549). Better on real search data, worse on request types it never saw.
+
+Demo + writeup: [WRITEUP LINK]

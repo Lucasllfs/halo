@@ -221,3 +221,21 @@ Cap US$ 15 of GPU. From `tools/hfjobs_costs.py --since 2026-12-08T19:00:00` (lis
 | `genui-final_642` (`6b186020`) | rtx-pro-6000 | final eval and demo recording | 1.0297 | 2.8316 |
 
 Total US$ 4.6361 at list price. No API spend.
+
+## Totals by platform (S5, 08 Dec 2026)
+
+Sums of the session figures above; HF Jobs is at list price.
+
+| Platform | Hours | US$ | Sessions summed |
+|---|---|---|---|
+| HF Jobs, RTX PRO 6000 | 25.84 | | S1, S2, S2.5, S3, S4, DPO round, S4 final |
+| HF Jobs, H200 | 6.01 | | S1, S2, S3, S4, DPO round, S4 final |
+| HF Jobs, CPU | 0.21 | | S1, S3, DPO round |
+| HF Jobs, all flavors | | 101.15 | 10.6067 + 4.0901 + 19.46 + 5.7473 + 30.2738 + 26.3335 + 4.6361 |
+| Nebius Token Factory | | 18.79 | 17.05 + 0.8111 + 0.9289 (about 0.02 more is not in a ledger) |
+| OpenRouter | | 9.49 | 9.47 + 0.0248 |
+| Baseten | | 9.14 | S2.5 |
+| Modal (CPU and memory) | | 0.12 | S1 (0.1155) |
+| Firecrawl | | | 4,950 credits, S2.5 |
+
+S5 (writeup site, static HF Space): no GPU and no paid API calls.

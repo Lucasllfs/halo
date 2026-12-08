@@ -1,0 +1,19 @@
+{
+  "name": "inkling-ui-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "dependencies": {
+    "@openuidev/lang-core": "1.2.1",
+    "@openuidev/react-headless": "0.20.3",
+    "@openuidev/react-lang": "1.2.1",
+    "@openuidev/react-ui": "0.20.3",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "zod": "4.1.12",
+    "zustand": "4.5.7"
+  },
+  "devDependencies": { "@vitejs/plugin-react": "5.1.0", "vite": "7.1.12" }
+}

@@ -17,3 +17,15 @@ vLLM (RTX PRO 6000, prefix caching on), temperature 0.8, top_p 0.95, reasoning e
 | `ours`, `base_official` | One side: `system`, `reasoning`, `content`, `tool_calls`, `finish_reason`, `prompt_tokens`, `completion_tokens`, `ttft_s`, `latency_s`, `validator` (`has_ui`, `valid`, `errors`) |
 
 A follow-up is answered after each model's own first answer, and its UI is validated as a patch of that program.
+
+## Site (writeup and demo)
+
+`site/` is a static Vite + React app with the pinned OpenUI packages. It renders `examples.json` as recorded; the
+writeup text is `site/writeup.md`, and the chart values are `site/src/results.js`.
+
+```bash
+cd genui/demo/site
+npm ci && npm run build          # dist/, about 4 MB
+npm run preview                  # local check
+python publish.py                # private HF Space Lucasllfs/inkling-ui; needs HF_TOKEN and huggingface_hub
+```
