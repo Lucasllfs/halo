@@ -30,7 +30,7 @@ from run_probe import predicted_action  # noqa: E402
 from sample_responses import build_messages  # noqa: E402
 
 SEED = 20261208
-MAX_PAIRS = 2500
+MAX_PAIRS = 1600  # S4_TRAIN.md: lowered from 2,500 for the budget, before any pair was built
 RICH_SHARE = 0.40
 ITEMS_GAIN, ITEMS_MIN_RECORDS = 0.25, 2
 COMPONENTS_GAIN = 3
@@ -181,6 +181,7 @@ def main():
     ap.add_argument("--pool", default=str(HERE / "pool" / "items.jsonl"))
     ap.add_argument("--train", default=str(GENUI / "data" / "runs" / "sft_v1" / "train.jsonl"))
     ap.add_argument("--r642", required=True)
+    ap.add_argument("--r642-replay", help="the 642's replay responses, when they ran apart from --r642")
     ap.add_argument("--rbase", required=True)
     ap.add_argument("--rare-items")
     ap.add_argument("--rare-teacher")
@@ -190,7 +191,8 @@ def main():
     families, classes = load_taxonomy()
     items = load(args.pool)
     rows = {r["id"]: r for r in load(args.train)}
-    r642 = responses(Path(args.r642) / "responses_trigger.jsonl") | responses(Path(args.r642) / "responses_replay_none.jsonl")
+    r642 = responses(Path(args.r642) / "responses_trigger.jsonl") | responses(
+        Path(args.r642_replay or args.r642) / "responses_replay_none.jsonl")
     rbase = responses(Path(args.rbase) / "responses_replay_none.jsonl")
     counts = Counter()
     picked = correction_and_richness(items, rows, r642, families, classes, counts)

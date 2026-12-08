@@ -150,6 +150,11 @@ A escolhida é a resposta do base; a rejeitada, a do 642.
 
 **Total:** até ~2.500 pares, contados por tipo e família. Se passar, corto primeiro (b), até o limite de 40%, e depois (a), por amostragem estratificada por família com a mesma seed. Os pares e o código que os gera vão para o dataset privado (`Lucasllfs/inkling-ui-data`, pasta `dpo_v1/`).
 
+**Ajuste por orçamento (08/dez, 14:20 UTC, antes de montar qualquer par).** Até aqui a rodada gastou US$ 13,09 dos US$ 30 extras (`train/logs/hfjobs_costs_dpo_partial.json`, preço de lista). A amostragem do 642 nos 10.556 itens do pool rende ~43 itens/min (`train/logs/dpo_pool642.log`): fazer tudo levaria ~4 h (~US$ 11) e, somado ao DPO com 2.500 pares e às avaliações, passaria do teto. Para caber:
+- (a) e (b) usam só os cenários de treino com gatilho que o 642 responder até ~4.300 itens ou até 15:15 UTC, o que vier antes; depois o job é cancelado. A ordem do pool é embaralhada (seed do `build_pool.py`), então o prefixo cobre as 24 famílias. O que fica de fora: os itens ainda em geração no corte, que tendem a ser os de resposta mais longa.
+- O replay sem gatilho do 642, usado em (d), roda num job próprio (`dpo_replay642`), com a mesma seed.
+- O teto de pares passa de ~2.500 para 1.600. A ordem dos cortes continua a mesma.
+
 **Treino.**
 - Partida: o 642 fundido na atenção (`merge_attn_lora.py`). Treino um LoRA novo na atenção (mesma regex, r 32, alpha 64), e a referência do DPO é esse modelo fundido com o adapter desligado.
 - Perda `[sigmoid, sft]` com `loss_weights` `[1,0, 0,2]` (o termo de SFT na escolhida mantém o formato), beta 0,1, lr 5e-6 cosine com warmup de 10%, 1 época, batch 1 × GA 8, seed 42, `max_length` 8.192.
