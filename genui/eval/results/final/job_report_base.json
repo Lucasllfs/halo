@@ -1,0 +1,40 @@
+{
+ "model": "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+ "vllm_command": [
+  "vllm",
+  "serve",
+  "/mnt/halo/models/Inkling-2-Mini-fcd43a42",
+  "--served-model-name",
+  "inkling-2-mini",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8000",
+  "--reasoning-parser",
+  "inkling",
+  "--tool-call-parser",
+  "inkling",
+  "--enable-auto-tool-choice",
+  "--max-model-len",
+  "65536",
+  "--gpu-memory-utilization",
+  "0.92",
+  "--seed",
+  "0",
+  "--enable-prefix-caching"
+ ],
+ "startup_s": 60.4,
+ "runs": [
+  {
+   "run": "run_eval.sh --label base --seed 20261213 --configs trigger,official",
+   "rc": 0,
+   "seconds": 395.9
+  },
+  {
+   "run": "../demo/record.sh --label base --system official",
+   "rc": 0,
+   "seconds": 497.4
+  }
+ ],
+ "wall_s": 954.5
+}

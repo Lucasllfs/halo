@@ -1,0 +1,100 @@
+{
+ "label": "ours",
+ "seed": 1,
+ "model": "inkling-2-mini",
+ "server": "http://localhost:8000/v1",
+ "generator": "eval-items-v3",
+ "n_items": 396,
+ "n_seen": 300,
+ "n_reserved": 96,
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "reasoning_effort": "low",
+  "max_tokens": 8192
+ },
+ "timings": {
+  "trigger": {
+   "requests": 396,
+   "wall_s": 266.3
+  },
+  "scoring_s": 1.1
+ },
+ "ttft_probe": {},
+ "configs": {
+  "trigger": {
+   "n": 396,
+   "api_errors": 0,
+   "ui_score": 0.7339,
+   "ui_score_ci95": [
+    0.6916,
+    0.7763
+   ],
+   "ui_score_no_fit": 0.7582,
+   "ui_score_seen": 0.7913,
+   "ui_score_reserved": 0.5547,
+   "ui_score_by_group": {
+    "tool": 0.8145,
+    "no_tool": 0.5759,
+    "text": 0.9167
+   },
+   "mode_conformity": 0.9394,
+   "mode_ui_items_answered_ui": 0.9409,
+   "mode_text_items_answered_text": 0.9167,
+   "openui_rate_all_items": 0.8889,
+   "called_tool_rate": 0.0,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 350,
+    "quality": 0.7675,
+    "valid": 0.8029,
+    "strict_valid": 0.78,
+    "fidelity": 0.9859,
+    "fidelity_strict": 0.9307,
+    "coverage": 0.9658,
+    "component_fit": 0.85,
+    "url_fidelity": 0.9592
+   },
+   "given_ui_seen": 0.8284,
+   "given_ui_reserved": 0.5917,
+   "tokens": {
+    "prompt_mean": 449.3182,
+    "prompt_median": 447.5,
+    "completion_mean": 880.9242,
+    "completion_median": 841.5,
+    "reasoning_median": 61.5,
+    "latency_median_s": 35.230000000000004
+   },
+   "ui_score_by_family": {
+    "calendar_agenda": 0.75,
+    "comparison": 0.8333,
+    "concept_explainer": 0.75,
+    "currency_crypto": 0.9164,
+    "database_query": 0.8964,
+    "expense_tracker": 0.8231,
+    "fitness_health": 0.9899,
+    "flight_search": 0.7486,
+    "hotel_search": 0.9583,
+    "how_to_guide": 0.4722,
+    "inbox_messages": 0.8958,
+    "info_collection_form": 0.3333,
+    "local_places": 0.8125,
+    "news_feed": 0.9812,
+    "package_tracking": 0.4896,
+    "planning_calculator": 0.5,
+    "product_search": 0.7393,
+    "project_tasks": 0.7396,
+    "quiz_flashcards": 0.125,
+    "recipe": 0.7083,
+    "sports_stats": 0.8958,
+    "stock_market": 0.8286,
+    "text_only": 0.9167,
+    "text_summary": 0.9115,
+    "travel_itinerary": 0.8056,
+    "user_data_viz": 0.6383,
+    "weather_forecast": 0.8958,
+    "web_search": 0.7292
+   }
+  }
+ }
+}

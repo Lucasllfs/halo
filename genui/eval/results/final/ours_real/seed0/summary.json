@@ -1,0 +1,77 @@
+{
+ "label": "ours_real",
+ "seed": 0,
+ "model": "inkling-2-mini",
+ "server": "http://localhost:8000/v1",
+ "generator": "eval-items-v3",
+ "n_items": 150,
+ "n_seen": 150,
+ "n_reserved": 0,
+ "sampling": {
+  "temperature": 0.8,
+  "top_p": 0.95,
+  "reasoning_effort": "low",
+  "max_tokens": 8192
+ },
+ "timings": {
+  "trigger": {
+   "requests": 150,
+   "wall_s": 283.0
+  },
+  "scoring_s": 0.5
+ },
+ "ttft_probe": {},
+ "configs": {
+  "trigger": {
+   "n": 150,
+   "api_errors": 0,
+   "ui_score": 0.8246,
+   "ui_score_ci95": [
+    0.7728,
+    0.8728
+   ],
+   "ui_score_no_fit": 0.8273,
+   "ui_score_seen": 0.8246,
+   "ui_score_reserved": null,
+   "ui_score_by_group": {
+    "tool": 0.8246,
+    "no_tool": null,
+    "text": null
+   },
+   "mode_conformity": 0.9533,
+   "mode_ui_items_answered_ui": 0.9533,
+   "mode_text_items_answered_text": null,
+   "openui_rate_all_items": 0.9533,
+   "called_tool_rate": 0.02,
+   "finish_length_rate": 0.0,
+   "given_ui": {
+    "n": 143,
+    "quality": 0.865,
+    "valid": 0.9231,
+    "strict_valid": 0.8601,
+    "fidelity": 0.9938,
+    "fidelity_strict": 0.9511,
+    "coverage": 0.7934,
+    "component_fit": 0.9266,
+    "url_fidelity": 0.9924
+   },
+   "given_ui_seen": 0.865,
+   "given_ui_reserved": null,
+   "tokens": {
+    "prompt_mean": 1804.1267,
+    "prompt_median": 1984.5,
+    "completion_mean": 1248.9,
+    "completion_median": 1239.5,
+    "reasoning_median": 41.0,
+    "latency_median_s": 110.72
+   },
+   "ui_score_by_family": {
+    "hotel_search": 0.9409,
+    "local_places": 0.8226,
+    "news_feed": 0.8207,
+    "product_search": 0.875,
+    "web_search": 0.7393
+   }
+  }
+ }
+}

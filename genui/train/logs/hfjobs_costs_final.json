@@ -1,0 +1,45 @@
+{
+ "jobs": [
+  {
+   "id": "6b1859ce126924c4c85141b5",
+   "name": "genui-repro_final",
+   "flavor": "h200",
+   "status": "ERROR",
+   "started": "2026-12-08 19:26:14.423000+00:00",
+   "finished": "2026-12-08 19:27:28.737000+00:00",
+   "hours": 0.0206,
+   "usd_list": 0.1032
+  },
+  {
+   "id": "6b185b2a6c85904311524549",
+   "name": "genui-repro_final",
+   "flavor": "h200",
+   "status": "COMPLETED",
+   "started": "2026-12-08 19:32:11.688000+00:00",
+   "finished": "2026-12-08 19:52:36.632000+00:00",
+   "hours": 0.3403,
+   "usd_list": 1.7013
+  },
+  {
+   "id": "6b186020126924c4c851510d",
+   "name": "genui-final_642",
+   "flavor": "rtx-pro-6000",
+   "status": "COMPLETED",
+   "started": "2026-12-08 19:53:09.826000+00:00",
+   "finished": "2026-12-08 20:54:56.637000+00:00",
+   "hours": 1.0297,
+   "usd_list": 2.8316
+  }
+ ],
+ "by_flavor": {
+  "rtx-pro-6000": {
+   "hours": 1.0297,
+   "usd_list": 2.8316
+  },
+  "h200": {
+   "hours": 0.3609,
+   "usd_list": 1.8045
+  }
+ },
+ "total_usd_list": 4.6361
+}

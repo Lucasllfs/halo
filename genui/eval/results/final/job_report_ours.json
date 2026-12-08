@@ -1,0 +1,70 @@
+{
+ "model": "Lucasllfs/inkling-2-mini-openui",
+ "vllm_command": [
+  "vllm",
+  "serve",
+  "Lucasllfs/inkling-2-mini-openui",
+  "--served-model-name",
+  "inkling-2-mini",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8000",
+  "--reasoning-parser",
+  "inkling",
+  "--tool-call-parser",
+  "inkling",
+  "--enable-auto-tool-choice",
+  "--max-model-len",
+  "65536",
+  "--gpu-memory-utilization",
+  "0.92",
+  "--seed",
+  "0",
+  "--enable-prefix-caching"
+ ],
+ "startup_s": 344.1,
+ "runs": [
+  {
+   "run": "run_eval.sh --label ours --seed 0 --configs trigger",
+   "rc": 0,
+   "seconds": 466.3
+  },
+  {
+   "run": "run_eval.sh --label ours --seed 1 --configs trigger",
+   "rc": 0,
+   "seconds": 267.8
+  },
+  {
+   "run": "run_eval.sh --label ours --seed 2 --configs trigger",
+   "rc": 0,
+   "seconds": 316.7
+  },
+  {
+   "run": "run_eval.sh --label ours_real --seed 0 --configs trigger --items /mnt/halo/checkout/genui/eval/real/items.jsonl",
+   "rc": 0,
+   "seconds": 283.8
+  },
+  {
+   "run": "run_eval.sh --label ours_real --seed 1 --configs trigger --items /mnt/halo/checkout/genui/eval/real/items.jsonl",
+   "rc": 0,
+   "seconds": 126.0
+  },
+  {
+   "run": "run_eval.sh --label ours_real --seed 2 --configs trigger --items /mnt/halo/checkout/genui/eval/real/items.jsonl",
+   "rc": 0,
+   "seconds": 112.7
+  },
+  {
+   "run": "run_eval.sh --label ours --seed 20261213 --configs trigger",
+   "rc": 0,
+   "seconds": 292.4
+  },
+  {
+   "run": "../demo/record.sh --label ours --system trigger",
+   "rc": 0,
+   "seconds": 521.5
+  }
+ ],
+ "wall_s": 2732.2
+}
