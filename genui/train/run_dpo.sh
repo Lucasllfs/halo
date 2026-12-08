@@ -15,7 +15,7 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 OUT=${GENUI_OUT:-${HALO_DATA_ROOT:-/tmp}/genui-sft}
 MODEL_REV=fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
 DATA_ID=Lucasllfs/inkling-ui-data
-DPO_DATA_REV=${DPO_DATA_REV:?set DPO_DATA_REV to the inkling-ui-data commit that holds dpo_v1/train.jsonl}
+DPO_DATA_REV=${DPO_DATA_REV:-6b8fe5ab3d305490860db2f633bd4b5caf2a5b58}  # dpo_v1: 1,200 pairs
 DPO_DATA_FILE=${DPO_DATA_FILE:-dpo_v1/train.jsonl}
 RECIPE="$REPO/genui/train/inkling2-mini-genui-dpo.yaml"
 
