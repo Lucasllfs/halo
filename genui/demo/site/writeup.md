@@ -1,6 +1,6 @@
 ## 1. What and why
 
-**[LUCAS: reescrever]** Chat with a model is still mostly a column of text. That is changing in the large hosted products. In October 2026 OpenAI shipped [Intelligent UI](https://openai.com/index/gpt-6-for-everyone/) in ChatGPT, where an answer can be an interactive diagram, a chart or a form built from a component library. Google Research [reported](https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/) that human raters strongly prefer generated interfaces to standard LLM output, when generation speed is ignored.
+Chat with a model is still mostly a column of text. That is changing in the large hosted products. In October 2026 OpenAI shipped [Intelligent UI](https://openai.com/index/gpt-6-for-everyone/) in ChatGPT, where an answer can be an interactive diagram, a chart or a form built from a component library. Google Research [reported](https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/) that human raters strongly prefer generated interfaces to standard LLM output, when generation speed is ignored.
 
 I wanted that experience on a model you run yourself. It is a different way of using an AI, and it should not depend on whose servers you rent.
 
@@ -19,7 +19,7 @@ I wanted that experience on a model you run yourself. It is a different way of u
 - **Context.** The 16,660 tokens are taken before the user types a word, and the window of a local model is limited by your own memory.
 - **Noise.** Long inputs can hurt a model by their length alone. [Du et al. (2025)](https://arxiv.org/abs/2510.05381) measured drops of 13.9% to 85% across five models as inputs grew inside their stated limits. Llama-3.1-8B lost 24.2% on MMLU at 30K tokens. [Liu et al. (2023)](https://arxiv.org/abs/2307.03172) showed that models use the middle of a long context worst. I did not measure this effect on Inkling 2 Mini, and the long prompt works well on my eval. A one-line prompt takes the exposure away.
 
-**[LUCAS: reescrever]** So the fine-tune moves the library out of the prompt and into the weights. One line turns interfaces on:
+So the fine-tune moves the library out of the prompt and into the weights. One line turns interfaces on:
 
 ```
 OpenUI mode: when an interface helps, answer with an openui-lang block.
@@ -148,7 +148,7 @@ The intervals of the fine-tune and the long prompt overlap. The duplicate check 
 
 <!-- chart:tokens -->
 
-In the demo recording above (one request at a time, prefix caching on, which favours the long prompt), the medians over the 61 requests with a system prompt were:
+In a recording of 64 requests drawn before any answer existed (`genui/demo/examples.json`; one request at a time, prefix caching on, which favours the long prompt), the medians over the 61 requests with a system prompt were:
 
 | | base, official prompt | fine-tune, trigger |
 |---|---|---|
@@ -205,7 +205,7 @@ It failed the rule and the submitted model is the SFT one. Over three seeds the 
 - Of the UIs it writes on generator items, a share of 0.824 parses, against 0.960 for the base with the full prompt.
 - Without the trigger, IFEval, MMLU-Pro and BFCL are slightly lower than the base model.
 - The UI Score is a heuristic of mine. Fact coverage and component fit are approximations, and component fit uses the same classes as the training filter. There is no human preference study.
-- The eval scores parsed programs and never renders them. The demo on this page renders 64 recorded requests, and its marks check format and decision, not whether the content is right.
+- The eval scores parsed programs and never renders them. In a separate recording of 64 requests, the renderer reported errors in 3 of the fine-tune's interfaces. The demo on this page shows six hand-picked answers.
 - The generator, the training pipeline and the scorer have the same author.
 - Not tested: languages other than English and Portuguese, reasoning effort other than low for UI, long multi-turn chats.
 - Serving on the pinned vLLM image needs a Blackwell GPU.

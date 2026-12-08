@@ -27,16 +27,6 @@ Mudança de enquadramento, a pedido do Lucas: **Generative UI para modelos locai
 
 Chromium headless nos 64 exemplos, nos três lados: nenhum painel vazio, nenhum crash; 9 erros marcados no nosso modelo, 6 no base com o prompt longo; o renderizador acusa erro em 3 UIs nossas. Os dados são fictícios, e a página faz pedidos externos de imagens e favicons.
 
-## Falta o Lucas
+## Versão 3 (08/dez)
 
-1. Reescrever os trechos `[LUCAS: reescrever]` em `demo/site/writeup.md` (são três) e rodar `npm run build && python publish.py` em `demo/site/`.
-2. Ler o writeup no Space.
-3. Dar o ok explícito para publicar: Space, modelo, dataset e branch no fork público.
-4. Publicar o post (`demo/x_post.txt`) e mandar o link, que entra em `finetune.post`.
-5. Confirmar que as chaves coladas em sessões antigas foram trocadas.
-
-## Depois do ok
-
-Tornar públicos Space, modelo e dataset; `git push public ft-inkling-genui`; trajetórias (limpar segredos e e-mail, comprimir, subir); `final_review: true` depois de ler a seção 7 do manifesto com o Lucas.
-
-Regras: a ponta do `competition` agora traz o prazo **13/dez 23:59 PT** (14/dez 07:59 UTC), o mesmo que já usávamos.
+A pedido do Lucas: seis exemplos escolhidos à mão (`demo/showcase.json`, `demo/build_showcase.py`), dois deles do eval com dados reais e fotos das fontes; sem comparação com o prompt longo, sem marcação de erros e sem filtros. Os textos foram aprovados pelo Lucas. A nota da demo diz que os exemplos são escolhidos.

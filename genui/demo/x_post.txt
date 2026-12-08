@@ -1,5 +1,7 @@
-I fine-tuned Inkling 2 Mini with Halo so a model you host yourself can answer with real interfaces, not walls of text.
+ChatGPT got Intelligent UI. I wanted that for local models.
 
-18 tokens of system prompt instead of 16,660. UI Score on par with the long prompt (0.7481 vs 0.7549).
+So I fine-tuned Inkling 2 Mini with Halo: it answers with real interfaces, not walls of text.
 
-Demo + writeup: [WRITEUP LINK]
+18 tokens of system prompt instead of 16,660, UI Score on par (0.7481 vs 0.7549).
+
+Demo + writeup: https://huggingface.co/spaces/Lucasllfs/inkling-ui

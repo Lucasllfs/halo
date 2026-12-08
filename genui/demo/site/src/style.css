@@ -18,24 +18,13 @@ body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.65 -apple-sy
 .hero nav a:hover { color: var(--ink); }
 
 button { font: inherit; color: inherit; cursor: pointer; }
-.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
 .segments { display: flex; flex-wrap: wrap; gap: 4px; }
 .segments button { border: 0; background: none; border-radius: 99px; padding: 5px 14px; font-size: 13px; color: var(--soft); transition: background .25s, color .25s; }
-.segments button span { opacity: .55; margin-left: 4px; }
 .segments button:hover { background: var(--wash); }
 .segments button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.stepper { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
-.stepper button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: #fff; transition: background .2s; }
-.stepper button:hover { background: var(--wash); }
-.dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 20px 0 40px; }
-.dots button { width: 13px; height: 13px; padding: 0; border: 1px solid #d4d4d4; border-radius: 3px; background: var(--wash); transition: transform .2s var(--ease), background .2s; }
-.dots button:hover { transform: scale(1.35); }
-.dots button.wrong { background: #a3a3a3; border-color: #a3a3a3; }
-.dots button[aria-current="true"] { background: var(--ink); border-color: var(--ink); transform: scale(1.2); }
 
 .fade { animation: rise .45s var(--ease) both; }
 .request { margin: 0 auto 32px; max-width: 880px; text-align: center; }
-.meta, .earlier { margin: 0 0 6px; font-size: 12px; color: var(--soft); }
 .ask { margin: 0 0 10px; font-size: 22px; line-height: 1.45; letter-spacing: -.01em; white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; font-size: 13px; color: var(--soft); }
 .request details pre { text-align: left; }
@@ -50,19 +39,17 @@ summary { cursor: pointer; font-size: 13px; color: var(--soft); }
 .badge dt { font-size: 10px; color: var(--soft); }
 .badge dd { margin: 0; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .panel { padding: 32px; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03), 0 12px 32px -20px rgba(0, 0, 0, .12); }
-.flag { margin: 0 0 20px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 99px; font-size: 12.5px; font-weight: 500; }
-.stage { filter: grayscale(1); overflow: hidden; }
+.stage { overflow: hidden; }
+.stage svg, .stage button:not(:has(img)) { filter: grayscale(1); }
 .stage.clamped { max-height: 720px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
 .stage * { scrollbar-width: none; }
 .stage *::-webkit-scrollbar { display: none; }
 .stage .prose { font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
 .stage .prose table { display: block; overflow-x: auto; }
 .stage .prose th, .stage .prose td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); text-align: left; }
-.more, .pill { border: 1px solid var(--line); border-radius: 99px; background: #fff; padding: 7px 18px; font-size: 13px; transition: background .2s, border-color .2s; }
-.more:hover, .pill:hover { background: var(--wash); border-color: #d4d4d4; }
+.more { border: 1px solid var(--line); border-radius: 99px; background: #fff; padding: 7px 18px; font-size: 13px; transition: background .2s, border-color .2s; }
+.more:hover { background: var(--wash); border-color: #d4d4d4; }
 .more { display: block; margin: 12px auto 0; }
-.compare { display: flex; justify-content: center; margin: 32px 0; }
-.empty { color: var(--soft); }
 .render-error { margin-top: 10px; padding: 8px 12px; background: var(--wash); border-left: 2px solid var(--ink); font-size: 12px; overflow-wrap: anywhere; }
 .link { margin-top: 20px; padding: 0; border: 0; background: none; font-size: 13px; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
 .link:hover { color: var(--ink); }
@@ -112,3 +99,5 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--soft); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.demo > .segments { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 32px 0 40px; }

@@ -23,6 +23,11 @@ A follow-up is answered after each model's own first answer, and its UI is valid
 `text_only.json` (`record_text.py`): the base model with no system prompt on the same 64 requests, one sample each,
 through OpenRouter (`primeintellect/flex`, no fallbacks) with the recording's sampling. No timings are kept.
 
+## Showcase
+
+`showcase.json` (`build_showcase.py`): the six answers the site shows, hand-picked from the demo recording and from the
+final eval on real search data, each next to the base model's answer with no system prompt.
+
 ## Site (writeup and demo)
 
 `site/` is a static Vite + React app with the pinned OpenUI packages. It renders `examples.json` as recorded; the
