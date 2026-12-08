@@ -57,17 +57,18 @@ async def sample(args, items, out_dir):
     trigger_items = [it for it in items if it["probe_kind"] != "replay"]
     replay_items = [it for it in items if it["probe_kind"] == "replay"]
     efforts = {it["reasoning_effort"] for it in trigger_items}, {it["reasoning_effort"] for it in replay_items}
-    if len(efforts[0]) != 1 or len(efforts[1]) != 1:
+    if any(len(e) > 1 for e in efforts):
         raise SystemExit(f"one effort per item group expected, got {efforts}")
-    trigger_effort, replay_effort = (next(iter(e)) for e in efforts)
+    trigger_effort, replay_effort = (next(iter(e), None) for e in efforts)
     headers = {"Authorization": f"Bearer {os.environ.get('VLLM_API_KEY', 'EMPTY')}"}
     timings = {}
     async with httpx.AsyncClient(base_url=args.server_url.rstrip("/"), headers=headers, timeout=900,
-                                 limits=httpx.Limits(max_connections=SAMPLING["concurrency"] + 4)) as client:
+                                 limits=httpx.Limits(max_connections=args.concurrency + 4)) as client:
         model = await run_eval.resolve_model(client, None)
-        runs = [(c, trigger_items, trigger_effort) for c in args.configs] + [("replay", replay_items, replay_effort)]
+        runs = [(c, trigger_items, trigger_effort) for c in args.configs if trigger_items]
+        runs += [("replay", replay_items, replay_effort)] if replay_items else []
         for config, group, effort in runs:
-            run_args = SimpleNamespace(seed=args.seed, reasoning_effort=effort, **SAMPLING)
+            run_args = SimpleNamespace(seed=args.seed, reasoning_effort=effort, **{**SAMPLING, "concurrency": args.concurrency})
             system_config = REPLAY_CONFIG if config == "replay" else config
             print(f"[probe {args.label}] {config}: {len(group)} items at effort {effort}", flush=True)
             timings[config] = await run_eval.sample_config(run_args, client, model, system_config, group,
@@ -235,6 +236,7 @@ def main():
     ap.add_argument("--server-url", default=os.environ.get("VLLM_SERVER_URL"))
     ap.add_argument("--out-root", default=None, help="outputs go to <out-root>/<label>/seed<seed>/")
     ap.add_argument("--out-dir", default=None)
+    ap.add_argument("--concurrency", type=int, default=SAMPLING["concurrency"], help="requests in flight")
     ap.add_argument("--rescore", action="store_true", help="score the saved responses of --out-dir again")
     args = ap.parse_args()
     args.configs = [c for c in args.configs.split(",") if c]

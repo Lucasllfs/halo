@@ -1,0 +1,12 @@
+{
+ "Carousel": {"families": ["product_search", "hotel_search", "local_places", "news_feed"], "need": "browsing several visual items side by side (each with a photo, a title and a few details)"},
+ "Accordion": {"families": ["how_to_guide", "concept_explainer", "text_summary", "web_search"], "need": "several distinct sections or questions the reader expands one at a time (an FAQ-like structure)"},
+ "Tabs": {"families": ["comparison", "weather_forecast", "travel_itinerary", "fitness_health", "calendar_agenda"], "need": "the same kind of information split into parallel views the reader switches between (per day, per option or per category)"},
+ "Form": {"families": ["info_collection_form", "hotel_search", "planning_calculator", "fitness_health"], "need": "collecting several inputs from the user (a booking request, a sign-up, an intake questionnaire) before acting"},
+ "Steps": {"families": ["how_to_guide", "travel_itinerary", "project_tasks", "planning_calculator"], "need": "an ordered sequence of steps or stages the user follows"},
+ "ImageGallery": {"families": ["local_places", "hotel_search", "product_search", "travel_itinerary"], "need": "a set of several photos to look through (places, rooms, products), each with a caption"},
+ "BarChart": {"families": ["expense_tracker", "user_data_viz", "database_query", "comparison", "fitness_health"], "need": "comparing quantities across several categories or groups"},
+ "LineChart": {"families": ["stock_market", "currency_crypto", "weather_forecast", "user_data_viz"], "need": "a trend of one or more values over time (10 or more time points)"},
+ "AreaChart": {"families": ["expense_tracker", "stock_market", "user_data_viz", "fitness_health"], "need": "a cumulative or volume quantity over time (10 or more time points)"},
+ "PieChart": {"families": ["expense_tracker", "user_data_viz", "database_query", "planning_calculator"], "need": "the breakdown of a whole into its shares (4 to 8 parts)"}
+}

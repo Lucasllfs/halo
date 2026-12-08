@@ -1,0 +1,41 @@
+{
+ "scenarios": "clean.jsonl",
+ "items": 831,
+ "dropped": {},
+ "by_component": {
+  "Accordion": 116,
+  "BarChart": 58,
+  "PieChart": 95,
+  "Form": 102,
+  "Steps": 98,
+  "Tabs": 73,
+  "AreaChart": 87,
+  "LineChart": 94,
+  "Carousel": 51,
+  "ImageGallery": 57
+ },
+ "by_family": {
+  "how_to_guide": 50,
+  "user_data_viz": 131,
+  "concept_explainer": 32,
+  "planning_calculator": 124,
+  "fitness_health": 51,
+  "travel_itinerary": 77,
+  "expense_tracker": 35,
+  "text_summary": 33,
+  "comparison": 42,
+  "hotel_search": 37,
+  "weather_forecast": 18,
+  "calendar_agenda": 18,
+  "stock_market": 49,
+  "info_collection_form": 36,
+  "product_search": 28,
+  "local_places": 8,
+  "database_query": 16,
+  "news_feed": 16,
+  "project_tasks": 8,
+  "web_search": 12,
+  "currency_crypto": 10
+ },
+ "items_sha256": "af0637dd5486aa1f68fdb10ccfb497cbf97fa64dd80c3dd19e550a409f160b7b"
+}

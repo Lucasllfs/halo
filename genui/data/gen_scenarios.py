@@ -97,9 +97,12 @@ def scenario_id(family, text):
     return f"{family}-{hashlib.sha1(text.strip().lower().encode()).hexdigest()[:12]}"
 
 
-def build_jobs(families, n_scenarios, seed):
-    """Deterministic job list: each job asks for PER_CALL scenarios of one family/language."""
+def build_jobs(families, n_scenarios, seed, component_plan=None):
+    """Deterministic job list: each job asks for PER_CALL scenarios of one family/language. With a component plan
+    ({component: {"families": [...], "need": ...}}) the jobs cycle through its components, each on one of its families."""
     rng = random.Random(seed)
+    if component_plan:
+        return component_jobs(families, n_scenarios, rng, seed, component_plan)
     by_group = {}
     for fam in families:
         by_group.setdefault(fam["group"], []).append(fam)
@@ -126,6 +129,26 @@ def build_jobs(families, n_scenarios, seed):
             job["edge"] = [rng.choice(EDGE_KINDS) if rng.random() < EDGE_SHARE else None for _ in range(PER_CALL)]
         elif rng.random() < DISTRACTOR_SHARE and tool_fams:
             job["distractor_family"] = rng.choice(tool_fams)["id"]
+        jobs.append(job)
+    return jobs
+
+
+def component_jobs(families, n_scenarios, rng, seed, plan):
+    fam_by_id = {f["id"]: f for f in families}
+    jobs = []
+    for j in range(-(-n_scenarios // PER_CALL)):
+        component = sorted(plan)[j % len(plan)]
+        fam = fam_by_id[rng.choice(plan[component]["families"])]
+        group = fam["group"]
+        language = "Brazilian Portuguese" if rng.random() < PT_SHARE else "English"
+        today = date(2026, 1, 5) + timedelta(days=rng.randrange(0, 360))
+        seeds = [{"persona": rng.choice(PERSONAS), "subtopic": rng.choice(fam.get("subtopics") or ["general"]),
+                  "style": rng.choice(STYLES), "complexity": rng.choice(["medium", "rich"])} for _ in range(PER_CALL)]
+        job = {"job_id": f"c{seed}-{j:05d}", "family": fam["id"], "group": group, "language": language,
+               "today": today.isoformat(), "seeds": seeds, "component": component, "need": plan[component]["need"]}
+        if group == "tool":
+            job["tool_mode"] = "variant" if rng.random() < TOOL_VARIANT_SHARE else "canonical"
+            job["edge"] = [None] * PER_CALL
         jobs.append(job)
     return jobs
 
@@ -160,6 +183,11 @@ def build_prompt(job, fam_by_id):
     lines.append(SCENARIO_SPEC.format(language=lang, tools_rule=tools_rule, calls_rule=calls_rule,
                                       results_rule=results_rule, facts_rule=facts_rule, today=job["today"]))
     lines.append("")
+    if job.get("need"):
+        lines.append(f"Every scenario must be a request whose most helpful answer naturally needs {job['need']}. "
+                     "The user still asks for information or a task, never for a widget or a layout; the data "
+                     "(tool results or the request itself) must hold what that answer shows.")
+        lines.append("")
     lines.append(f"Write {PER_CALL} scenarios, one per seed, in this order:")
     for i, s in enumerate(job["seeds"]):
         extra = ""
@@ -356,7 +384,7 @@ class Runner:
                         "expected_components": fam["expected_components"],
                         "expected_mode": "text" if fam["group"] == "text" else "ui",
                         "ui_hint": sc.get("ui_hint", ""), "followups": sc.get("followups", []),
-                        "generator": f"nebius:{self.args.model}",
+                        "generator": f"nebius:{self.args.model}", "component": job.get("component"),
                     }
                     self._append(self.scen_path, record)
                     kept += 1
@@ -402,12 +430,14 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=12000)
     ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--extra-body", default="", help="JSON merged into the request body")
+    ap.add_argument("--component-plan", default=None, help="JSON {component: {families, need}}: every job targets one")
     args = ap.parse_args()
     if "NEBIUS_API_KEY" not in os.environ:
         sys.exit("NEBIUS_API_KEY is not set (source the repo .env)")
     families, _ = load_families("train")
     fam_by_id = {f["id"]: f for f in families}
-    jobs = build_jobs(families, args.n, args.seed)
+    plan = json.loads(Path(args.component_plan).read_text()) if args.component_plan else None
+    jobs = build_jobs(families, args.n, args.seed, plan)
     Path(args.out).mkdir(parents=True, exist_ok=True)
     (Path(args.out) / "config.json").write_text(json.dumps({**vars(args), "n_jobs": len(jobs)}, indent=1))
     runner = Runner(args, fam_by_id, fetch_prices(os.environ["NEBIUS_API_KEY"]))
