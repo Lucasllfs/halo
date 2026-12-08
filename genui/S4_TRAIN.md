@@ -67,18 +67,18 @@ Job `sft1_resume428` (`6b172d08`), commit `eb6ef279`. Em relação a `a7568ac1`,
 
 ### Escolha do checkpoint: 642
 
-Os três últimos checkpoints passaram pela sonda com mais 2 seeds de amostragem (1 e 2). Média ± desvio amostral das 3 seeds em `train/probe/results/sft1_seeds.md` (`train/probe/seeds.py`). O base tem 1 seed na sonda.
+Os três últimos checkpoints passaram pela sonda com mais 2 seeds de amostragem (1 e 2). Média ± desvio amostral das 3 seeds em `train/probe/results/sft1_seeds.md` (`train/probe/seeds.py`). O base com o prompt oficial também tem 3 seeds (0, 1 e 2; as seeds 1 e 2 rodaram em 08/dez, job `probe_base_official_s12`, depois da escolha). Com o gatilho, o base tem 1 seed.
 
-| | base, gatilho | base, oficial | 535 | 642 | 712 |
+| | base, gatilho (1 seed) | base, oficial (3 seeds) | 535 | 642 | 712 |
 |---|---|---|---|---|---|
-| UI Score da sonda | 0,187 | 0,796 | 0,780 ± 0,005 | **0,793 ± 0,013** | 0,784 ± 0,013 |
-| UI Score, UI de 1º turno | 0,000 | 0,756 | 0,772 ± 0,003 | 0,777 ± 0,014 | 0,776 ± 0,014 |
-| UI válida, 1º turno (de 150) | 0 | 121 | 123,0 ± 1,0 | 124,0 ± 1,0 | 124,7 ± 2,9 |
-| Decisão UI × texto × tool (de 210) | 87 | 185 | 192,0 ± 1,0 | 194,7 ± 1,5 | 192,3 ± 3,1 |
-| Pedido de texto em texto (de 33) | 30 | 32 | 27,7 ± 0,6 | 29,0 ± 1,0 | 27,3 ± 0,6 |
-| Cortadas em `max_tokens` (de 210) | 0 | 0 | 2,0 ± 1,7 | 0,0 ± 0,0 | 0,7 ± 1,2 |
-| Sem gatilho: raciocina (de 30) | 30 | 30 | 30,0 | 30,0 | 30,0 |
-| Sem gatilho: tool quando deve (de 10) | 10 | 10 | 9,7 ± 0,6 | 9,3 ± 0,6 | 9,7 ± 0,6 |
+| UI Score da sonda | 0,187 | 0,759 ± 0,034 | 0,780 ± 0,005 | **0,793 ± 0,013** | 0,784 ± 0,013 |
+| UI Score, UI de 1º turno | 0,000 | 0,715 ± 0,038 | 0,772 ± 0,003 | 0,777 ± 0,014 | 0,776 ± 0,014 |
+| UI válida, 1º turno (de 150) | 0 | 114,0 ± 6,2 | 123,0 ± 1,0 | 124,0 ± 1,0 | 124,7 ± 2,9 |
+| Decisão UI × texto × tool (de 210) | 87 | 180,3 ± 4,0 | 192,0 ± 1,0 | 194,7 ± 1,5 | 192,3 ± 3,1 |
+| Pedido de texto em texto (de 33) | 30 | 31,0 ± 1,0 | 27,7 ± 0,6 | 29,0 ± 1,0 | 27,3 ± 0,6 |
+| Cortadas em `max_tokens` (de 210) | 0 | 0,3 ± 0,6 | 2,0 ± 1,7 | 0,0 ± 0,0 | 0,7 ± 1,2 |
+| Sem gatilho: raciocina (de 30) | 30 | 30,0 | 30,0 | 30,0 | 30,0 |
+| Sem gatilho: tool quando deve (de 10) | 10 | 10,0 | 9,7 ± 0,6 | 9,3 ± 0,6 | 9,7 ± 0,6 |
 | Sem gatilho: tool quando não deve / OpenUI | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 O 642 tem o maior UI Score e a melhor decisão, sem resposta cortada. No chat sem gatilho, faltou a tool em 2 de 30 casos nas 3 seeds:
@@ -87,26 +87,28 @@ O 642 tem o maior UI Score e a melhor decisão, sem resposta cortada. No chat se
 
 A diferença para o 535 e o 712 é de 1 item em 30 e fica dentro do ruído de uma amostra, então a regra fixada escolhe o 642.
 
-### Suíte geral no 642 (sem gatilho, 1 seed)
+### Suíte geral no 642 (sem gatilho, 3 seeds)
 
-Resultados em `eval/results/sft1-642/general_seed0/summary.json` (job `general_sft1_642`, merge verificado em `eval/results/sft1-642/merge_verify.log`). O base vem de `eval/results/base/general_seed{0,1,2}/summary.json`.
+Resultados em `eval/results/sft1-642/general_seed{0,1,2}/summary.json` (seed 0 no job `general_sft1_642`; seeds 1 e 2 no job `general_sft1_642_s12`, em 08/dez; merge verificado em `eval/results/sft1-642/merge_verify.log`). O base vem de `eval/results/base/general_seed{0,1,2}/summary.json`.
 
-| | base, seeds 0/1/2 | base, média ± dp | 642, seed 0 | diferença |
-|---|---|---|---|---|
-| IFEval prompt strict | 0,9187 / 0,9020 / 0,9094 | 0,9100 ± 0,0084 | 0,9057 | −0,0043 |
-| MMLU-Pro (500) | 0,834 / 0,822 / 0,826 | 0,8273 ± 0,0061 | 0,814 | −0,0133 |
-| GSM8K (500) | 0,974 / 0,968 / 0,968 | 0,9700 ± 0,0035 | 0,974 | +0,0040 |
-| BFCL (300) | 0,8600 / 0,8567 / 0,8433 | 0,8533 ± 0,0088 | 0,8333 | −0,0200 |
+| | base, seeds 0/1/2 | base, média ± dp | 642, seeds 0/1/2 | 642, média ± dp | diferença |
+|---|---|---|---|---|---|
+| IFEval prompt strict | 0,9187 / 0,9020 / 0,9094 | 0,9100 ± 0,0084 | 0,9057 / 0,8928 / 0,8928 | 0,8971 ± 0,0074 | −0,0129 |
+| MMLU-Pro (500) | 0,834 / 0,822 / 0,826 | 0,8273 ± 0,0061 | 0,814 / 0,824 / 0,810 | 0,8160 ± 0,0072 | −0,0113 |
+| GSM8K (500) | 0,974 / 0,968 / 0,968 | 0,9700 ± 0,0035 | 0,974 / 0,976 / 0,972 | 0,9740 ± 0,0020 | +0,0040 |
+| BFCL (300) | 0,8600 / 0,8567 / 0,8433 | 0,8533 ± 0,0088 | 0,8333 / 0,8167 / 0,8167 | 0,8222 ± 0,0096 | −0,0311 |
 
-- **MMLU-Pro:** 16 de 500 respostas batem no limite de 4.096 tokens, e as 16 estão erradas. No base foram 12, 8 e 11 (`finish_length` 0,024, 0,016 e 0,022). Os cortes não são laços de repetição (nenhum repete trecho no fim): são raciocínios longos em itens de engenharia e física. A resposta média passou de 675 para 760 tokens. Os cortes a mais (5 a 8 itens) explicam a maior parte da queda (6,7 itens).
-- **BFCL:** a queda se concentra em `parallel_multiple`, que caiu de 0,84 nas 3 seeds do base para 0,78 (3 itens de 50). `multiple` foi de 0,90 para 0,88. `simple` (0,87), `parallel` (0,78) e `irrelevance` (0,82) ficam dentro da faixa do base.
-- As duas quedas são de 1 seed só e passam do desvio do base: MMLU-Pro em 2,2 dp e BFCL em 2,3 dp. Os dois resultados também ficam abaixo da pior seed do base.
+- **Respostas mais longas e mais cortes no limite de 4.096 tokens.** `finish_length` no MMLU-Pro é 0,032 nas 3 seeds do 642 (16 de 500), contra 0,024 / 0,016 / 0,022 no base. No IFEval é 0,022 / 0,024 / 0,026, contra 0,015 / 0,013 / 0,009. A resposta média no MMLU-Pro passou de 667–691 para 748–760 tokens, e no IFEval de 782–800 para 838–841. Na seed 0 do MMLU-Pro, os 16 cortes estão todos errados e nenhum repete trecho no fim: são raciocínios longos em itens de engenharia e física.
+- **BFCL:** na seed 0, a queda se concentra em `parallel_multiple` (0,84 nas 3 seeds do base, 0,78 no 642).
+- IFEval, MMLU-Pro e BFCL ficam abaixo do base por mais que o desvio entre seeds do base (1,5, 1,9 e 3,5 dp do base). GSM8K fica igual.
 
-## Gate G2 (08/dez)
+## Gate G2 (08/dez, atualizado com 3 seeds do base + oficial e da suíte geral)
 
-1. **UI Score da sonda, nosso só com o gatilho × base com o prompt oficial:** 0,793 ± 0,013 (3 seeds) × 0,796 (1 seed). Não chega a ser ≥ e fica dentro do ruído. Nos itens de UI de 1º turno o nosso fica acima (0,777 × 0,756). O que puxa a média para baixo é responder em texto quando o pedido é de texto (29,0 × 32 de 33).
-2. **UI válida e decisão:** 124,0 × 121 de 150 UIs válidas e 194,7 × 185 de 210 decisões certas. O nosso fica à frente nas duas.
-3. **Suíte geral:** há duas quedas maiores que o desvio entre seeds do base, MMLU-Pro (−0,013) e BFCL (−0,020), ambas com 1 seed.
+1. **UI Score da sonda, nosso só com o gatilho × base com o prompt oficial:** 0,793 ± 0,013 × 0,759 ± 0,034, ambos com 3 seeds. O nosso fica acima. A seed 0 do base (0,796) era a mais alta das três (0,796, 0,729, 0,751; `train/probe/results/base/{,seed1/,seed2/}report.json`). Nos itens de UI de 1º turno: 0,777 × 0,715. O nosso ainda faz UI em mais pedidos de texto (29,0 × 31,0 de 33 respondidos em texto).
+2. **UI válida e decisão:** 124,0 × 114,0 de 150 UIs válidas e 194,7 × 180,3 de 210 decisões certas. O nosso fica à frente nas duas.
+3. **Suíte geral:** três quedas maiores que o desvio entre seeds do base: IFEval (−0,013), MMLU-Pro (−0,011) e BFCL (−0,031). GSM8K não cai.
+
+Riqueza das UIs válidas na sonda (`train/probe/richness.py`, fora da régua; `train/probe/results/richness_sft1.md`): componentes distintos 13,13 no 642 × 12,60 no base + oficial; imagem usada quando o dado tem uma em 43 de 191 × 19 de 190; fração dos registros mostrada 0,435 × 0,423; mediana de 1.109 × 1.046 tokens por UI.
 
 ## Rodada 2: DPO a partir do 642 (critérios fixados em 08/dez, antes de qualquer amostra)
 
