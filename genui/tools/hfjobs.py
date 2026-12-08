@@ -14,6 +14,8 @@ Needs HF_TOKEN in the environment (source the repo .env); the token is passed as
     python hfjobs.py eval --tag smoke_v1_vllm --adapter smoke_v1/checkpoint-20 --flavor rtx-pro-6000 --run ../tools/smoke_requests.sh
     python hfjobs.py sft --tag sft1 --commit HEAD --timeout 4h        # run_sft.sh from `git archive <commit>`, H200
     python hfjobs.py probe --tag probe_base --configs trigger,official --flavor rtx-pro-6000     # base model
+    python hfjobs.py repro --tag repro_final --commit HEAD --timeout 90m        # 10-step rerun, merge 642, private upload
+    python hfjobs.py final --tag final_642 --flavor rtx-pro-6000 --timeout 3h    # final eval and demo recording
     python hfjobs.py probe --tag probe_sft1_108 --adapter-hub sft1/checkpoint-108 --flavor rtx-pro-6000
 """
 
@@ -277,6 +279,56 @@ python3 /mnt/halo/genui/eval/serve_and_eval.py --model {model_dir} --work /mnt/h
 """
 
 
+def repro_script(tag: str, sha: str) -> str:
+    """run_sft.sh at ``sha`` for 10 steps, twice: as is (its merge step folds the hub's checkpoint-642, placed in the run
+    directory first), and with the full run's 22 warm-up steps, whose losses compare with train 1's. The merged model
+    of the first run and the adapter then go to the private ADAPTER_REPO (root and adapter/)."""
+    out, out2 = "/mnt/halo/genui-sft", "/mnt/halo/genui-sft-warmup"
+    ckpt = "sft1/checkpoint-642"
+    return f"""set -x
+{WORKDIR}
+{unpack_checkout(sha)}mkdir -p {out}/run /outputs/{tag}
+python3 -c "from huggingface_hub import snapshot_download as s; s('{ADAPTER_REPO}', allow_patterns=['{ckpt}/*'], local_dir='/mnt/halo/hub')" || exit 1
+cp -r /mnt/halo/hub/{ckpt} {out}/run/checkpoint-642
+GENUI_OUT={out} SFT_CHECKPOINT=642 bash genui/train/run_sft.sh --max_steps=10
+rc=$?
+cp {out}/train.log /outputs/{tag}/repro_asis_train.log
+[ $rc -eq 0 ] || exit $rc
+mkdir -p {out2} && cp -al {out}/model {out2}/model
+GENUI_OUT={out2} bash genui/train/run_sft.sh --max_steps=10 --warmup_steps=22 --eval_strategy=no --save_strategy=no \
+  2>&1 | tee /outputs/{tag}/repro_warmup22_console.log
+cp {out2}/train.log /outputs/{tag}/repro_warmup22_train.log
+python genui/tools/merge_attn_lora.py verify --base {out}/model --adapter {out}/run/checkpoint-642 --merged {out}/merged \
+  --name-map genui/tools/inkling2_mini_attn_name_map.json 2>&1 | tee /outputs/{tag}/merge_verify.log
+sha256sum {out}/merged/*.safetensors {out}/run/checkpoint-642/adapter_model.safetensors | tee /outputs/{tag}/sha256.txt
+python genui/tools/upload_final.py --merged {out}/merged --adapter {out}/run/checkpoint-642 --repo {ADAPTER_REPO} \
+  --base {MODEL_ID} --base-revision {MODEL_REV} 2>&1 | tee /outputs/{tag}/upload.log
+rc=${{PIPESTATUS[0]}}
+echo "{sha}" > /outputs/{tag}/COMMIT
+exit $rc
+"""
+
+
+def final_script(tag: str, sha: str, seed: int) -> str:
+    """The final eval of the commit ``sha``: the uploaded model with ``finetune.eval_command``'s own launch line (one
+    --run per seed), then the base model on the new seed; each server also records the demo requests."""
+    real = "/mnt/halo/checkout/genui/eval/real/items.jsonl"
+    ours = [f"run_eval.sh --label ours --seed {s} --configs trigger" for s in (0, 1, 2)]
+    ours += [f"run_eval.sh --label ours_real --seed {s} --configs trigger --items {real}" for s in (0, 1, 2)]
+    ours += [f"run_eval.sh --label ours --seed {seed} --configs trigger", "../demo/record.sh --label ours --system trigger"]
+    base = [f"run_eval.sh --label base --seed {seed} --configs trigger,official",
+            "../demo/record.sh --label base --system official"]
+    args = lambda runs: " ".join(f"--run {shlex.quote(r)}" for r in runs)
+    return f"""set -x
+{WORKDIR}
+{unpack_checkout(sha)}export GENUI_EVAL_DEPS=/mnt/halo/eval_deps
+python3 genui/eval/serve_and_eval.py --model {ADAPTER_REPO} --work /mnt/halo/eval/ours --sync-to /outputs/{tag}/ours {args(ours)}
+{FETCH}
+python3 genui/eval/serve_and_eval.py --model {MODEL_DIR} --work /mnt/halo/eval/base --sync-to /outputs/{tag}/base {args(base)}
+echo "{sha}" > /outputs/{tag}/COMMIT
+"""
+
+
 def stage_inputs(src: Path) -> None:
     """The sampling plan's scenario files, beside the frozen prompts, under /genui/inputs."""
     (STAGE / "inputs").mkdir(parents=True, exist_ok=True)
@@ -352,7 +404,7 @@ VLLM_API_KEY=EMPTY python3 /mnt/halo/genui/tools/serve_and_sample.py --model {MO
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe", "dpo", "pairs"])
+    ap.add_argument("kind", choices=["halo", "vllm", "sample", "eval", "stage", "labels", "train", "sft", "probe", "dpo", "pairs", "repro", "final"])
     ap.add_argument("--sft", default=str(GENUI / "data" / "runs" / "sft_v1"), help="labels, train: folder of the SFT rows")
     ap.add_argument("--config", default="train/smoke_v1/sft_v1_smoke.yaml", help="train: a config under genui/")
     ap.add_argument("--requests", default=str(GENUI / "data" / "runs" / "sft_v1" / "smoke_requests.jsonl"))
@@ -378,6 +430,7 @@ def main() -> None:
     ap.add_argument("--dpo-file", default="dpo_v1/train.jsonl", help="dpo: the pairs file in inkling-ui-data")
     ap.add_argument("--label", default=None, help="probe: output label (default: the tag)")
     ap.add_argument("--configs", default="trigger", help="probe: system prompts for the trigger-mode items")
+    ap.add_argument("--item-seed", type=int, default=20261213, help="final: the new generator seed")
     ap.add_argument("--flavor", default="h200")
     ap.add_argument("--timeout", default="2h")
     ap.add_argument("--dry-run", action="store_true")
@@ -412,6 +465,14 @@ def main() -> None:
         print(f"[genui] sft from commit {sha}")
         submit(f"genui-{args.tag}", HALO_IMAGE, sft_script(args.tag, sha, args.sft_arg, args.resume_hub), args.flavor, args.timeout,
                args.dry_run)
+    elif args.kind in ("repro", "final"):
+        sha = stage_checkout(args.commit)
+        print(f"[genui] {args.kind} from commit {sha}")
+        if args.kind == "repro":
+            submit(f"genui-{args.tag}", HALO_IMAGE, repro_script(args.tag, sha), args.flavor, args.timeout, args.dry_run)
+        else:
+            submit(f"genui-{args.tag}", VLLM_IMAGE, final_script(args.tag, sha, args.item_seed), args.flavor, args.timeout,
+                   args.dry_run)
     elif args.kind == "dpo":
         sha = stage_checkout(args.commit)
         print(f"[genui] dpo from commit {sha}, pairs at {args.dpo_rev}")

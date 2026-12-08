@@ -1,0 +1,3585 @@
+{
+ "train_rows": 13375,
+ "eval_items": 396,
+ "flagged": 0,
+ "exact_matches": 0,
+ "max_nearest_jaccard": 0.1667,
+ "mean_share_8grams": 0.0,
+ "items": [
+  {
+   "id": "eval-s20261213-web_search-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.025,
+   "nearest_train_id": "ui-news_feed-real-5e5ecca94e8c",
+   "nearest_cosine": 0.4393,
+   "nearest_cosine_train_id": "ui-product_search-real-842d290d5228"
+  },
+  {
+   "id": "eval-s20261213-web_search-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5594,
+   "nearest_cosine_train_id": "replay-toolcall-web_search-ffa12d9bacec"
+  },
+  {
+   "id": "eval-s20261213-web_search-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4566,
+   "nearest_cosine_train_id": "toolcall-product_search-e57a97f82061"
+  },
+  {
+   "id": "eval-s20261213-web_search-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.1176,
+   "nearest_train_id": "replay-everyday-conversations-a4734c14c2e9",
+   "nearest_cosine": 0.561,
+   "nearest_cosine_train_id": "ui-text_summary-90c2a1ad5142"
+  },
+  {
+   "id": "eval-s20261213-web_search-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7865,
+   "nearest_cosine_train_id": "ui-text_summary-fb30e2133e07"
+  },
+  {
+   "id": "eval-s20261213-web_search-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7761,
+   "nearest_cosine_train_id": "ui-web_search-4e4a921cf2f5"
+  },
+  {
+   "id": "eval-s20261213-web_search-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.125,
+   "nearest_train_id": "replay-everyday-conversations-a4734c14c2e9",
+   "nearest_cosine": 0.5145,
+   "nearest_cosine_train_id": "ui-web_search-13729a7935d3"
+  },
+  {
+   "id": "eval-s20261213-web_search-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.05,
+   "nearest_train_id": "replay-everyday-conversations-a4734c14c2e9",
+   "nearest_cosine": 0.6549,
+   "nearest_cosine_train_id": "ui-web_search-real-4be146b8d0d7"
+  },
+  {
+   "id": "eval-s20261213-web_search-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4588,
+   "nearest_cosine_train_id": "ui-web_search-real-e4f2630122ab"
+  },
+  {
+   "id": "eval-s20261213-web_search-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.1176,
+   "nearest_train_id": "replay-everyday-conversations-a4734c14c2e9",
+   "nearest_cosine": 0.561,
+   "nearest_cosine_train_id": "ui-text_summary-90c2a1ad5142"
+  },
+  {
+   "id": "eval-s20261213-web_search-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0299,
+   "nearest_train_id": "ui-web_search-a96598a39a74",
+   "nearest_cosine": 0.5596,
+   "nearest_cosine_train_id": "replay-everyday-conversations-4f38791501ef"
+  },
+  {
+   "id": "eval-s20261213-web_search-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7438,
+   "nearest_cosine_train_id": "ui-web_search-501aefa9b5c8"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5715,
+   "nearest_cosine_train_id": "ui-weather_forecast-329eee679af9-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6412,
+   "nearest_cosine_train_id": "ui-weather_forecast-8550cd3e1cf9-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0392,
+   "nearest_train_id": "ui-weather_forecast-41c122eb74a5-rich",
+   "nearest_cosine": 0.6891,
+   "nearest_cosine_train_id": "ui-weather_forecast-8550cd3e1cf9-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0385,
+   "nearest_train_id": "ui-weather_forecast-41c122eb74a5-rich",
+   "nearest_cosine": 0.6418,
+   "nearest_cosine_train_id": "ui-weather_forecast-8550cd3e1cf9-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6068,
+   "nearest_cosine_train_id": "ui-local_places-real-27c011e2d630"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7026,
+   "nearest_cosine_train_id": "ui-fitness_health-9316f0fb0bcb-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7143,
+   "nearest_cosine_train_id": "ui-weather_forecast-ce23eff15b00-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5004,
+   "nearest_cosine_train_id": "ui-weather_forecast-7e6c42d0490c-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5299,
+   "nearest_cosine_train_id": "ui-weather_forecast-fff62b2c51ab-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.579,
+   "nearest_cosine_train_id": "ui-weather_forecast-7e6c42d0490c-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.559,
+   "nearest_cosine_train_id": "ui-weather_forecast-cfd8f66b8f07-rich"
+  },
+  {
+   "id": "eval-s20261213-weather_forecast-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0308,
+   "nearest_train_id": "ui-weather_forecast-bfdba5550856-rich",
+   "nearest_cosine": 0.5664,
+   "nearest_cosine_train_id": "ui-weather_forecast-fff62b2c51ab-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6266,
+   "nearest_cosine_train_id": "ui-stock_market-469d393753f9-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.676,
+   "nearest_cosine_train_id": "text-text_only-64b97196d68b"
+  },
+  {
+   "id": "eval-s20261213-stock_market-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5184,
+   "nearest_cosine_train_id": "ui-stock_market-8c9e2fa29e8e-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6026,
+   "nearest_cosine_train_id": "replay-toolcall-stock_market-bc3281d5d40c"
+  },
+  {
+   "id": "eval-s20261213-stock_market-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5915,
+   "nearest_cosine_train_id": "ui-stock_market-862f61f58084-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5927,
+   "nearest_cosine_train_id": "replay-toolcall-stock_market-bc3281d5d40c"
+  },
+  {
+   "id": "eval-s20261213-stock_market-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5742,
+   "nearest_cosine_train_id": "ui-stock_market-862f61f58084-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6068,
+   "nearest_cosine_train_id": "ui-stock_market-a0c14649fe58-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0122,
+   "nearest_train_id": "ui-stock_market-1c755f7bea8c-rich",
+   "nearest_cosine": 0.5327,
+   "nearest_cosine_train_id": "toolcall-currency_crypto-1d6cb74deb21"
+  },
+  {
+   "id": "eval-s20261213-stock_market-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.515,
+   "nearest_cosine_train_id": "ui-stock_market-3ef45502be9f-rich"
+  },
+  {
+   "id": "eval-s20261213-stock_market-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0122,
+   "nearest_train_id": "ui-stock_market-1c755f7bea8c-rich",
+   "nearest_cosine": 0.5921,
+   "nearest_cosine_train_id": "ui-news_feed-real-090a755a315b"
+  },
+  {
+   "id": "eval-s20261213-stock_market-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.642,
+   "nearest_cosine_train_id": "ui-stock_market-37be87fbe676-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6224,
+   "nearest_cosine_train_id": "ui-text_summary-3fa19718616d"
+  },
+  {
+   "id": "eval-s20261213-flight_search-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6278,
+   "nearest_cosine_train_id": "ui-inbox_messages-8c3e5347b213-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6319,
+   "nearest_cosine_train_id": "ui-flight_search-ce100aa59df7-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6947,
+   "nearest_cosine_train_id": "ui-flight_search-e79fb7287b4b-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.65,
+   "nearest_cosine_train_id": "ui-flight_search-fc912f9cd649-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6814,
+   "nearest_cosine_train_id": "ui-inbox_messages-8c3e5347b213-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6383,
+   "nearest_cosine_train_id": "ui-flight_search-ce100aa59df7-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6048,
+   "nearest_cosine_train_id": "ui-flight_search-7612a03e66c4-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6574,
+   "nearest_cosine_train_id": "ui-user_data_viz-d2a97389c60a"
+  },
+  {
+   "id": "eval-s20261213-flight_search-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7179,
+   "nearest_cosine_train_id": "ui-calendar_agenda-336ca7d2c257-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6914,
+   "nearest_cosine_train_id": "ui-flight_search-aca097173c06-rich"
+  },
+  {
+   "id": "eval-s20261213-flight_search-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6316,
+   "nearest_cosine_train_id": "ui-travel_itinerary-f908cf6ae4ec"
+  },
+  {
+   "id": "eval-s20261213-product_search-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6,
+   "nearest_cosine_train_id": "ui-user_data_viz-3740f8d9eb60"
+  },
+  {
+   "id": "eval-s20261213-product_search-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5574,
+   "nearest_cosine_train_id": "ui-product_search-real-cb74dcc27865"
+  },
+  {
+   "id": "eval-s20261213-product_search-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5756,
+   "nearest_cosine_train_id": "replay-everyday-conversations-49d7e2a4c17a"
+  },
+  {
+   "id": "eval-s20261213-product_search-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6201,
+   "nearest_cosine_train_id": "ui-product_search-real-acaaa2ac868a"
+  },
+  {
+   "id": "eval-s20261213-product_search-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6546,
+   "nearest_cosine_train_id": "ui-product_search-real-8e51b0b78b28"
+  },
+  {
+   "id": "eval-s20261213-product_search-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6929,
+   "nearest_cosine_train_id": "replay-toolcall-product_search-f244a8f6a521"
+  },
+  {
+   "id": "eval-s20261213-product_search-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7491,
+   "nearest_cosine_train_id": "ui-product_search-real-76b3cd9540a3"
+  },
+  {
+   "id": "eval-s20261213-product_search-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7213,
+   "nearest_cosine_train_id": "replay-toolcall-product_search-f244a8f6a521"
+  },
+  {
+   "id": "eval-s20261213-product_search-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7247,
+   "nearest_cosine_train_id": "ui-product_search-d039f085ec54"
+  },
+  {
+   "id": "eval-s20261213-product_search-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7014,
+   "nearest_cosine_train_id": "ui-product_search-real-cbea9e5749f7"
+  },
+  {
+   "id": "eval-s20261213-product_search-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5924,
+   "nearest_cosine_train_id": "ui-product_search-real-ae68fce66b06"
+  },
+  {
+   "id": "eval-s20261213-product_search-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6324,
+   "nearest_cosine_train_id": "ui-product_search-14f4f4275692"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6978,
+   "nearest_cosine_train_id": "ui-user_data_viz-63584aa46d8d"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6733,
+   "nearest_cosine_train_id": "ui-hotel_search-real-7adbab937f1f"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6888,
+   "nearest_cosine_train_id": "ui-flight_search-e79fb7287b4b-rich"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6754,
+   "nearest_cosine_train_id": "ui-hotel_search-2fe7806f0605"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.8101,
+   "nearest_cosine_train_id": "ui-inbox_messages-2313afdd0a1b-rich"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0484,
+   "nearest_train_id": "ui-hotel_search-449ba0a3e3be",
+   "nearest_cosine": 0.742,
+   "nearest_cosine_train_id": "ui-inbox_messages-2313afdd0a1b-rich"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0294,
+   "nearest_train_id": "ui-hotel_search-real-2bdb2fca4450",
+   "nearest_cosine": 0.6322,
+   "nearest_cosine_train_id": "ui-hotel_search-real-2a9153ca288a"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6731,
+   "nearest_cosine_train_id": "ui-expense_tracker-4fdff0edc9e6-rich"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7768,
+   "nearest_cosine_train_id": "ui-hotel_search-0c6dba81076b"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7074,
+   "nearest_cosine_train_id": "ui-calendar_agenda-336ca7d2c257-rich"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6662,
+   "nearest_cosine_train_id": "ui-hotel_search-real-2a9153ca288a"
+  },
+  {
+   "id": "eval-s20261213-hotel_search-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0189,
+   "nearest_train_id": "ui-hotel_search-real-9aca2a0fdfe5",
+   "nearest_cosine": 0.7009,
+   "nearest_cosine_train_id": "ui-calendar_agenda-336ca7d2c257-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0253,
+   "nearest_train_id": "ui-calendar_agenda-60fb8da19571-rich",
+   "nearest_cosine": 0.5808,
+   "nearest_cosine_train_id": "ui-project_tasks-38d6aa6814b1-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5591,
+   "nearest_cosine_train_id": "text-text_only-aca142b7ec36"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.027,
+   "nearest_train_id": "ui-calendar_agenda-98cd4d165cae-rich",
+   "nearest_cosine": 0.5563,
+   "nearest_cosine_train_id": "replay-toolcall-calendar_agenda-dbdaea620c62"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5379,
+   "nearest_cosine_train_id": "ui-calendar_agenda-71774c6372be-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4644,
+   "nearest_cosine_train_id": "text-text_only-00cefadf063e"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.1429,
+   "nearest_train_id": "ui-calendar_agenda-b935814b964f-rich",
+   "nearest_cosine": 0.6206,
+   "nearest_cosine_train_id": "ui-calendar_agenda-b935814b964f-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5682,
+   "nearest_cosine_train_id": "text-text_only-0e07db8b6016"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0253,
+   "nearest_train_id": "ui-calendar_agenda-60fb8da19571-rich",
+   "nearest_cosine": 0.5419,
+   "nearest_cosine_train_id": "ui-calendar_agenda-b10316535166-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0253,
+   "nearest_train_id": "ui-calendar_agenda-60fb8da19571-rich",
+   "nearest_cosine": 0.5459,
+   "nearest_cosine_train_id": "ui-flight_search-4751b212d7bd-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6854,
+   "nearest_cosine_train_id": "ui-weather_forecast-1ce4dbff7489-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0253,
+   "nearest_train_id": "ui-calendar_agenda-60fb8da19571-rich",
+   "nearest_cosine": 0.5386,
+   "nearest_cosine_train_id": "ui-flight_search-385aa9f2a830-rich"
+  },
+  {
+   "id": "eval-s20261213-calendar_agenda-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6476,
+   "nearest_cosine_train_id": "toolcall-calendar_agenda-eb5cede643de"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7803,
+   "nearest_cosine_train_id": "ui-expense_tracker-0e2a0f58dc8f-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6592,
+   "nearest_cosine_train_id": "ui-expense_tracker-eaf4cca7d2ba-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6773,
+   "nearest_cosine_train_id": "ui-expense_tracker-eaf4cca7d2ba-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6773,
+   "nearest_cosine_train_id": "ui-expense_tracker-eaf4cca7d2ba-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6116,
+   "nearest_cosine_train_id": "c-rare-user_data_viz-25536e2a1d14"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7678,
+   "nearest_cosine_train_id": "toolcall-expense_tracker-690f848341d5"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7536,
+   "nearest_cosine_train_id": "ui-expense_tracker-1a4136d925d5-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7854,
+   "nearest_cosine_train_id": "ui-expense_tracker-0e2a0f58dc8f-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6773,
+   "nearest_cosine_train_id": "ui-expense_tracker-eaf4cca7d2ba-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7803,
+   "nearest_cosine_train_id": "ui-expense_tracker-0e2a0f58dc8f-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7536,
+   "nearest_cosine_train_id": "ui-expense_tracker-1a4136d925d5-rich"
+  },
+  {
+   "id": "eval-s20261213-expense_tracker-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7441,
+   "nearest_cosine_train_id": "ui-expense_tracker-199a9a4887dd-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7847,
+   "nearest_cosine_train_id": "ui-inbox_messages-8e056cb927d1-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.561,
+   "nearest_cosine_train_id": "ui-text_summary-461d1b70d5a6"
+  },
+  {
+   "id": "eval-s20261213-database_query-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7324,
+   "nearest_cosine_train_id": "ui-web_search-4a62140becbc"
+  },
+  {
+   "id": "eval-s20261213-database_query-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5801,
+   "nearest_cosine_train_id": "ui-database_query-66498b72fd2e-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7828,
+   "nearest_cosine_train_id": "ui-inbox_messages-8e056cb927d1-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5397,
+   "nearest_cosine_train_id": "ui-text_summary-461d1b70d5a6"
+  },
+  {
+   "id": "eval-s20261213-database_query-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5393,
+   "nearest_cosine_train_id": "ui-database_query-cbfdef4b300c-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7907,
+   "nearest_cosine_train_id": "ui-database_query-3312bdb8fa1e-rich"
+  },
+  {
+   "id": "eval-s20261213-database_query-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7324,
+   "nearest_cosine_train_id": "ui-web_search-4a62140becbc"
+  },
+  {
+   "id": "eval-s20261213-database_query-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5094,
+   "nearest_cosine_train_id": "text-text_only-700de50c8910"
+  },
+  {
+   "id": "eval-s20261213-database_query-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5397,
+   "nearest_cosine_train_id": "ui-text_summary-461d1b70d5a6"
+  },
+  {
+   "id": "eval-s20261213-database_query-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5328,
+   "nearest_cosine_train_id": "fu-user_data_viz-a3958c034944-click"
+  },
+  {
+   "id": "eval-s20261213-local_places-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6352,
+   "nearest_cosine_train_id": "ui-local_places-1f20c226b477"
+  },
+  {
+   "id": "eval-s20261213-local_places-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.639,
+   "nearest_cosine_train_id": "ui-local_places-real-0bea3f643f00"
+  },
+  {
+   "id": "eval-s20261213-local_places-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5176,
+   "nearest_cosine_train_id": "replay-systemchats-30k-9da48e6a60dd"
+  },
+  {
+   "id": "eval-s20261213-local_places-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7144,
+   "nearest_cosine_train_id": "ui-local_places-real-c60cba69d150"
+  },
+  {
+   "id": "eval-s20261213-local_places-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.521,
+   "nearest_cosine_train_id": "replay-everyday-conversations-f93d807afc99"
+  },
+  {
+   "id": "eval-s20261213-local_places-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6539,
+   "nearest_cosine_train_id": "ui-local_places-e47d874ea522"
+  },
+  {
+   "id": "eval-s20261213-local_places-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6265,
+   "nearest_cosine_train_id": "ui-local_places-real-0bea3f643f00"
+  },
+  {
+   "id": "eval-s20261213-local_places-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6871,
+   "nearest_cosine_train_id": "ui-project_tasks-cb10cca8d8c5-rich"
+  },
+  {
+   "id": "eval-s20261213-local_places-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.664,
+   "nearest_cosine_train_id": "ui-local_places-e47d874ea522"
+  },
+  {
+   "id": "eval-s20261213-local_places-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5323,
+   "nearest_cosine_train_id": "ui-local_places-ad2f84925998"
+  },
+  {
+   "id": "eval-s20261213-local_places-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5515,
+   "nearest_cosine_train_id": "ui-local_places-real-658bee63c606"
+  },
+  {
+   "id": "eval-s20261213-local_places-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7387,
+   "nearest_cosine_train_id": "ui-local_places-real-c60cba69d150"
+  },
+  {
+   "id": "eval-s20261213-news_feed-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4907,
+   "nearest_cosine_train_id": "replay-systemchats-30k-5b64df98c496"
+  },
+  {
+   "id": "eval-s20261213-news_feed-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4907,
+   "nearest_cosine_train_id": "replay-systemchats-30k-5b64df98c496"
+  },
+  {
+   "id": "eval-s20261213-news_feed-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7291,
+   "nearest_cosine_train_id": "ui-news_feed-63b27d4cf872"
+  },
+  {
+   "id": "eval-s20261213-news_feed-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.541,
+   "nearest_cosine_train_id": "ui-local_places-real-27c011e2d630"
+  },
+  {
+   "id": "eval-s20261213-news_feed-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4907,
+   "nearest_cosine_train_id": "replay-systemchats-30k-5b64df98c496"
+  },
+  {
+   "id": "eval-s20261213-news_feed-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4453,
+   "nearest_cosine_train_id": "ui-news_feed-8a5fd1d890db"
+  },
+  {
+   "id": "eval-s20261213-news_feed-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.514,
+   "nearest_cosine_train_id": "ui-news_feed-dcfcb2195981"
+  },
+  {
+   "id": "eval-s20261213-news_feed-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5754,
+   "nearest_cosine_train_id": "ui-news_feed-8a5fd1d890db"
+  },
+  {
+   "id": "eval-s20261213-news_feed-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.734,
+   "nearest_cosine_train_id": "ui-news_feed-63b27d4cf872"
+  },
+  {
+   "id": "eval-s20261213-news_feed-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6643,
+   "nearest_cosine_train_id": "ui-news_feed-real-a68b590b1811"
+  },
+  {
+   "id": "eval-s20261213-news_feed-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5204,
+   "nearest_cosine_train_id": "ui-news_feed-278cdae67820"
+  },
+  {
+   "id": "eval-s20261213-news_feed-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5595,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-0eff72a4c1cf"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7624,
+   "nearest_cosine_train_id": "ui-fitness_health-955a9f5996f7-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7381,
+   "nearest_cosine_train_id": "ui-fitness_health-53c83d938fec-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6959,
+   "nearest_cosine_train_id": "ui-fitness_health-cb2ae5ca6eb5-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6959,
+   "nearest_cosine_train_id": "ui-fitness_health-cb2ae5ca6eb5-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0312,
+   "nearest_train_id": "ui-fitness_health-f7aa6de2f9b1-rich",
+   "nearest_cosine": 0.6469,
+   "nearest_cosine_train_id": "ui-fitness_health-114144ab6512-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7787,
+   "nearest_cosine_train_id": "ui-fitness_health-955a9f5996f7-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0101,
+   "nearest_train_id": "ui-currency_crypto-5fbaa20a750e-rich",
+   "nearest_cosine": 0.7769,
+   "nearest_cosine_train_id": "fu-fitness_health-19c7ba9bd376-click"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6959,
+   "nearest_cosine_train_id": "ui-fitness_health-cb2ae5ca6eb5-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0303,
+   "nearest_train_id": "ui-fitness_health-f7aa6de2f9b1-rich",
+   "nearest_cosine": 0.6933,
+   "nearest_cosine_train_id": "ui-fitness_health-61a96effeace-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.619,
+   "nearest_cosine_train_id": "toolcall-fitness_health-80c0ecc35ac1"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7624,
+   "nearest_cosine_train_id": "ui-fitness_health-955a9f5996f7-rich"
+  },
+  {
+   "id": "eval-s20261213-fitness_health-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7516,
+   "nearest_cosine_train_id": "ui-fitness_health-955a9f5996f7-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5807,
+   "nearest_cosine_train_id": "ui-currency_crypto-ca4b069defb3-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0118,
+   "nearest_train_id": "ui-currency_crypto-5f518feec6d8-rich",
+   "nearest_cosine": 0.7029,
+   "nearest_cosine_train_id": "ui-currency_crypto-3694289ad8ea-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0143,
+   "nearest_train_id": "ui-currency_crypto-f84c60eabed0-rich",
+   "nearest_cosine": 0.7201,
+   "nearest_cosine_train_id": "ui-currency_crypto-2042ec4fd7d6-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7515,
+   "nearest_cosine_train_id": "ui-fitness_health-955a9f5996f7-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0143,
+   "nearest_train_id": "ui-currency_crypto-f84c60eabed0-rich",
+   "nearest_cosine": 0.7007,
+   "nearest_cosine_train_id": "ui-currency_crypto-2042ec4fd7d6-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.646,
+   "nearest_cosine_train_id": "text-text_only-c4b20fb658cb"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0118,
+   "nearest_train_id": "ui-currency_crypto-5f518feec6d8-rich",
+   "nearest_cosine": 0.8187,
+   "nearest_cosine_train_id": "ui-currency_crypto-1a68ec87321a-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0118,
+   "nearest_train_id": "ui-currency_crypto-5f518feec6d8-rich",
+   "nearest_cosine": 0.6937,
+   "nearest_cosine_train_id": "ui-currency_crypto-3694289ad8ea-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0143,
+   "nearest_train_id": "ui-currency_crypto-f84c60eabed0-rich",
+   "nearest_cosine": 0.674,
+   "nearest_cosine_train_id": "ui-currency_crypto-2042ec4fd7d6-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0286,
+   "nearest_train_id": "ui-fitness_health-f7aa6de2f9b1-rich",
+   "nearest_cosine": 0.6727,
+   "nearest_cosine_train_id": "ui-currency_crypto-6ecf1f4dbce2-rich"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6411,
+   "nearest_cosine_train_id": "text-text_only-c4b20fb658cb"
+  },
+  {
+   "id": "eval-s20261213-currency_crypto-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0417,
+   "nearest_train_id": "b-ui-currency_crypto-8f5ed10527e5-rich",
+   "nearest_cosine": 0.5755,
+   "nearest_cosine_train_id": "ui-currency_crypto-9b4ad1e9d1cf-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4896,
+   "nearest_cosine_train_id": "ui-project_tasks-7ddc086bcaa0-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6654,
+   "nearest_cosine_train_id": "ui-project_tasks-7ddc086bcaa0-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7492,
+   "nearest_cosine_train_id": "ui-project_tasks-665b2b33f58d-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6654,
+   "nearest_cosine_train_id": "ui-project_tasks-7ddc086bcaa0-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4403,
+   "nearest_cosine_train_id": "ui-comparison-015091a0f7c4"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5108,
+   "nearest_cosine_train_id": "ui-project_tasks-0d4cd9a6c969-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6654,
+   "nearest_cosine_train_id": "ui-project_tasks-7ddc086bcaa0-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7492,
+   "nearest_cosine_train_id": "ui-project_tasks-665b2b33f58d-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.678,
+   "nearest_cosine_train_id": "ui-project_tasks-cb88e01ca703-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6314,
+   "nearest_cosine_train_id": "ui-project_tasks-b39edc5ca2e1-rich"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.636,
+   "nearest_cosine_train_id": "ui-project_tasks-650e859b875d"
+  },
+  {
+   "id": "eval-s20261213-project_tasks-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7037,
+   "nearest_cosine_train_id": "ui-project_tasks-665b2b33f58d-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6885,
+   "nearest_cosine_train_id": "ui-info_collection_form-75b364c8d694"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5284,
+   "nearest_cosine_train_id": "ui-inbox_messages-4e3515e499c6-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5284,
+   "nearest_cosine_train_id": "ui-inbox_messages-4e3515e499c6-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7607,
+   "nearest_cosine_train_id": "ui-inbox_messages-81509ffa8089-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5284,
+   "nearest_cosine_train_id": "ui-inbox_messages-4e3515e499c6-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5284,
+   "nearest_cosine_train_id": "ui-inbox_messages-4e3515e499c6-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7607,
+   "nearest_cosine_train_id": "ui-inbox_messages-81509ffa8089-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6816,
+   "nearest_cosine_train_id": "ui-inbox_messages-cd91af1a6007-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7607,
+   "nearest_cosine_train_id": "ui-inbox_messages-81509ffa8089-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7607,
+   "nearest_cosine_train_id": "ui-inbox_messages-81509ffa8089-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6816,
+   "nearest_cosine_train_id": "ui-inbox_messages-cd91af1a6007-rich"
+  },
+  {
+   "id": "eval-s20261213-inbox_messages-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7607,
+   "nearest_cosine_train_id": "ui-inbox_messages-81509ffa8089-rich"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6007,
+   "nearest_cosine_train_id": "ui-user_data_viz-503df3a71801"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6382,
+   "nearest_cosine_train_id": "ui-user_data_viz-bf7d8d30a0a6"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5444,
+   "nearest_cosine_train_id": "ui-user_data_viz-bf7d8d30a0a6"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5453,
+   "nearest_cosine_train_id": "ui-user_data_viz-83af13431986"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4035,
+   "nearest_cosine_train_id": "fu-info_collection_form-1f7e24eca4a4-form_submit"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4979,
+   "nearest_cosine_train_id": "ui-how_to_guide-33a3eb80159b"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.498,
+   "nearest_cosine_train_id": "ui-user_data_viz-08e2f3a42b7a"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6915,
+   "nearest_cosine_train_id": "ui-user_data_viz-2b512eaf5f0d"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5283,
+   "nearest_cosine_train_id": "ui-user_data_viz-8f0bec118123"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.493,
+   "nearest_cosine_train_id": "ui-user_data_viz-713bdf9be2f3"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4932,
+   "nearest_cosine_train_id": "fu-info_collection_form-571962a6c656-form_submit"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7543,
+   "nearest_cosine_train_id": "ui-user_data_viz-08e2f3a42b7a"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-012",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6093,
+   "nearest_cosine_train_id": "ui-user_data_viz-d4be6142ff3c"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-013",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7588,
+   "nearest_cosine_train_id": "ui-user_data_viz-83af13431986"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-014",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5018,
+   "nearest_cosine_train_id": "ui-user_data_viz-08e2f3a42b7a"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-015",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5732,
+   "nearest_cosine_train_id": "replay-self-oss-instruct-f2c494b68f67"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-016",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.598,
+   "nearest_cosine_train_id": "ui-user_data_viz-3541372e376b"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-017",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4872,
+   "nearest_cosine_train_id": "ui-user_data_viz-8f0bec118123"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-018",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6099,
+   "nearest_cosine_train_id": "ui-user_data_viz-fd39d28006ef"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-019",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5873,
+   "nearest_cosine_train_id": "ui-user_data_viz-2ab893239c71"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-020",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5683,
+   "nearest_cosine_train_id": "ui-user_data_viz-038b3179e132"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-021",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5076,
+   "nearest_cosine_train_id": "replay-self-oss-instruct-f2c494b68f67"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-022",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5713,
+   "nearest_cosine_train_id": "ui-user_data_viz-fd39d28006ef"
+  },
+  {
+   "id": "eval-s20261213-package_tracking-023",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6825,
+   "nearest_cosine_train_id": "ui-user_data_viz-2b512eaf5f0d"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5415,
+   "nearest_cosine_train_id": "ui-stock_market-94ff5bb39094-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.423,
+   "nearest_cosine_train_id": "ui-news_feed-real-b5c276a1b6d9"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4712,
+   "nearest_cosine_train_id": "ui-web_search-0bec43713a3d"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3429,
+   "nearest_cosine_train_id": "replay-everyday-conversations-5605ed366ec8"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5276,
+   "nearest_cosine_train_id": "toolcall-project_tasks-d4e86f5968b2"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4446,
+   "nearest_cosine_train_id": "replay-everyday-conversations-5605ed366ec8"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5163,
+   "nearest_cosine_train_id": "ui-stock_market-94ff5bb39094-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.383,
+   "nearest_cosine_train_id": "replay-systemchats-30k-9f0c54dfd4ee"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4076,
+   "nearest_cosine_train_id": "ui-news_feed-real-b5c276a1b6d9"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.383,
+   "nearest_cosine_train_id": "replay-systemchats-30k-9f0c54dfd4ee"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3516,
+   "nearest_cosine_train_id": "ui-calendar_agenda-9163b7c8506d"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3298,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-121ec4db6662"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-012",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5612,
+   "nearest_cosine_train_id": "text-text_only-4d8f2cdf4f93"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-013",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4117,
+   "nearest_cosine_train_id": "ui-user_data_viz-179b598dc3be"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-014",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.423,
+   "nearest_cosine_train_id": "ui-news_feed-real-b5c276a1b6d9"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-015",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5641,
+   "nearest_cosine_train_id": "ui-fitness_health-b06ba337307d-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-016",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5415,
+   "nearest_cosine_train_id": "ui-stock_market-94ff5bb39094-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-017",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3983,
+   "nearest_cosine_train_id": "replay-systemchats-30k-92fae259954e"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-018",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6147,
+   "nearest_cosine_train_id": "ui-inbox_messages-f477fc4cdc60-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-019",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3298,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-121ec4db6662"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-020",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3593,
+   "nearest_cosine_train_id": "text-text_only-350d59c79a19"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-021",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5163,
+   "nearest_cosine_train_id": "ui-stock_market-94ff5bb39094-rich"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-022",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6241,
+   "nearest_cosine_train_id": "ui-planning_calculator-2c85925496fc"
+  },
+  {
+   "id": "eval-s20261213-sports_stats-023",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3541,
+   "nearest_cosine_train_id": "ui-news_feed-real-b5c276a1b6d9"
+  },
+  {
+   "id": "eval-s20261213-comparison-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6546,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-57d6e979d514"
+  },
+  {
+   "id": "eval-s20261213-comparison-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0139,
+   "nearest_train_id": "ui-comparison-eda7364f8266",
+   "nearest_cosine": 0.6275,
+   "nearest_cosine_train_id": "ui-comparison-7dde6fcd44de"
+  },
+  {
+   "id": "eval-s20261213-comparison-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6261,
+   "nearest_cosine_train_id": "ui-hotel_search-6a67e5e22dd7"
+  },
+  {
+   "id": "eval-s20261213-comparison-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7877,
+   "nearest_cosine_train_id": "ui-comparison-bb2eca2e2496"
+  },
+  {
+   "id": "eval-s20261213-comparison-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5053,
+   "nearest_cosine_train_id": "ui-stock_market-2e673616ec7b-rich"
+  },
+  {
+   "id": "eval-s20261213-comparison-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4033,
+   "nearest_cosine_train_id": "replay-self-oss-instruct-c853830088c0"
+  },
+  {
+   "id": "eval-s20261213-comparison-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6315,
+   "nearest_cosine_train_id": "ui-travel_itinerary-f908cf6ae4ec"
+  },
+  {
+   "id": "eval-s20261213-comparison-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0286,
+   "nearest_train_id": "ui-comparison-eda7364f8266",
+   "nearest_cosine": 0.6638,
+   "nearest_cosine_train_id": "ui-comparison-7dde6fcd44de"
+  },
+  {
+   "id": "eval-s20261213-comparison-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0143,
+   "nearest_train_id": "ui-comparison-eda7364f8266",
+   "nearest_cosine": 0.5942,
+   "nearest_cosine_train_id": "ui-comparison-599c0f23caa9"
+  },
+  {
+   "id": "eval-s20261213-comparison-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5643,
+   "nearest_cosine_train_id": "ui-comparison-c78eea5a49b6"
+  },
+  {
+   "id": "eval-s20261213-comparison-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6446,
+   "nearest_cosine_train_id": "ui-comparison-e7cbd7d59c77"
+  },
+  {
+   "id": "eval-s20261213-comparison-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6712,
+   "nearest_cosine_train_id": "ui-comparison-b178870599a9"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0526,
+   "nearest_train_id": "ui-concept_explainer-9b5fad2f3cc7",
+   "nearest_cosine": 0.6196,
+   "nearest_cosine_train_id": "ui-concept_explainer-a8318f202ca3"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5454,
+   "nearest_cosine_train_id": "text-text_only-214b90661b6e"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6538,
+   "nearest_cosine_train_id": "ui-concept_explainer-36e2e6a067fe"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0256,
+   "nearest_train_id": "ui-concept_explainer-0c88f858d143",
+   "nearest_cosine": 0.6817,
+   "nearest_cosine_train_id": "ui-concept_explainer-c3c5ca53c8eb"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.04,
+   "nearest_train_id": "c-rare-stock_market-88c039d5ddea",
+   "nearest_cosine": 0.4554,
+   "nearest_cosine_train_id": "fu-comparison-45d936933ca2-click"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.654,
+   "nearest_cosine_train_id": "ui-news_feed-real-9e04dd13ad13"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.8151,
+   "nearest_cosine_train_id": "ui-concept_explainer-8b25eb7d5508"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.8015,
+   "nearest_cosine_train_id": "ui-concept_explainer-66307e1287b7"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0526,
+   "nearest_train_id": "ui-concept_explainer-9b5fad2f3cc7",
+   "nearest_cosine": 0.6196,
+   "nearest_cosine_train_id": "ui-concept_explainer-a8318f202ca3"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.8188,
+   "nearest_cosine_train_id": "ui-concept_explainer-c81d1e2864f5"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5484,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-f7af59900a86"
+  },
+  {
+   "id": "eval-s20261213-concept_explainer-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0435,
+   "nearest_train_id": "c-rare-stock_market-88c039d5ddea",
+   "nearest_cosine": 0.5805,
+   "nearest_cosine_train_id": "ui-concept_explainer-66307e1287b7"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6621,
+   "nearest_cosine_train_id": "ui-how_to_guide-b8f8a1ef4dc4"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.05,
+   "nearest_train_id": "ui-how_to_guide-3e0daba066c7",
+   "nearest_cosine": 0.7884,
+   "nearest_cosine_train_id": "ui-how_to_guide-273b5a0097cc"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0714,
+   "nearest_train_id": "ui-how_to_guide-e7a093818b6a",
+   "nearest_cosine": 0.7757,
+   "nearest_cosine_train_id": "ui-how_to_guide-273b5a0097cc"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.04,
+   "nearest_train_id": "ui-how_to_guide-fc544d1f4753",
+   "nearest_cosine": 0.7036,
+   "nearest_cosine_train_id": "ui-how_to_guide-a91395574de1"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6575,
+   "nearest_cosine_train_id": "ui-database_query-47f0c580298c-rich"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0714,
+   "nearest_train_id": "ui-how_to_guide-e7a093818b6a",
+   "nearest_cosine": 0.7757,
+   "nearest_cosine_train_id": "ui-how_to_guide-273b5a0097cc"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6617,
+   "nearest_cosine_train_id": "ui-how_to_guide-1d6fb0c434d8"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.394,
+   "nearest_cosine_train_id": "replay-systemchats-30k-5233786de2dc"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.576,
+   "nearest_cosine_train_id": "replay-systemchats-30k-48f9a01ac1ca"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.1111,
+   "nearest_train_id": "ui-how_to_guide-1af8eb1330a4",
+   "nearest_cosine": 0.8644,
+   "nearest_cosine_train_id": "replay-systemchats-30k-3b2d22dd7c90"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0345,
+   "nearest_train_id": "ui-how_to_guide-fc544d1f4753",
+   "nearest_cosine": 0.4397,
+   "nearest_cosine_train_id": "text-text_only-81171a087d0f"
+  },
+  {
+   "id": "eval-s20261213-how_to_guide-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0526,
+   "nearest_train_id": "replay-systemchats-30k-3b2d22dd7c90",
+   "nearest_cosine": 0.846,
+   "nearest_cosine_train_id": "ui-how_to_guide-d79468d83f74"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6277,
+   "nearest_cosine_train_id": "replay-everyday-conversations-c85a6d1c35b1"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.566,
+   "nearest_cosine_train_id": "ui-travel_itinerary-93cef23f343e"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6233,
+   "nearest_cosine_train_id": "ui-travel_itinerary-93cef23f343e"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7662,
+   "nearest_cosine_train_id": "ui-travel_itinerary-f908cf6ae4ec"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6608,
+   "nearest_cosine_train_id": "ui-local_places-real-084ff3462e25"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7035,
+   "nearest_cosine_train_id": "ui-hotel_search-c283508e9edd"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0204,
+   "nearest_train_id": "ui-local_places-real-de80d5b11520",
+   "nearest_cosine": 0.586,
+   "nearest_cosine_train_id": "ui-hotel_search-ebb5ef8a125a"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6767,
+   "nearest_cosine_train_id": "ui-travel_itinerary-93cef23f343e"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7025,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-472b1596e756"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.644,
+   "nearest_cosine_train_id": "ui-local_places-real-32c86dbc33ac"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7412,
+   "nearest_cosine_train_id": "ui-news_feed-real-14594a474530"
+  },
+  {
+   "id": "eval-s20261213-travel_itinerary-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0119,
+   "nearest_train_id": "ui-travel_itinerary-a2d86faf1059",
+   "nearest_cosine": 0.7172,
+   "nearest_cosine_train_id": "ui-project_tasks-e68744d27763-rich"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5241,
+   "nearest_cosine_train_id": "replay-systemchats-30k-e43c3ad15bf1"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7239,
+   "nearest_cosine_train_id": "ui-info_collection_form-a68562790c94"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6609,
+   "nearest_cosine_train_id": "toolcall-local_places-3a58412f0370"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7213,
+   "nearest_cosine_train_id": "ui-project_tasks-461befe8ebcb-rich"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7064,
+   "nearest_cosine_train_id": "replay-systemchats-30k-39dc7aa8c77e"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7064,
+   "nearest_cosine_train_id": "replay-systemchats-30k-39dc7aa8c77e"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7064,
+   "nearest_cosine_train_id": "replay-systemchats-30k-39dc7aa8c77e"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5377,
+   "nearest_cosine_train_id": "ui-product_search-ce9086b8c938"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6836,
+   "nearest_cosine_train_id": "replay-everyday-conversations-49d7e2a4c17a"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5377,
+   "nearest_cosine_train_id": "ui-product_search-ce9086b8c938"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5241,
+   "nearest_cosine_train_id": "replay-systemchats-30k-e43c3ad15bf1"
+  },
+  {
+   "id": "eval-s20261213-info_collection_form-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6533,
+   "nearest_cosine_train_id": "ui-product_search-real-06f7815b1718"
+  },
+  {
+   "id": "eval-s20261213-text_summary-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0032,
+   "nearest_train_id": "ui-text_summary-d7b8e3b406e2",
+   "nearest_cosine": 0.8453,
+   "nearest_cosine_train_id": "ui-text_summary-aadd233aa4a6"
+  },
+  {
+   "id": "eval-s20261213-text_summary-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6462,
+   "nearest_cosine_train_id": "ui-text_summary-86d300e23215"
+  },
+  {
+   "id": "eval-s20261213-text_summary-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6306,
+   "nearest_cosine_train_id": "ui-text_summary-d323d693fd28"
+  },
+  {
+   "id": "eval-s20261213-text_summary-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5604,
+   "nearest_cosine_train_id": "ui-text_summary-d323d693fd28"
+  },
+  {
+   "id": "eval-s20261213-text_summary-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6626,
+   "nearest_cosine_train_id": "ui-text_summary-d323d693fd28"
+  },
+  {
+   "id": "eval-s20261213-text_summary-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.839,
+   "nearest_cosine_train_id": "ui-text_summary-aadd233aa4a6"
+  },
+  {
+   "id": "eval-s20261213-text_summary-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0032,
+   "nearest_train_id": "ui-text_summary-d7b8e3b406e2",
+   "nearest_cosine": 0.8331,
+   "nearest_cosine_train_id": "ui-text_summary-aadd233aa4a6"
+  },
+  {
+   "id": "eval-s20261213-text_summary-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6344,
+   "nearest_cosine_train_id": "ui-text_summary-86d300e23215"
+  },
+  {
+   "id": "eval-s20261213-text_summary-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6775,
+   "nearest_cosine_train_id": "ui-text_summary-86d300e23215"
+  },
+  {
+   "id": "eval-s20261213-text_summary-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6546,
+   "nearest_cosine_train_id": "ui-text_summary-86d300e23215"
+  },
+  {
+   "id": "eval-s20261213-text_summary-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6474,
+   "nearest_cosine_train_id": "ui-text_summary-a80c384250bd"
+  },
+  {
+   "id": "eval-s20261213-text_summary-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.595,
+   "nearest_cosine_train_id": "ui-text_summary-d323d693fd28"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0111,
+   "nearest_train_id": "ui-fitness_health-bd40b31d0737-rich",
+   "nearest_cosine": 0.9281,
+   "nearest_cosine_train_id": "ui-user_data_viz-5ed4bba59880"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6848,
+   "nearest_cosine_train_id": "ui-user_data_viz-5aec14b5ed5b"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0111,
+   "nearest_train_id": "ui-fitness_health-bd40b31d0737-rich",
+   "nearest_cosine": 0.9185,
+   "nearest_cosine_train_id": "ui-user_data_viz-5ed4bba59880"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0111,
+   "nearest_train_id": "ui-fitness_health-bd40b31d0737-rich",
+   "nearest_cosine": 0.9037,
+   "nearest_cosine_train_id": "ui-user_data_viz-fae779b49736"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.9109,
+   "nearest_cosine_train_id": "ui-user_data_viz-21b16ab941e0"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0115,
+   "nearest_train_id": "ui-calendar_agenda-2bea450e4593-rich",
+   "nearest_cosine": 0.8406,
+   "nearest_cosine_train_id": "ui-user_data_viz-270974134ccc"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0213,
+   "nearest_train_id": "ui-stock_market-b821d1d913c7-rich",
+   "nearest_cosine": 0.788,
+   "nearest_cosine_train_id": "ui-user_data_viz-270974134ccc"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0115,
+   "nearest_train_id": "ui-calendar_agenda-2bea450e4593-rich",
+   "nearest_cosine": 0.8206,
+   "nearest_cosine_train_id": "ui-user_data_viz-6fb91bf4aef7"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.8984,
+   "nearest_cosine_train_id": "ui-user_data_viz-bf17d2b01f96"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0115,
+   "nearest_train_id": "ui-calendar_agenda-2bea450e4593-rich",
+   "nearest_cosine": 0.7922,
+   "nearest_cosine_train_id": "ui-user_data_viz-270974134ccc"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0111,
+   "nearest_train_id": "ui-fitness_health-bd40b31d0737-rich",
+   "nearest_cosine": 0.9329,
+   "nearest_cosine_train_id": "ui-user_data_viz-5ed4bba59880"
+  },
+  {
+   "id": "eval-s20261213-user_data_viz-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0111,
+   "nearest_train_id": "ui-fitness_health-bd40b31d0737-rich",
+   "nearest_cosine": 0.9322,
+   "nearest_cosine_train_id": "ui-user_data_viz-5ed4bba59880"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7064,
+   "nearest_cosine_train_id": "ui-planning_calculator-54239ff9bbe0"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7554,
+   "nearest_cosine_train_id": "text-text_only-276845c58230"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7554,
+   "nearest_cosine_train_id": "text-text_only-276845c58230"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6622,
+   "nearest_cosine_train_id": "replay-numina-cot-100k-eb694b45cc1f"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6809,
+   "nearest_cosine_train_id": "replay-numina-cot-100k-eb694b45cc1f"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7554,
+   "nearest_cosine_train_id": "text-text_only-276845c58230"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6787,
+   "nearest_cosine_train_id": "replay-numina-cot-100k-eb694b45cc1f"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6866,
+   "nearest_cosine_train_id": "replay-numina-cot-100k-eb694b45cc1f"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7113,
+   "nearest_cosine_train_id": "ui-currency_crypto-065ec4e7e086-rich"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7349,
+   "nearest_cosine_train_id": "ui-planning_calculator-d8bc768866d4"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7433,
+   "nearest_cosine_train_id": "ui-planning_calculator-d8bc768866d4"
+  },
+  {
+   "id": "eval-s20261213-planning_calculator-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7469,
+   "nearest_cosine_train_id": "ui-planning_calculator-a65539b274fd"
+  },
+  {
+   "id": "eval-s20261213-recipe-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4577,
+   "nearest_cosine_train_id": "ui-how_to_guide-21c2c35fcfb2"
+  },
+  {
+   "id": "eval-s20261213-recipe-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.416,
+   "nearest_cosine_train_id": "ui-how_to_guide-b38a10bc9770"
+  },
+  {
+   "id": "eval-s20261213-recipe-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7717,
+   "nearest_cosine_train_id": "c-rare-planning_calculator-61f04b2d3b62"
+  },
+  {
+   "id": "eval-s20261213-recipe-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5878,
+   "nearest_cosine_train_id": "c-rare-expense_tracker-0623b52f764b"
+  },
+  {
+   "id": "eval-s20261213-recipe-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7264,
+   "nearest_cosine_train_id": "ui-project_tasks-9fa32a47f635-rich"
+  },
+  {
+   "id": "eval-s20261213-recipe-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4202,
+   "nearest_cosine_train_id": "replay-everyday-conversations-6017796ecbf1"
+  },
+  {
+   "id": "eval-s20261213-recipe-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7687,
+   "nearest_cosine_train_id": "c-rare-planning_calculator-61f04b2d3b62"
+  },
+  {
+   "id": "eval-s20261213-recipe-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6069,
+   "nearest_cosine_train_id": "ui-flight_search-7b2bb7f8192c-rich"
+  },
+  {
+   "id": "eval-s20261213-recipe-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4534,
+   "nearest_cosine_train_id": "toolcall-web_search-6d754c00050b"
+  },
+  {
+   "id": "eval-s20261213-recipe-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4142,
+   "nearest_cosine_train_id": "ui-web_search-real-f33222fd9212"
+  },
+  {
+   "id": "eval-s20261213-recipe-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5696,
+   "nearest_cosine_train_id": "ui-hotel_search-real-8415913d2b9a"
+  },
+  {
+   "id": "eval-s20261213-recipe-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6157,
+   "nearest_cosine_train_id": "ui-flight_search-7b2bb7f8192c-rich"
+  },
+  {
+   "id": "eval-s20261213-recipe-012",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3992,
+   "nearest_cosine_train_id": "ui-how_to_guide-b38a10bc9770"
+  },
+  {
+   "id": "eval-s20261213-recipe-013",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3472,
+   "nearest_cosine_train_id": "ui-how_to_guide-e9a2f5324f2b"
+  },
+  {
+   "id": "eval-s20261213-recipe-014",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.481,
+   "nearest_cosine_train_id": "toolcall-product_search-e2f376410437"
+  },
+  {
+   "id": "eval-s20261213-recipe-015",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6506,
+   "nearest_cosine_train_id": "ui-planning_calculator-5206479be11a"
+  },
+  {
+   "id": "eval-s20261213-recipe-016",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4161,
+   "nearest_cosine_train_id": "ui-web_search-real-1222ab75dcb5"
+  },
+  {
+   "id": "eval-s20261213-recipe-017",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.437,
+   "nearest_cosine_train_id": "ui-web_search-real-7103da3060a5"
+  },
+  {
+   "id": "eval-s20261213-recipe-018",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.494,
+   "nearest_cosine_train_id": "toolcall-web_search-6d754c00050b"
+  },
+  {
+   "id": "eval-s20261213-recipe-019",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5051,
+   "nearest_cosine_train_id": "text-text_only-ff23485000c0"
+  },
+  {
+   "id": "eval-s20261213-recipe-020",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4095,
+   "nearest_cosine_train_id": "ui-web_search-real-f33222fd9212"
+  },
+  {
+   "id": "eval-s20261213-recipe-021",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3912,
+   "nearest_cosine_train_id": "ui-how_to_guide-fdddec6a92cb"
+  },
+  {
+   "id": "eval-s20261213-recipe-022",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.411,
+   "nearest_cosine_train_id": "ui-web_search-real-f33222fd9212"
+  },
+  {
+   "id": "eval-s20261213-recipe-023",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3886,
+   "nearest_cosine_train_id": "replay-everyday-conversations-b603b31e8157"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4938,
+   "nearest_cosine_train_id": "replay-systemchats-30k-ca27fe6786ff"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5841,
+   "nearest_cosine_train_id": "ui-inbox_messages-c3409a5b3488-rich"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4458,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-d826f0a540d9"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5891,
+   "nearest_cosine_train_id": "replay-everyday-conversations-b8d392c2caa2"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.559,
+   "nearest_cosine_train_id": "fu-web_search-a6cf75c3ebd0-edit"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6212,
+   "nearest_cosine_train_id": "ui-expense_tracker-e60a2c1a1f67-rich"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3914,
+   "nearest_cosine_train_id": "ui-comparison-28d26d3e7847"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4534,
+   "nearest_cosine_train_id": "ui-project_tasks-a93a4a216544-rich"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5096,
+   "nearest_cosine_train_id": "ui-user_data_viz-a03c760f400c"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5675,
+   "nearest_cosine_train_id": "replay-systemchats-30k-3797c64a2894"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4125,
+   "nearest_cosine_train_id": "replay-everyday-conversations-9ee362360ac6"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6329,
+   "nearest_cosine_train_id": "replay-self-oss-instruct-d4f535697e25"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-012",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5876,
+   "nearest_cosine_train_id": "ui-hotel_search-c283508e9edd"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-013",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6621,
+   "nearest_cosine_train_id": "ui-user_data_viz-b91b262df15e"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-014",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5446,
+   "nearest_cosine_train_id": "ui-user_data_viz-b91b262df15e"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-015",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4939,
+   "nearest_cosine_train_id": "ui-planning_calculator-f497cacb5b0a"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-016",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4645,
+   "nearest_cosine_train_id": "fu-text_summary-1e85f0dc208c-click"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-017",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6632,
+   "nearest_cosine_train_id": "ui-text_summary-56a3c99554a0"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-018",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4738,
+   "nearest_cosine_train_id": "fu-weather_forecast-41c122eb74a5-edit"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-019",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5876,
+   "nearest_cosine_train_id": "ui-hotel_search-c283508e9edd"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-020",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5772,
+   "nearest_cosine_train_id": "ui-local_places-49adb2297117"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-021",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5631,
+   "nearest_cosine_train_id": "replay-systemchats-30k-3797c64a2894"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-022",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3958,
+   "nearest_cosine_train_id": "ui-comparison-28d26d3e7847"
+  },
+  {
+   "id": "eval-s20261213-quiz_flashcards-023",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4404,
+   "nearest_cosine_train_id": "fu-text_summary-1e85f0dc208c-click"
+  },
+  {
+   "id": "eval-s20261213-text_only-000",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6586,
+   "nearest_cosine_train_id": "text-text_only-3b3a7b7c68f6"
+  },
+  {
+   "id": "eval-s20261213-text_only-001",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6961,
+   "nearest_cosine_train_id": "ui-fitness_health-2cc9c5286172-rich"
+  },
+  {
+   "id": "eval-s20261213-text_only-002",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5215,
+   "nearest_cosine_train_id": "text-text_only-a8a110c523df"
+  },
+  {
+   "id": "eval-s20261213-text_only-003",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4558,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-886abdfb0943"
+  },
+  {
+   "id": "eval-s20261213-text_only-004",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6578,
+   "nearest_cosine_train_id": "ui-fitness_health-2cc9c5286172-rich"
+  },
+  {
+   "id": "eval-s20261213-text_only-005",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5081,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-b38a613a8904"
+  },
+  {
+   "id": "eval-s20261213-text_only-006",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5258,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-4d093cf878c5"
+  },
+  {
+   "id": "eval-s20261213-text_only-007",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.1667,
+   "nearest_train_id": "text-text_only-4b19f50d2ab5",
+   "nearest_cosine": 0.844,
+   "nearest_cosine_train_id": "text-text_only-4b19f50d2ab5"
+  },
+  {
+   "id": "eval-s20261213-text_only-008",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6801,
+   "nearest_cosine_train_id": "text-text_only-c47881461783"
+  },
+  {
+   "id": "eval-s20261213-text_only-009",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.3212,
+   "nearest_cosine_train_id": "ui-currency_crypto-d51cb1cb68b1-rich"
+  },
+  {
+   "id": "eval-s20261213-text_only-010",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4413,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-886abdfb0943"
+  },
+  {
+   "id": "eval-s20261213-text_only-011",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6789,
+   "nearest_cosine_train_id": "text-text_only-36e9c6a43bc7"
+  },
+  {
+   "id": "eval-s20261213-text_only-012",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5268,
+   "nearest_cosine_train_id": "text-text_only-22fdee387e09"
+  },
+  {
+   "id": "eval-s20261213-text_only-013",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5081,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-b38a613a8904"
+  },
+  {
+   "id": "eval-s20261213-text_only-014",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5268,
+   "nearest_cosine_train_id": "text-text_only-22fdee387e09"
+  },
+  {
+   "id": "eval-s20261213-text_only-015",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5174,
+   "nearest_cosine_train_id": "text-text_only-bfba329febe2"
+  },
+  {
+   "id": "eval-s20261213-text_only-016",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.6403,
+   "nearest_cosine_train_id": "ui-news_feed-real-c8097c17928b"
+  },
+  {
+   "id": "eval-s20261213-text_only-017",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.518,
+   "nearest_cosine_train_id": "text-text_only-f1403621f160"
+  },
+  {
+   "id": "eval-s20261213-text_only-018",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.7615,
+   "nearest_cosine_train_id": "text-text_only-867e53ed79d8"
+  },
+  {
+   "id": "eval-s20261213-text_only-019",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4768,
+   "nearest_cosine_train_id": "text-text_only-a8a110c523df"
+  },
+  {
+   "id": "eval-s20261213-text_only-020",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5258,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-4d093cf878c5"
+  },
+  {
+   "id": "eval-s20261213-text_only-021",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.5081,
+   "nearest_cosine_train_id": "replay-smol-magpie-ultra-b38a613a8904"
+  },
+  {
+   "id": "eval-s20261213-text_only-022",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.4928,
+   "nearest_cosine_train_id": "text-text_only-a8a110c523df"
+  },
+  {
+   "id": "eval-s20261213-text_only-023",
+   "exact": false,
+   "share_8grams_in_train": 0.0,
+   "nearest_jaccard_5gram": 0.0,
+   "nearest_train_id": null,
+   "nearest_cosine": 0.672,
+   "nearest_cosine_train_id": "text-text_only-d667d7069ef3"
+  }
+ ],
+ "embedding": "minishlab/potion-base-8M@bf8b056651a2c21b8d2565580b8569da283cab23",
+ "cosine_flag": 0.95,
+ "jaccard_flag": 0.5,
+ "max_nearest_cosine": 0.9329,
+ "mean_nearest_cosine": 0.6176,
+ "nearest_cosine_quantiles": {
+  "0.5": 0.6278,
+  "0.9": 0.767,
+  "0.99": 0.9113
+ },
+ "flagged_pairs": []
+}
