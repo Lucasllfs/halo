@@ -72,11 +72,13 @@ def main():
         name, _, config = name.partition("@")
         per = [run_richness(d, config or "trigger", classes, tok) for d in dirs.split(",")]
         img_used, img_n = sum(p["image_when_data"][0] for p in per), sum(p["image_when_data"][1] for p in per)
-        mean = lambda k: statistics.mean(p[k] for p in per if p[k] is not None)  # noqa: E731
+        def mean(key, fmt):
+            vals = [p[key] for p in per if p[key] is not None]
+            return format(statistics.mean(vals), fmt) if vals else "—"
+        image = f"{img_used}/{img_n} ({img_used / img_n:.0%})" if img_n else "—"
         out[name] = {"per_seed": per}
-        lines.append(f"| {name}{'@' + config if config else ''} | {len(per)} | {mean('valid_ui'):.1f} | "
-                     f"{mean('components'):.2f} | {img_used}/{img_n} ({img_used / img_n:.0%}) | "
-                     f"{mean('items_shown'):.3f} | {mean('ui_tokens'):.0f} |")
+        lines.append(f"| {name}{'@' + config if config else ''} | {len(per)} | {mean('valid_ui', '.1f')} | "
+                     f"{mean('components', '.2f')} | {image} | {mean('items_shown', '.3f')} | {mean('ui_tokens', '.0f')} |")
     Path(args.out).write_text("\n".join(lines) + "\n")
     Path(args.out).with_suffix(".json").write_text(json.dumps(out, indent=1) + "\n")
     print("\n".join(lines))
