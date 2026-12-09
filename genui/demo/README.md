@@ -25,8 +25,8 @@ through OpenRouter (`primeintellect/flex`, no fallbacks) with the recording's sa
 
 ## Showcase
 
-`showcase.json` (`build_showcase.py`): the six answers the site shows, hand-picked from the demo recording and from the
-final eval on real search data, each next to the base model's answer with no system prompt.
+`showcase.json` (`build_showcase.py`): the ten answers the site shows, hand-picked from the demo recording and from the
+final eval, each next to the base model's answer with no system prompt.
 
 ## Site (writeup and demo)
 

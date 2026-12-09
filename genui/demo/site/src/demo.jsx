@@ -62,16 +62,6 @@ function Side({ answer, title, subtitle, strong }) {
   );
 }
 
-// The tab names say what each example shows.
-const TABS = {
-  "eval-s20261213-weather_forecast-004": "Weather",
-  "eval-real-local_places-020": "Makerspaces",
-  "eval-s20261213-hotel_search-005": "Hotels",
-  "eval-real-local_places-008": "Gardens",
-  "eval-s20261213-expense_tracker-000": "Despesas (PT)",
-  "eval-s20261213-user_data_viz-011": "Your own data",
-};
-
 const fromHash = () => examples.findIndex((e) => `#ex=${e.id}` === window.location.hash);
 
 export function Demo() {
@@ -88,7 +78,7 @@ export function Demo() {
     <div className="demo" id="demo">
       <div className="segments" role="group" aria-label="Examples">
         {examples.map((e, i) => (
-          <button key={e.id} aria-pressed={i === index} onClick={() => setIndex(i)}>{TABS[e.id]}</button>
+          <button key={e.id} aria-pressed={i === index} onClick={() => setIndex(i)}>{e.tab}</button>
         ))}
       </div>
       <div className="fade" key={example.id}>
@@ -113,8 +103,10 @@ export function Demo() {
         </div>
       </div>
       <p className="note">
-        Examples picked from recorded answers of the fine-tune, one sample each; error rates are in Results. Makerspaces and
-        gardens come from real search results, with photos loaded from their sources; the others use mocked data. The text-only answers were recorded through OpenRouter.
+        Examples picked from recorded answers of the fine-tune, one sample each, to show different kinds of interface;
+        error rates are in Results. Makerspaces and Places to stay come from real search results, with photos loaded from
+        their sources; the other data is mocked or the model's own. The text-only answers were recorded through
+        OpenRouter. Buttons and quiz options are not wired to a model here.
       </p>
     </div>
   );

@@ -30,3 +30,7 @@ Chromium headless nos 64 exemplos, nos três lados: nenhum painel vazio, nenhum 
 ## Versão 3 (08/dez)
 
 A pedido do Lucas: seis exemplos escolhidos à mão (`demo/showcase.json`, `demo/build_showcase.py`), dois deles do eval com dados reais e fotos das fontes; sem comparação com o prompt longo, sem marcação de erros e sem filtros. Os textos foram aprovados pelo Lucas. A nota da demo diz que os exemplos são escolhidos.
+
+## Versão 4 (08/dez)
+
+Space, modelo, dataset e branch públicos. A pedido do Lucas, a demo passou a dez exemplos, um por tipo de interface (gráficos de linha, área e barra, galeria, cards com foto, quiz, abas, passos com código, receita, quadro de tarefas). O writeup deixou de prometer formulários: o modelo quase não os escreve.

@@ -1,7 +1,7 @@
-"""Builds the demo's examples (demo/showcase.json): a hand-picked set of recorded answers of the fine-tune next to the
-base model's answer with no system prompt. Answers come from the demo recording (examples.json, text_only.json) and from
-the final eval on real search data (eval/results/final/ours_real); the latter get their text answer through OpenRouter,
-with record_text.py's model, provider and sampling.
+"""Builds the demo's examples (demo/showcase.json): a hand-picked set of recorded answers of the fine-tune, one per kind
+of interface, next to the base model's answer with no system prompt. Answers come from the demo recording (examples.json,
+text_only.json) and from the final eval (eval/results/final/); the latter get their text answer through OpenRouter, with
+record_text.py's model, provider and sampling.
 
     OPENROUTER_API_KEY=... python genui/demo/build_showcase.py
 """
@@ -19,15 +19,19 @@ from record_text import MODEL, PROVIDER, SEED  # noqa: E402
 from sample_responses import build_messages  # noqa: E402
 
 OUT = HERE / "showcase.json"
-REAL = HERE.parent / "eval" / "results" / "final" / "ours_real"
-# (eval seed of the real-data answer, or None for the demo recording; item id)
+FINAL = HERE.parent / "eval" / "results" / "final"
+# (tab name, run under FINAL or None for the demo recording, item id)
 PICKS = [
-    (None, "eval-s20261213-weather_forecast-004"),
-    (1, "eval-real-local_places-020"),
-    (None, "eval-s20261213-hotel_search-005"),
-    (1, "eval-real-local_places-008"),
-    (None, "eval-s20261213-expense_tracker-000"),
-    (None, "eval-s20261213-user_data_viz-011"),
+    ("Weather", None, "eval-s20261213-weather_forecast-004"),
+    ("Makerspaces", "ours_real/seed1", "eval-real-local_places-020"),
+    ("Quiz", "ours_new/seed20261213", "eval-s20261213-quiz_flashcards-016"),
+    ("Itinerary", "ours/seed1", "eval-s1-travel_itinerary-006"),
+    ("How-to", "ours_new/seed20261213", "eval-s20261213-how_to_guide-001"),
+    ("Places to stay", "ours_real/seed0", "eval-real-hotel_search-003"),
+    ("Exchange rate", "ours/seed2", "eval-s2-currency_crypto-008"),
+    ("Recipe", "ours/seed2", "eval-s2-recipe-021"),
+    ("Despesas (PT)", None, "eval-s20261213-expense_tracker-000"),
+    ("Quadro (PT)", "ours/seed2", "eval-s2-project_tasks-000"),
 ]
 KEEP = ("content", "reasoning", "tool_calls", "prompt_tokens", "completion_tokens")
 
@@ -39,7 +43,9 @@ def rows(path):
 def text_answer(client, item, index):
     body = {"model": MODEL, "messages": build_messages(item, ""), "temperature": 0.8, "top_p": 0.95,
             "max_tokens": 8192, "seed": SEED + index, "reasoning": {"effort": "low"}, "usage": {"include": True},
-            "provider": {"order": [PROVIDER], "allow_fallbacks": False}, "tools": item["tools"]}
+            "provider": {"order": [PROVIDER], "allow_fallbacks": False}}
+    if item.get("tools"):
+        body["tools"] = item["tools"]
     data = client.post("/chat/completions", json=body).raise_for_status().json()
     if "error" in data:
         raise RuntimeError(data["error"])
@@ -58,24 +64,29 @@ def main():
     usd, examples = old["usd"], []
     headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}
     with httpx.Client(base_url="https://openrouter.ai/api/v1", headers=headers, timeout=600) as client:
-        for index, (seed, key) in enumerate(PICKS):
-            if seed is None:
+        for index, (tab, run, key) in enumerate(PICKS):
+            if run is None:
                 item = recorded[key]
                 ours, text, results = item["ours"], recorded_text[key], item["tool_results"]
+                request = item["request"]
             else:
-                item = next(r for r in rows(REAL / f"seed{seed}" / "items.jsonl") if r["id"] == key)
-                ours = next(r for r in rows(REAL / f"seed{seed}" / "responses_trigger.jsonl") if r["item_id"] == key)
-                results = [r["content"] for r in item["tool_results"]]
+                item = next(r for r in rows(FINAL / run / "items.jsonl") if r["id"] == key)
+                ours = next(r for r in rows(FINAL / run / "responses_trigger.jsonl") if r["item_id"] == key)
+                results, request = [r["content"] for r in item.get("tool_results") or []], item["user_request"]
                 text = kept.get(key)
                 if text is None:
                     text, cost = text_answer(client, item, index)
                     usd = round(usd + cost, 6)
             examples.append({
-                "id": key, "source": "demo recording" if seed is None else f"real-data eval, seed {seed}",
-                "family": item["family"], "language": item["language"],
-                "request": item["request"] if seed is None else item["user_request"], "tool_results": results,
+                "id": key, "tab": tab, "source": "demo recording" if run is None else f"final eval, {run}",
+                "real_data": bool(run and run.startswith("ours_real")), "family": item["family"],
+                "language": item["language"], "request": request, "tool_results": results,
                 "ours": {k: ours.get(k) for k in KEEP}, "text": {k: text.get(k) for k in KEEP},
             })
+            # Saved as it goes, so a rerun after a failed call keeps the answers already paid for.
+            done = {e["id"] for e in examples}
+            rest = [e for e in old["examples"] if e["id"] not in done]
+            OUT.write_text(json.dumps({"usd": usd, "examples": examples + rest}, ensure_ascii=False, indent=1) + "\n")
     OUT.write_text(json.dumps({"usd": usd, "examples": examples}, ensure_ascii=False, indent=1) + "\n")
     print(len(examples), "examples, text answers cost US$", usd)
 

@@ -8,7 +8,7 @@ I wanted that experience on a model you run yourself. It is a different way of u
 
 - Five hotels arrive as cards you can compare, with price, distance and rating in the same place on each.
 - A month of numbers arrives as a chart, with the peak and the drop visible at a glance.
-- A request that needs details arrives as a form to fill in.
+- A quiz arrives as options to click, and a trip as one tab per day.
 - A one-line question still gets a one-line answer.
 
 ### Why the long prompt is the wrong way to get there locally
@@ -205,7 +205,7 @@ It failed the rule and the submitted model is the SFT one. Over three seeds the 
 - Of the UIs it writes on generator items, a share of 0.824 parses, against 0.960 for the base with the full prompt.
 - Without the trigger, IFEval, MMLU-Pro and BFCL are slightly lower than the base model.
 - The UI Score is a heuristic of mine. Fact coverage and component fit are approximations, and component fit uses the same classes as the training filter. There is no human preference study.
-- The eval scores parsed programs and never renders them. In a separate recording of 64 requests, the renderer reported errors in 3 of the fine-tune's interfaces. The demo on this page shows six hand-picked answers.
+- The eval scores parsed programs and never renders them. In a separate recording of 64 requests, the renderer reported errors in 3 of the fine-tune's interfaces. The demo on this page shows ten hand-picked answers.
 - The generator, the training pipeline and the scorer have the same author.
 - Not tested: languages other than English and Portuguese, reasoning effort other than low for UI, long multi-turn chats.
 - Serving on the pinned vLLM image needs a Blackwell GPU.
