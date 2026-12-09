@@ -233,10 +233,10 @@ Sums of the session figures above; HF Jobs is at list price.
 | HF Jobs, CPU | 0.21 | | S1, S3, DPO round |
 | HF Jobs, all flavors | | 101.15 | 10.6067 + 4.0901 + 19.46 + 5.7473 + 30.2738 + 26.3335 + 4.6361 |
 | Nebius Token Factory | | 18.79 | 17.05 + 0.8111 + 0.9289 (about 0.02 more is not in a ledger) |
-| OpenRouter | | 9.50 | 9.47 + 0.0248 + 0.0006 (S5 text-only demo answers) |
+| OpenRouter | | 9.50 | 9.47 + 0.0248 + 0.0062 (S5 text-only demo answers) |
 | Baseten | | 9.14 | S2.5 |
 | Modal (CPU and memory) | | 0.12 | S1 (0.1155) |
 | Firecrawl | | | 4,950 credits, S2.5 |
 
 S5 (writeup site, static HF Space): no GPU. One paid API run, text-only answers for the demo on OpenRouter,
-US$ 0.0006 by the key's daily usage (`demo/text_only.json`, `demo/showcase.json`).
+US$ 0.0062 as billed per call (`demo/text_only.json`, `demo/showcase.json`).
