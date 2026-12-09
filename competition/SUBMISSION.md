@@ -63,7 +63,7 @@ MMLU-Pro, GSM8K and BFCL benchmarks. Data generators are listed in `finetune.gen
 - Fewer of its UIs parse: 0.824 against 0.960.
 - IFEval, MMLU-Pro and BFCL fall without the trigger.
 - A DPO round on top did not help (validation probe 0.775 against 0.793) and is not in the model.
-- Not tested: human preference, browser rendering, other languages than English and Portuguese, long multi-turn chats.
+- Not tested: human preference, browser rendering as part of the eval, other languages than English and Portuguese, long multi-turn chats.
 
 ## Acknowledgment
 

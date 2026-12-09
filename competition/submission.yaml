@@ -206,8 +206,8 @@ limitations: >-
   it writes parse, against 0.960 for the base with the full prompt. Without the trigger, the 3-seed means of
   IFEval (-0.0129), MMLU-Pro (-0.0113) and BFCL (-0.0311) are below the base model; GSM8K is not. A DPO round
   on top of the checkpoint did not help (validation probe 0.775 against 0.793) and is not part of the model.
-  Serving on the pinned vLLM image needs Blackwell. Not tested: human preference, rendering in a browser,
-  languages other than English and Portuguese, reasoning effort other than low for UI, long multi-turn chats,
+  Serving on the pinned vLLM image needs Blackwell. Not tested: human preference, rendering in a browser as
+  part of the eval (a separate recording of 64 requests had renderer errors in 3 interfaces), languages other than English and Portuguese, reasoning effort other than low for UI, long multi-turn chats,
   other serving engines. The UI Score is our own heuristic and the checkpoint was chosen on a validation probe
   of our own.
 # free form: where it does not help, what it costs, what you did not test
