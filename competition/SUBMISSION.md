@@ -52,6 +52,9 @@ The eval (`finetune.eval_command`) needs one **Blackwell GPU (RTX PRO 6000 or B2
 kernels; a generic vLLM nightly served the model on an H200 in a chat and tool-call probe only
 (`genui/eval/hopper_probe/`).
 
+Base with the full official prompt (the comparison in the table above): the same command with
+`--model thinkingmachines/Inkling-2-Mini` and `--run "run_eval.sh --label base --seed 0 --configs official"`.
+
 ## What it builds on
 
 Inkling 2 Mini (base and teacher), OpenUI, HuggingFaceTB/smoltalk prompts, minishlab/potion-base-8M, and the IFEval,
