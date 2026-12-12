@@ -1,0 +1,28 @@
+{
+ "base": "thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "adapter_sha256": "68240ce512a2904824c57e58598214ddf2abd633ff9b20c5e7245be73ea98198",
+ "scaling": 2.0,
+ "tensors_folded": 120,
+ "files": {
+  "model-00001-of-00001.safetensors": {
+   "tensors_folded": 120,
+   "base_sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+   "base_sha256_matches_hub": true,
+   "merged_sha256": "5afd6d2088ff82386032a392afc8d5658246e96497267d49e95aea1526deb505",
+   "expected_sha256": "301b2e81b84a0889a47c329dd414eb455dab9a1f3ac781ea68398ba11577c99f",
+   "equal": false,
+   "seconds": 1352.2
+  },
+  "mtp.safetensors": {
+   "tensors_folded": 0,
+   "base_sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+   "base_sha256_matches_hub": true,
+   "merged_sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+   "expected_sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2",
+   "equal": true,
+   "seconds": 26.7
+  }
+ },
+ "ok": false,
+ "seconds": 1383.3
+}

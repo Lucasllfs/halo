@@ -9,7 +9,8 @@
 #
 # Everything is written under GENUI_OUT (default $HALO_DATA_ROOT/genui-sft, else /tmp/genui-sft), outside the
 # repository: model/, data/, config.yaml, train.log, run/checkpoint-*/ and merged/. Nothing is uploaded. HF_TOKEN is
-# used only if it is set; the model and the data are public.
+# used only if it is set; the model and the data are public. With GENUI_ARTIFACTS_URL set, the data comes from that
+# file mirror instead of the Hub (genui/tools/fetch_artifacts.py, checked against genui/release/MANIFEST.sha256).
 set -euo pipefail
 
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -41,16 +42,19 @@ if got != want:
 EOF
 
 # 2. The pinned model and data.
-python - "$OUT" "$MODEL_ID" "$MODEL_REV" "$DATA_ID" "$DATA_REV" <<'EOF'
+python - "$OUT" "$MODEL_ID" "$MODEL_REV" "$DATA_ID" "$DATA_REV" "${GENUI_ARTIFACTS_URL:-}" <<'EOF'
 import sys
-from pathlib import Path
 from huggingface_hub import hf_hub_download, snapshot_download
-out, model_id, model_rev, data_id, data_rev = sys.argv[1:]
+out, model_id, model_rev, data_id, data_rev, mirror = sys.argv[1:]
 snapshot_download(model_id, revision=model_rev, local_dir=f"{out}/model", max_workers=16)
-for split in ("train", "validation"):
-    hf_hub_download(data_id, f"sft_v1/{split}.jsonl", repo_type="dataset", revision=data_rev, local_dir=f"{out}/data")
-print(f"[run_sft] model {model_id}@{model_rev[:8]}, data {data_id}@{data_rev[:8]}")
+if not mirror:
+    for split in ("train", "validation"):
+        hf_hub_download(data_id, f"sft_v1/{split}.jsonl", repo_type="dataset", revision=data_rev, local_dir=f"{out}/data")
+print(f"[run_sft] model {model_id}@{model_rev[:8]}, data {mirror or data_id + '@' + data_rev[:8]}")
 EOF
+if [ -n "${GENUI_ARTIFACTS_URL:-}" ]; then
+  python genui/tools/fetch_artifacts.py dataset --out "$OUT/data"
+fi
 
 # 3. The splits as one dataset (train, and validation as the eval set), as Halo loads a .jsonl.
 python - "$OUT" <<'EOF'
