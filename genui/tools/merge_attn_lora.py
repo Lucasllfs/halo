@@ -1,9 +1,9 @@
 """Fold an attention-only LoRA adapter into the original Inkling 2 release, keeping the release's own format.
 
-Only the BF16 attention tensors the adapter targets change: W' = bf16(W + scaling * B @ A), with the product and the
-sum in fp32 and one round-to-nearest-even at the end. Every other byte of the release (the packed NVFP4/FP8 experts,
-router, norms, embeddings, the MTP head, configs, tokenizer, chat template) is copied unchanged, so the result loads
-wherever the release loads (the same vLLM image, the same flags).
+Only the BF16 attention tensors the adapter targets change: W' = bf16(W + scaling * B @ A), with the product summed
+in rank order in fp32 (the same bytes on every host) and one round-to-nearest-even at the end. Every other byte of the
+release (the packed NVFP4/FP8 experts, router, norms, embeddings, the MTP head, configs, tokenizer, chat template) is
+copied unchanged, so the result loads wherever the release loads (the same vLLM image, the same flags).
 
     python merge_attn_lora.py merge  --base <release dir> --adapter <Halo/PEFT adapter dir> --out <new dir>
     python merge_attn_lora.py verify --base <release dir> --adapter <adapter dir> --merged <merged dir>
@@ -69,9 +69,13 @@ def read_tensor(path: Path, data_start: int, entry: dict) -> np.ndarray:
     start, end = entry["data_offsets"]
     with open(path, "rb") as f:
         f.seek(data_start + start)
-        raw = f.read(end - start)
-    arr = np.frombuffer(raw, dtype=NUMPY_DTYPES[dtype]).reshape(entry["shape"])
-    if dtype == "BF16":
+        return decode_tensor(f.read(end - start), entry)
+
+
+def decode_tensor(raw: bytes, entry: dict) -> np.ndarray:
+    """The raw bytes of a BF16, F16 or F32 tensor as float32."""
+    arr = np.frombuffer(raw, dtype=NUMPY_DTYPES[entry["dtype"]]).reshape(entry["shape"])
+    if entry["dtype"] == "BF16":
         return (arr.astype(np.uint32) << 16).view(np.float32)
     return arr.astype(np.float32)
 
@@ -156,12 +160,21 @@ def resolve_names(modules, tensors, name_map: dict[str, str] | None) -> dict[str
 def merged_bits(live: str, key: str, modules, tensors, scaling: float) -> tuple[np.ndarray, float]:
     """bf16 bits of W + scaling * B @ A, and the largest |delta| before rounding."""
     path, start, entry = tensors[key]
-    w = read_tensor(path, start, entry)
+    return fold(live, key, read_tensor(path, start, entry), modules, scaling)
+
+
+def fold(live: str, key: str, w: np.ndarray, modules, scaling: float) -> tuple[np.ndarray, float]:
+    """bf16 bits of w + scaling * B @ A for the adapter module ``live``, and the largest |delta| before rounding."""
     a = read_tensor(*modules[live]["A"])
     b = read_tensor(*modules[live]["B"])
     if b.shape[1] != a.shape[0] or (b.shape[0], a.shape[1]) != w.shape:
         raise ValueError(f"{live}: B{list(b.shape)} @ A{list(a.shape)} does not match {key}{list(w.shape)}")
-    delta = scaling * (b @ a)
+    # The rank-1 terms are summed in rank order in fp32: a BLAS sgemm picks its own order per host, and a last-bit
+    # difference in fp32 flips some bf16 roundings, so the merged bytes would depend on the machine.
+    delta = np.zeros(w.shape, dtype=np.float32)
+    for i in range(a.shape[0]):
+        delta += np.outer(b[:, i], a[i])
+    delta *= np.float32(scaling)
     return bf16_bits(w + delta), float(np.abs(delta).max())
 
 

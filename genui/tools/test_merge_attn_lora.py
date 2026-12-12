@@ -175,8 +175,29 @@ def test_refusals(tmp: Path):
     assert not (tmp / "o1").exists() and not (tmp / "o2").exists() and not (tmp / "o3").exists()
 
 
+def test_fold_sums_in_rank_order():
+    """fold must give the bits of an elementwise fp32 sum over the rank in order, whatever BLAS numpy links: an sgemm
+    sums in an order of its own, which flips a few bf16 roundings at this size."""
+    r, n_out, n_in, scaling = 32, 384, 512, 2.0
+    w = (RNG.standard_normal((n_out, n_in)) * 0.05).astype(np.float32)
+    a = RNG.standard_normal((r, n_in)).astype(np.float32)
+    b = (RNG.standard_normal((n_out, r)) * 1e-2).astype(np.float32)
+    real_read = m.read_tensor
+    m.read_tensor = lambda arr: arr
+    try:
+        bits, _ = m.fold("m", "k", w, {"m": {"A": (a,), "B": (b,)}}, scaling)
+    finally:
+        m.read_tensor = real_read
+    acc = np.zeros((n_out, n_in), dtype=np.float32)
+    for k in range(r):
+        acc = (acc + b[:, k : k + 1] * a[k : k + 1, :]).astype(np.float32)
+    assert (bits == m.bf16_bits(w + acc * np.float32(scaling))).all()
+
+
 if __name__ == "__main__":
     test_bf16_rounding()
+    test_fold_sums_in_rank_order()
+    print("ok test_fold_sums_in_rank_order")
     for test in (test_zero_adapter_is_identity, test_fold_and_untouched, test_verify_catches_tampering, test_refusals):
         with tempfile.TemporaryDirectory() as d:
             test(Path(d))
