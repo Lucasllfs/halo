@@ -7,6 +7,10 @@ tags: [openui, generative-ui, synthetic, tool-use]
 
 **Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/inkling-ui
 
+**Mirror:** every file of this repository at revision `fbf03228` is in `inkling-ui-data-fbf03228.tar.gz` of the release
+[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the submission repository, with the sha256 of each file;
+`sft_v1/train.jsonl` and `sft_v1/validation.jsonl` are also attached on their own.
+
 Data for teaching thinkingmachines/Inkling-2-Mini to answer chat requests with OpenUI Lang interfaces from a
 one-line trigger. Built for the White Circle Halo Competition (track ft-inkling). Code: `genui/data/` of the
 submission repository.

@@ -27,6 +27,10 @@ OpenUI mode: when an interface helps, answer with an openui-lang block.
 - Data: [`Lucasllfs/inkling-ui-data`](https://huggingface.co/datasets/Lucasllfs/inkling-ui-data), folder `sft_v1/`,
   revision `7705ce28`.
 - Files: the root holds the release with the adapter folded into its attention; `adapter/` holds the LoRA adapter.
+- Mirror: the adapter and this card are also in the release [`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the
+  submission repository, with `MANIFEST.sha256`. `python3 genui/tools/fetch_artifacts.py model --out <dir>` rebuilds
+  the root of this repository from the public base and that adapter; the merged files have the sha256 of the evaluated
+  model (`genui/train/logs/repro_final_sha256.txt`).
 
 ## Serving
 

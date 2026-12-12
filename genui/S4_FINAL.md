@@ -155,3 +155,12 @@ US$ 4,64 de GPU nesta sessão, a preço de lista, contra o teto de US$ 15 (`trai
 - `result`: baseline = base com o gatilho (0,0598); value = 642 com o gatilho (0,7481). A comparação com o base + prompt oficial está em `notes`.
 - Em branco, para depois: `writeup`, `finetune.post`, `trajectories`, `partner_tracks` (e a seção `partner`).
 - Para o Lucas confirmar: `builds_on`, `agents`, o nome do branch no fork público (`ft-inkling-genui`) e se entra em alguma trilha de parceiro.
+
+## Adendo (12 dez 2026): espelho fora do HF
+
+Em 10/dez o HF bloqueou a conta `Lucasllfs`; ela foi reativada em 12/dez, mas o modelo, o dataset e o Space seguem `disabled` (`resolve` dá 401 sem token; teste às 18:01 UTC). Nada foi enviado ao HF depois disso.
+
+- **Espelho:** Release `genui-final` do fork público (`https://github.com/Lucasllfs/halo/releases/tag/genui-final`), com o adaptador do `checkpoint-642`, o `sft_v1` (train e validation), o dataset inteiro na revisão `fbf03228` (171 arquivos, cada um casado pelo hash do Hub com uma cópia local), os dois cards, a cópia do site do Space e `release/MANIFEST.sha256`.
+- **Conferência:** `sft_v1/train.jsonl` e `validation.jsonl` baixados da revisão `7705ce28` (com token, só leitura) têm o mesmo sha256 da cópia local. `fetch_artifacts.py stream-verify` refez o merge com o base público `fcd43a42` passando em streaming, sem gravar o modelo: `model-00001-of-00001.safetensors` `301b2e81…` e `mtp.safetensors` `7c3b6513…`, iguais a `train/logs/repro_final_sha256.txt` (`train/logs/mirror_stream_verify.json`).
+- **Merge independente do BLAS:** a primeira tentativa no Mac deu `5afd6d20…` (`train/logs/mirror_stream_verify_blas_matmul.json`). Num tensor da camada 0 (`wq_du`), 8 de 7.077.888 elementos arredondavam para outro bf16: o `b @ a` do Accelerate soma em outra ordem. `merge_attn_lora.py` passou a somar os termos de posto 1 em ordem, em fp32, o que reproduz o tensor do Hub sem diferença; o teste novo falha com o `b @ a` antigo.
+- **Comandos sem o HF da conta:** `genui/tools/fetch_artifacts.py` (adaptador, dataset, modelo), `genui/eval/eval_from_artifacts.py` (refaz o modelo e chama `serve_and_eval.py` com o diretório local) e `GENUI_ARTIFACTS_URL` no `run_sft.sh`. Testados sem GPU: o fetch por URL local, a recusa de arquivo adulterado e o merge em streaming. **Não testados:** o `eval_from_artifacts.py` servindo no vLLM e o `run_sft.sh` com o espelho.

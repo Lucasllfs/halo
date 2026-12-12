@@ -55,6 +55,13 @@ kernels; a generic vLLM nightly served the model on an H200 in a chat and tool-c
 Base with the full official prompt (the comparison in the table above): the same command with
 `--model thinkingmachines/Inkling-2-Mini` and `--run "run_eval.sh --label base --seed 0 --configs official"`.
 
+Mirror: the adapter, the full dataset and the cards are also in the release
+[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the public fork, with the same sha256 as on the Hub.
+`python3 genui/tools/fetch_artifacts.py model --out <dir>` rebuilds the evaluated model from the public base and that
+adapter and checks it against `genui/train/logs/repro_final_sha256.txt`. With
+`GENUI_ARTIFACTS_URL=https://github.com/Lucasllfs/halo/releases/download/genui-final`, `run_sft.sh` takes the data from
+the mirror.
+
 ## What it builds on
 
 Inkling 2 Mini (base and teacher), OpenUI, HuggingFaceTB/smoltalk prompts, minishlab/potion-base-8M, and the IFEval,

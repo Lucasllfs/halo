@@ -202,7 +202,9 @@ notes: >-
   fcd43a42). Measured on one RTX PRO
   6000: server start 344.1 s with the model download, then 267.8 to 466.3 s per seed, scoring included. The
   training command needs the dataset to be public (or HF_TOKEN) and the Halo hopper-1.3.0 image with the
-  checkout at /workspace.
+  checkout at /workspace. A mirror of the adapter, the full dataset and the cards is the release genui-final of
+  the public fork (https://github.com/Lucasllfs/halo/releases/tag/genui-final), with the same sha256 as on the Hub; the model rebuilt from it by
+  genui/tools/fetch_artifacts.py has the sha256 of the evaluated model (genui/train/logs/mirror_stream_verify.json).
 # free form: anything else the judges should know
 limitations: >-
   Below the base model with the full prompt on request families held out of training (0.5848 against 0.7717;
