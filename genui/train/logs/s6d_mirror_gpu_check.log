@@ -1,0 +1,55 @@
+# S6d (13 Dec 2026): finetune.eval_command and run.command of commit 344631ef, end to end on HF Jobs.
+# Code: GitHub archive of 344631ef (no token); adapter and data: Release genui-final; base: public Hub, fcd43a42.
+# Plain jobs: no secrets, no volumes, no exposed ports. Lines below are copied from each job's log.
+
+## Job 6b1f216483f78225c4a36b19, rtx-pro-6000, vllm/vllm-openai@sha256:a485440c...f6bc
+# eval_command as in the manifest, from the checkout root. A vllm wrapper on PATH, outside the checkout,
+# replaced --host 0.0.0.0 with 127.0.0.1; no other argument changed.
+[s6d] start 2026-12-13T22:51:19Z
+[s6d] 76836d3e5732aee8 genui/train/run_sft.sh
+[s6d] 37daca0a3f0bfe38 genui/tools/fetch_artifacts.py
+[s6d] 4c2ad62d24b52e05 genui/eval/eval_from_artifacts.py
+[s6d] 2ec05dd24c3a0944 genui/release/MANIFEST.sha256
+[s6d] 78e5ad27a774c1f1 genui/tools/vllm_session.py
+[s6d] vllm wrapper -> /usr/local/bin/vllm
+[s6d] eval_command start 2026-12-13T22:51:24Z
+[fetch] base thinkingmachines/Inkling-2-Mini@fcd43a42 in /tmp/genui-model/base, every file matches the Hub's hash
+[fetch] adapter/adapter_model.safetensors: sha256 68240ce512a2 ok
+[fetch] adapter/adapter_config.json: sha256 6bed5a3313cd ok
+[fetch] merged/model-00001-of-00001.safetensors: sha256 301b2e81b84a = the evaluated model
+[fetch] merged/mtp.safetensors: sha256 7c3b651317f0 = the evaluated model
+[vllm] (APIServer pid=601) INFO 12-13 22:58:58 [entry.py:139] Starting vLLM server on http://127.0.0.1:8000
+[genui] vllm healthy after 328.9 s
+[genui] {"run": "run_eval.sh --label ours --seed 0 --configs trigger", "rc": 0, "seconds": 452.3}
+[s6d] eval_command rc=0 after 909 s, 2026-12-13T23:06:33Z
+[s6d] RESULT {"n_items": 396, "ui_score": 0.7432, "ui_score_ci95": [0.7032, 0.7842], "seen": 0.7913, "reserved": 0.5929, "api_errors": 0, "mode_conformity": 0.9293, "valid": 0.8227, "timings": {"trigger": {"requests": 396, "wall_s": 449.1}, "scoring_s": 0.9}}
+
+## Job 6b1f251683f78225c4a3754f, h200, public.ecr.aws/whitecircle/halo:hopper-1.3.0, checkout at /workspace
+# run.command with --max_steps=10 and SFT_CHECKPOINT=10 (a 10-step run has no checkpoint-642 to merge).
+[s6d] start 2026-12-13T23:07:07Z
+[s6d] 76836d3e5732aee8 genui/train/run_sft.sh
+[s6d] 37daca0a3f0bfe38 genui/tools/fetch_artifacts.py
+[s6d] 2ec05dd24c3a0944 genui/release/MANIFEST.sha256
+[s6d] c15d46c3392f0a70 genui/train/inkling2-mini-genui-sft.yaml
+[s6d] run.command start 2026-12-13T23:07:17Z
+[run_sft] repo /workspace at no git, outputs in /tmp/genui-sft
+[run_sft] halo from /workspace/halo/__init__.py
+[run_sft] model thinkingmachines/Inkling-2-Mini@fcd43a42, data https://github.com/Lucasllfs/halo/releases/download/genui-final
+[fetch] sft_v1/train.jsonl: sha256 db694091c3aa ok
+[fetch] sft_v1/validation.jsonl: sha256 40c807f04e47 ok
+[run_sft] rows: {'train': 11561, 'validation': 638}
+[run_sft] label check: 64 rows, final turn with reasoning in the loss, 0 problems
+{"out": "/tmp/genui-sft/merged", "tensors_changed": 120, "scaling": 2.0, "elements_changed": 272334613}
+[run_sft] done: adapter /tmp/genui-sft/run/checkpoint-10, merged model /tmp/genui-sft/merged
+[s6d] run.command rc=0 after 964 s, 2026-12-13T23:23:21Z
+db694091c3aab584309b13427983c9adaa7c85c65d8fe5a690639787ab18ad2e  /tmp/genui-sft/data/sft_v1/train.jsonl
+40c807f04e47242eb3f53db418643f49b9062936217db989f5517805a0251a6c  /tmp/genui-sft/data/sft_v1/validation.jsonl
+# loss and eval lines, in log order, repeats removed (eval every 2 steps, loss logged at steps 5 and 10):
+{'eval_loss': '0.5142', 'eval_model_preparation_time': '0.0174'
+{'eval_loss': '0.4657', 'eval_model_preparation_time': '0.0174'
+{'loss': '0.4957', 'grad_norm': '0.3691', 'learning_rate': '0.00015'
+{'eval_loss': '0.4494', 'eval_model_preparation_time': '0.0174'
+{'eval_loss': '0.4421', 'eval_model_preparation_time': '0.0174'
+{'loss': '0.4655', 'grad_norm': '0.3877', 'learning_rate': '6.031e-06'
+{'eval_loss': '0.4401', 'eval_model_preparation_time': '0.0174'
+{'train_runtime': '839.5', 'train_samples_per_second': '0.048'

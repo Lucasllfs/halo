@@ -174,3 +174,5 @@ Em 10/dez o HF bloqueou a conta `Lucasllfs`; ela foi reativada em 12/dez, mas o 
 - Space `Lucasllfs/intelligent-ui` (commit `495e4b71`): o site refeito com os links novos.
 
 Os 181 arquivos baixados sem token têm o sha256 esperado (`backup/republish/upload_hf.py verify`: ok 181, bad 0). Na Release `genui-final` foram trocados os dois cards, `writeup-site.tar.gz` e `MANIFEST.sha256`; os 10 arquivos conferem sem token. O manifesto passou ao caminho B: `eval_command` e `run.command` buscam o adaptador e os dados na Release.
+
+**Teste em GPU (13 dez, S6d):** o `finetune.eval_command` do commit `344631ef` rodou inteiro num RTX PRO 6000 (job `6b1f2164`), com o vLLM ouvindo em 127.0.0.1 em vez de 0.0.0.0 (wrapper fora do checkout, ver o log), refez o modelo a partir da Release com o sha256 do modelo avaliado e deu UI Score 0,7432 na seed 0 (0,7836 no `final_642`), e o `run.command` com `--max_steps=10` e `SFT_CHECKPOINT=10` rodou num H200 (job `6b1f2516`): dados da Release com o sha256 certo, 10 passos e merge concluído (`train/logs/s6d_mirror_gpu_check.log`).
