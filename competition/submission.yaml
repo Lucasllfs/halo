@@ -134,7 +134,7 @@ finetune:
                         # models that generated the data, each as "<service>: <model>"
   eval_command: 'python3 genui/eval/eval_from_artifacts.py --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"'      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "genui/eval/gen_items.py (items generated from the seed) and genui/eval/real/items.jsonl; results in genui/eval/results/"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/lucaslima_lfs/status/2132194200129011757"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -210,6 +210,7 @@ notes: >-
   the adapter and the data from the release genui-final of the public fork
   (https://github.com/Lucasllfs/halo/releases/tag/genui-final), whose files have the same sha256 as the Hub copies; the model rebuilt from it by
   genui/tools/fetch_artifacts.py has the sha256 of the evaluated model (genui/train/logs/mirror_stream_verify.json).
+  Coding-agent sessions (Claude Code) were used and are not submitted.
 # free form: anything else the judges should know
 limitations: >-
   Below the base model with the full prompt on request families held out of training (0.5848 against 0.7717;
