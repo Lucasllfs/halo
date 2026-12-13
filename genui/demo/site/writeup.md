@@ -253,6 +253,7 @@ For the base model run `genui/eval/serve_and_eval.py` with the same arguments, `
 |---|---|---|
 | [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (Apache-2.0) | revision `fcd43a42` | base model, teacher, baseline |
 | [OpenUI](https://github.com/thesysdev/openui) (MIT) | lang-core 1.2.1, react-lang 1.2.1, react-ui 0.20.3 | library, official prompt, parser, this demo |
+| [Poppins](https://fonts.google.com/specimen/Poppins) via @fontsource/poppins (SIL OFL 1.1) | 5.3.1 | this page's font |
 | [Halo](https://github.com/whitecircle/halo) | `competition` at `71fadc48`, image `hopper-1.3.0` | training |
 | vLLM | image digest `a485440c…`, 0.1.dev25855+g7cb5dae22 | serving, sampling, eval |
 | MiniMax-M3.1-Flash (Nebius) | | scenario generation, rare-component scenarios |

@@ -1,4 +1,7 @@
 import { ThemeProvider } from "@openuidev/react-ui/ThemeProvider";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
 import "@openuidev/react-ui/index.css";
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -7,11 +10,12 @@ import remarkGfm from "remark-gfm";
 import writeup from "../writeup.md?raw";
 import { Chart } from "./charts.jsx";
 import { Demo } from "./demo.jsx";
+import { Hero } from "./hero.jsx";
 import "./style.css";
 
-const GRAYS = ["#111111", "#8a8a8a", "#c4c4c4", "#4d4d4d", "#a8a8a8", "#dcdcdc", "#2e2e2e", "#6b6b6b"];
-const THEME = Object.fromEntries(["default", "area", "bar", "horizontalBar", "line", "pie", "radar", "radial"]
-  .map((name) => [`${name}ChartPalette`, GRAYS]));
+const CHARTS = ["default", "area", "bar", "horizontalBar", "line", "pie", "radar", "radial"];
+const PALETTE = ["#6d4aff", "#ff6a3d", "#14806f", "#111111", "#2b7fff", "#f5b400", "#c2185b", "#8a8a8a"];
+const THEME = Object.fromEntries(CHARTS.map((name) => [`${name}ChartPalette`, PALETTE]));
 
 const slug = (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -26,7 +30,6 @@ const SPLIT = writeup.indexOf("## 2.");
 const OPENING = writeup.slice(0, SPLIT);
 const BLOCKS = writeup.slice(SPLIT).split(/^<!-- chart:(\w+) -->$/m);
 
-const SECTIONS = [...writeup.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
 
 function App() {
   useEffect(() => {
@@ -41,37 +44,38 @@ function App() {
     document.getElementById(id).scrollIntoView({ behavior: "smooth" });
   };
   return (
-    <>
+    <ThemeProvider mode="light" lightTheme={THEME}>
+      <nav className="topbar">
+        <span className="brand"><i />Inkling 2 Mini</span>
+        <span className="links">
+          <a href="#demo" onClick={jump("demo")}>Demo</a>
+          <a href="#writeup" onClick={jump("writeup")}>Writeup</a>
+          <a href="https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui">Model</a>
+          <a href="https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data">Dataset</a>
+          <a href="https://github.com/Lucasllfs/halo/tree/ft-inkling-genui/genui">Code</a>
+        </span>
+      </nav>
       <header className="hero">
         <p className="eyebrow">Halo Competition · ft-inkling</p>
-        <h1>Generative UI for local models</h1>
-        <p className="lede">
-          ChatGPT now answers with charts, cards and forms. This is Inkling 2 Mini, an open model you can host yourself,
-          fine-tuned with Halo to do the same from one line of system prompt.
-        </p>
-        <div className="stats">
-          <div><strong>18</strong><span>tokens of system prompt, in place of OpenUI's 16,660</span></div>
-          <div><strong>0.043 s</strong><span>median first token, against 0.808 s with the long prompt and no prefix cache</span></div>
-          <div><strong>0.7481</strong><span>UI Score, on par with the long prompt's 0.7549</span></div>
+        <h1>Generative UI<br /><span>for local models</span></h1>
+        <p className="lede">An open model that answers with interfaces, from one line of system prompt.</p>
+        <div className="cta">
+          <a className="btn dark" href="#demo" onClick={jump("demo")}>See real answers</a>
+          <a className="btn" href="#writeup" onClick={jump("writeup")}>Read the writeup</a>
         </div>
-        <nav>
-          <a href="#demo" onClick={jump("demo")}>Demo</a>
-          {SECTIONS.map((s) => <a key={s} href={`#${slug(s)}`} onClick={jump(slug(s))}>{s.replace(/^\d+\.\s*/, "")}</a>)}
-        </nav>
       </header>
+      <Hero />
       <main>
         <Demo />
-        <article>
+        <article id="writeup">
           <div className="opening"><Markdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>{OPENING}</Markdown></div>
           {BLOCKS.map((block, i) => (i % 2
             ? <Chart key={i} name={block} />
             : <Markdown key={i} remarkPlugins={[remarkGfm]} components={COMPONENTS}>{block}</Markdown>))}
         </article>
       </main>
-    </>
+    </ThemeProvider>
   );
 }
 
-createRoot(document.getElementById("root")).render(
-  <ThemeProvider mode="light" lightTheme={THEME}><App /></ThemeProvider>,
-);
+createRoot(document.getElementById("root")).render(<App />);

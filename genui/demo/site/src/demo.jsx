@@ -31,7 +31,7 @@ function Clamp({ children }) {
 function Side({ answer, title, subtitle, strong }) {
   const [open, setOpen] = useState(false);
   return (
-    <section className="side">
+    <section className={`side${strong ? " ours" : ""}`}>
       <header className={`badge${strong ? " strong" : ""}`}>
         <div>
           <h3>{title}</h3>
@@ -76,6 +76,11 @@ export function Demo() {
 
   return (
     <div className="demo" id="demo">
+      <div className="section-head">
+        <p className="eyebrow">Recorded answers</p>
+        <h2>Same model, same question</h2>
+        <p>Left, no system prompt. Right, the fine-tune with its 18-token line, rendered by OpenUI.</p>
+      </div>
       <div className="segments" role="group" aria-label="Examples">
         {examples.map((e, i) => (
           <button key={e.id} aria-pressed={i === index} onClick={() => setIndex(i)}>{e.tab}</button>
