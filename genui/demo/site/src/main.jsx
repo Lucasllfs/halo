@@ -11,6 +11,10 @@ import writeup from "../writeup.md?raw";
 import { Chart } from "./charts.jsx";
 import { Demo } from "./demo.jsx";
 import { Hero } from "./hero.jsx";
+import newspaper from "./assets/newspaper.webp";
+import newspaperSmall from "./assets/newspaper-sm.webp";
+import explainer from "./assets/explainer.mp4";
+import explainerPoster from "./assets/explainer-poster.jpg";
 import "./style.css";
 
 const CHARTS = ["default", "area", "bar", "horizontalBar", "line", "pie", "radar", "radial"];
@@ -45,25 +49,35 @@ function App() {
   };
   return (
     <ThemeProvider mode="light" lightTheme={THEME}>
-      <nav className="topbar">
-        <span className="brand"><i />Inkling 2 Mini</span>
-        <span className="links">
-          <a href="#demo" onClick={jump("demo")}>Demo</a>
-          <a href="#writeup" onClick={jump("writeup")}>Writeup</a>
-          <a href="https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui">Model</a>
-          <a href="https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data">Dataset</a>
-          <a href="https://github.com/Lucasllfs/halo/tree/ft-inkling-genui/genui">Code</a>
-        </span>
-      </nav>
-      <header className="hero">
-        <p className="eyebrow">Halo Competition · ft-inkling</p>
-        <h1>Generative UI<br /><span>for local models</span></h1>
+      <header className="cover">
+        <nav className="topbar">
+          <span className="brand"><i />Inkling 2 Mini</span>
+          <span className="links">
+            <a href="#demo" onClick={jump("demo")}>Demo</a>
+            <a href="#writeup" onClick={jump("writeup")}>Writeup</a>
+            <a href="https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui">Model</a>
+            <a href="https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data">Dataset</a>
+            <a href="https://github.com/Lucasllfs/halo/tree/ft-inkling-genui/genui">Code</a>
+          </span>
+        </nav>
+        <img className="cover-art" src={newspaper} srcSet={`${newspaperSmall} 669w, ${newspaper} 1004w`}
+          sizes="(max-width: 860px) 92vw, 640px" alt="" fetchpriority="high" />
+        <div className="cover-text">
+          <p className="eyebrow">Halo Competition · ft-inkling</p>
+          <h1>Generative UI<br />for local models</h1>
+        </div>
+      </header>
+      <section className="intro">
         <p className="lede">An open model that answers with interfaces, from one line of system prompt.</p>
         <div className="cta">
           <a className="btn dark" href="#demo" onClick={jump("demo")}>See real answers</a>
           <a className="btn" href="#writeup" onClick={jump("writeup")}>Read the writeup</a>
         </div>
-      </header>
+      </section>
+      <section className="film">
+        <video controls playsInline preload="metadata" poster={explainerPoster} src={explainer} />
+        <p className="caption">The project in two minutes, with the recorded answers and the scores from the writeup.</p>
+      </section>
       <Hero />
       <main>
         <Demo />
