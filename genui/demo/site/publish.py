@@ -10,7 +10,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 HERE = Path(__file__).resolve().parent
-REPO = "Lucasllfs/inkling-ui"
+REPO = "Lucasllfs/intelligent-ui"
 
 api = HfApi()
 api.create_repo(REPO, repo_type="space", space_sdk="static", private=True, exist_ok=True)

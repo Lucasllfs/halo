@@ -5,9 +5,13 @@ tags: [openui, generative-ui, synthetic, tool-use]
 ---
 # Inkling-UI data
 
-**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/inkling-ui
+**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/intelligent-ui
 
-**Mirror:** every file of this repository at revision `fbf03228` is in `inkling-ui-data-fbf03228.tar.gz` of the release
+**Model:** https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui
+
+**History and mirror:** these files were first published as `Lucasllfs/inkling-ui-data`, which has been disabled on
+Hugging Face since Dec 10, 2026. Every file here is the file of that repository at revision `fbf03228`, byte for byte,
+except this card. All of them, the old card included, are in `inkling-ui-data-fbf03228.tar.gz` of the release
 [`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the submission repository, with the sha256 of each file;
 `sft_v1/train.jsonl` and `sft_v1/validation.jsonl` are also attached on their own.
 

@@ -58,7 +58,7 @@ base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "SFT_CHECKPOINT=642 bash genui/train/run_sft.sh"       # ONE command that reproduces your result
+  command: "GENUI_ARTIFACTS_URL=https://github.com/Lucasllfs/halo/releases/download/genui-final SFT_CHECKPOINT=642 bash genui/train/run_sft.sh"       # ONE command that reproduces your result
   config: "genui/train/inkling2-mini-genui-sft.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -115,11 +115,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/Lucasllfs/inkling-2-mini-openui"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "genui/train/inkling2-mini-genui-sft.yaml"            # path of the Halo config you trained with
   command: "SFT_CHECKPOINT=642 bash genui/train/run_sft.sh"           # the training command you ran. Its seed goes in result.seed.
-  dataset: "https://huggingface.co/datasets/Lucasllfs/inkling-ui-data"           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "genui/data/"      # path of the code that generated it
   generated_with:
     - "Nebius Token Factory: MiniMaxAI/MiniMax-M3.1-Flash"
@@ -132,7 +132,7 @@ finetune:
     - "OpenRouter: thinkingmachines/inkling-2-mini"
     - "Hugging Face Jobs, self-served vLLM: thinkingmachines/Inkling-2-Mini"
                         # models that generated the data, each as "<service>: <model>"
-  eval_command: 'python3 genui/eval/serve_and_eval.py --model Lucasllfs/inkling-2-mini-openui --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"'      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: 'python3 genui/eval/eval_from_artifacts.py --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"'      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "genui/eval/gen_items.py (items generated from the seed) and genui/eval/real/items.jsonl; results in genui/eval/results/"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -144,7 +144,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Nebius Token Factory: scenario generation and reasoning rewrite. Baseten: scenario enrichment, required facts and design examples. OpenRouter: Inkling 2 Mini as teacher and the text-only demo answers. Firecrawl: real search and page data for training and eval. Amounts in the writeup, section Platforms used."          # which partner platforms you used, and for what
-  url: "https://huggingface.co/spaces/Lucasllfs/inkling-ui"           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/Lucasllfs/intelligent-ui"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -179,7 +179,7 @@ builds_on:
   - "https://huggingface.co/minishlab/potion-base-8M (embeddings of the train/eval duplicate check)"
   - "IFEval (checker vendored in genui/eval/general/vendor), MMLU-Pro, GSM8K and BFCL v3 (general suite)"
                     # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "https://huggingface.co/spaces/Lucasllfs/inkling-ui"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/Lucasllfs/intelligent-ui"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -195,15 +195,20 @@ notes: >-
   0.7105; real items, base 0.6065 and ours 0.8194. So ours does not beat the long prompt on the generator items
   and does on the real-data items. eval_command runs inside
   vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc from the repository
-  root; for the base model use --model thinkingmachines/Inkling-2-Mini and --label base. The base with the full
+  root; for the base model run genui/eval/serve_and_eval.py with --model thinkingmachines/Inkling-2-Mini and --label
+  base and the same other arguments. The base with the full
   official prompt, seed 0: python3 genui/eval/serve_and_eval.py --model thinkingmachines/Inkling-2-Mini --work
   /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label base --seed 0 --configs official"
   (seeds 1 and 2 with --seed 1 and --seed 2; this form does not pin the base revision, and our base runs used
   fcd43a42). Measured on one RTX PRO
-  6000: server start 344.1 s with the model download, then 267.8 to 466.3 s per seed, scoring included. The
-  training command needs the dataset to be public (or HF_TOKEN) and the Halo hopper-1.3.0 image with the
-  checkout at /workspace. A mirror of the adapter, the full dataset and the cards is the release genui-final of
-  the public fork (https://github.com/Lucasllfs/halo/releases/tag/genui-final), with the same sha256 as on the Hub; the model rebuilt from it by
+  6000: server start 344.1 s with the model download, then 267.8 to 466.3 s per seed, scoring included; those
+  times are from serving the Hub copy, and the rebuild that eval_command adds (base download, merge, hash check)
+  was not timed on a GPU host. The training command needs the Halo hopper-1.3.0 image with the checkout at
+  /workspace. The first model, dataset and Space repositories on Hugging Face (Lucasllfs/inkling-2-mini-openui,
+  Lucasllfs/inkling-ui-data, Lucasllfs/inkling-ui) have been disabled since Dec 10; the adapter, the data and the
+  writeup are republished at the checkpoint, dataset and writeup addresses above. eval_command and run.command take
+  the adapter and the data from the release genui-final of the public fork
+  (https://github.com/Lucasllfs/halo/releases/tag/genui-final), whose files have the same sha256 as the Hub copies; the model rebuilt from it by
   genui/tools/fetch_artifacts.py has the sha256 of the evaluated model (genui/train/logs/mirror_stream_verify.json).
 # free form: anything else the judges should know
 limitations: >-

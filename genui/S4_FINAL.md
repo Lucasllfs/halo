@@ -164,3 +164,13 @@ Em 10/dez o HF bloqueou a conta `Lucasllfs`; ela foi reativada em 12/dez, mas o 
 - **Conferência:** `sft_v1/train.jsonl` e `validation.jsonl` baixados da revisão `7705ce28` (com token, só leitura) têm o mesmo sha256 da cópia local. `fetch_artifacts.py stream-verify` refez o merge com o base público `fcd43a42` passando em streaming, sem gravar o modelo: `model-00001-of-00001.safetensors` `301b2e81…` e `mtp.safetensors` `7c3b6513…`, iguais a `train/logs/repro_final_sha256.txt` (`train/logs/mirror_stream_verify.json`).
 - **Merge independente do BLAS:** a primeira tentativa no Mac deu `5afd6d20…` (`train/logs/mirror_stream_verify_blas_matmul.json`). Num tensor da camada 0 (`wq_du`), 8 de 7.077.888 elementos arredondavam para outro bf16: o `b @ a` do Accelerate soma em outra ordem. `merge_attn_lora.py` passou a somar os termos de posto 1 em ordem, em fp32, o que reproduz o tensor do Hub sem diferença; o teste novo falha com o `b @ a` antigo.
 - **Comandos sem o HF da conta:** `genui/tools/fetch_artifacts.py` (adaptador, dataset, modelo), `genui/eval/eval_from_artifacts.py` (refaz o modelo e chama `serve_and_eval.py` com o diretório local) e `GENUI_ARTIFACTS_URL` no `run_sft.sh`. Testados sem GPU: o fetch por URL local, a recusa de arquivo adulterado e o merge em streaming. **Não testados:** o `eval_from_artifacts.py` servindo no vLLM e o `run_sft.sh` com o espelho.
+
+## Adendo (13 dez 2026): republicação no HF
+
+Às 17:56 UTC os três repos originais seguiam `disabled`, sem resposta do HF. Antes do upload, o Lucas avisou o HF no caso N5KXZL-LVD05 (cópia para halo@whitecircle.ai) e o mesmo conteúdo foi republicado, do Mac e sem Jobs, em repos públicos novos:
+
+- modelo `Lucasllfs/inkling-2-mini-intelligent-ui` (commit `0974ed1f`): o adaptador `68240ce5…`, `adapter_config.json`, `genui_merge.json` e o card. O modelo fundido (19,5 GB) não foi reenviado; `fetch_artifacts.py model` o refaz e confere o sha256;
+- dataset `Lucasllfs/intelligent-ui-data` (commit `9da89fea`): os 171 arquivos da revisão `fbf03228`, só o card novo;
+- Space `Lucasllfs/intelligent-ui` (commit `495e4b71`): o site refeito com os links novos.
+
+Os 181 arquivos baixados sem token têm o sha256 esperado (`backup/republish/upload_hf.py verify`: ok 181, bad 0). Na Release `genui-final` foram trocados os dois cards, `writeup-site.tar.gz` e `MANIFEST.sha256`; os 10 arquivos conferem sem token. O manifesto passou ao caminho B: `eval_command` e `run.command` buscam o adaptador e os dados na Release.

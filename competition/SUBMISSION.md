@@ -8,7 +8,9 @@ update this file in the same commit as the manifest, and state no number here th
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini
 - Best-use tracks: nebius, baseten, openrouter, firecrawl
-- Writeup and demo: https://huggingface.co/spaces/Lucasllfs/inkling-ui
+- Writeup and demo: https://huggingface.co/spaces/Lucasllfs/intelligent-ui
+- Model (LoRA adapter): https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui
+- Dataset: https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data
 - Team lead: @Lucasllfs
 - Branch of the public fork that holds the final code: ft-inkling-genui
 
@@ -41,7 +43,7 @@ Conditions: reasoning effort low, temperature 0.8, vLLM on one RTX PRO 6000. Det
 ## How to reproduce
 
 ```bash
-SFT_CHECKPOINT=642 bash genui/train/run_sft.sh
+GENUI_ARTIFACTS_URL=https://github.com/Lucasllfs/halo/releases/download/genui-final SFT_CHECKPOINT=642 bash genui/train/run_sft.sh
 ```
 
 One H200, Halo `hopper-1.3.0` image with this checkout at `/workspace`, about 165 minutes. It trains one epoch and
@@ -50,13 +52,16 @@ merges checkpoint 642.
 The eval (`finetune.eval_command`) needs one **Blackwell GPU (RTX PRO 6000 or B200)** and runs inside
 `vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc`. That image has no Hopper
 kernels; a generic vLLM nightly served the model on an H200 in a chat and tool-call probe only
-(`genui/eval/hopper_probe/`).
+(`genui/eval/hopper_probe/`). It first rebuilds the evaluated model in `/tmp/genui-model` (about 40 GB): the public
+base and the mirrored adapter, merged and checked against `genui/train/logs/repro_final_sha256.txt`.
 
-Base with the full official prompt (the comparison in the table above): the same command with
-`--model thinkingmachines/Inkling-2-Mini` and `--run "run_eval.sh --label base --seed 0 --configs official"`.
+Base with the full official prompt (the comparison in the table above): `genui/eval/serve_and_eval.py` with the same
+arguments, `--model thinkingmachines/Inkling-2-Mini` and `--run "run_eval.sh --label base --seed 0 --configs official"`.
 
-Mirror: the adapter, the full dataset and the cards are also in the release
-[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the public fork, with the same sha256 as on the Hub.
+Mirror: the first Hugging Face repositories of the model, the dataset and the Space (`Lucasllfs/inkling-2-mini-openui`,
+`Lucasllfs/inkling-ui-data`, `Lucasllfs/inkling-ui`) have been disabled since Dec 10; the adapter, the data and the
+writeup are republished under the names above. Both commands take the adapter and the data from the release
+[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the public fork, whose files have the same sha256 as the Hub copies.
 `python3 genui/tools/fetch_artifacts.py model --out <dir>` rebuilds the evaluated model from the public base and that
 adapter and checks it against `genui/train/logs/repro_final_sha256.txt`. With
 `GENUI_ARTIFACTS_URL=https://github.com/Lucasllfs/halo/releases/download/genui-final`, `run_sft.sh` takes the data from

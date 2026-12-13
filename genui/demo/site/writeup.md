@@ -213,31 +213,39 @@ It failed the rule and the submitted model is the SFT one. Over three seeds the 
 
 ## 5. How to reproduce
 
-Code, configs, data pipeline and eval are in `genui/` of the [Halo fork](https://github.com/Lucasllfs/halo), branch `ft-inkling-genui`. Model: [Lucasllfs/inkling-2-mini-openui](https://huggingface.co/Lucasllfs/inkling-2-mini-openui). Data: [Lucasllfs/inkling-ui-data](https://huggingface.co/datasets/Lucasllfs/inkling-ui-data), folder `sft_v1/`, revision `7705ce28`.
+Code, configs, data pipeline and eval are in `genui/` of the [Halo fork](https://github.com/Lucasllfs/halo), branch `ft-inkling-genui`. Model (LoRA adapter): [Lucasllfs/inkling-2-mini-intelligent-ui](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui). Data: [Lucasllfs/intelligent-ui-data](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data), folder `sft_v1/`.
+
+These files were first published as `Lucasllfs/inkling-2-mini-openui` and `Lucasllfs/inkling-ui-data`, which have been disabled on Hugging Face since Dec 10, 2026. The adapter and the data are the same files, and the release [`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the fork holds them too, with their sha256. The commands below take them from that release.
 
 **Train** (`run.command`), one H200 in `public.ecr.aws/whitecircle/halo:hopper-1.3.0` with the checkout at `/workspace`, about 165 minutes. Recipe: `genui/train/inkling2-mini-genui-sft.yaml`.
 
 ```bash
-SFT_CHECKPOINT=642 bash genui/train/run_sft.sh
+GENUI_ARTIFACTS_URL=https://github.com/Lucasllfs/halo/releases/download/genui-final SFT_CHECKPOINT=642 bash genui/train/run_sft.sh
 ```
 
 It trains the whole epoch and merges checkpoint 642. Stopping at 642 would change the cosine schedule and give other weights.
 
+**Rebuild the model.** The public base with the adapter folded into its attention, checked against the sha256 of the evaluated model (`genui/train/logs/repro_final_sha256.txt`), about 40 GB on disk:
+
+```bash
+python3 genui/tools/fetch_artifacts.py model --out /tmp/genui-model
+```
+
 **Serve**, in `vllm/vllm-openai@sha256:a485440c62099c39659a7b723636073ed726dcb41f94cf6326e16af3a1d6f6bc` on an RTX PRO 6000 or B200 (the image has no Hopper kernels):
 
 ```bash
-vllm serve Lucasllfs/inkling-2-mini-openui --served-model-name inkling-2-mini \
+vllm serve /tmp/genui-model/merged --served-model-name inkling-2-mini \
   --reasoning-parser inkling --tool-call-parser inkling --enable-auto-tool-choice \
   --max-model-len 65536 --gpu-memory-utilization 0.92 --enable-prefix-caching
 ```
 
-**Evaluate** (`eval_command`), inside the same image, from the repository root:
+**Evaluate** (`eval_command`), inside the same image, from the repository root. It rebuilds the model as above, then serves and scores it:
 
 ```bash
-python3 genui/eval/serve_and_eval.py --model Lucasllfs/inkling-2-mini-openui --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"
+python3 genui/eval/eval_from_artifacts.py --work /tmp/genui-eval --sync-to /tmp/genui-eval-out --run "run_eval.sh --label ours --seed 0 --configs trigger"
 ```
 
-For the base model use `--model thinkingmachines/Inkling-2-Mini` and `--label base`. Seeds 1 and 2 change `--seed`. One seed took at most 810.4 s on one RTX PRO 6000, server start and model download included.
+For the base model run `genui/eval/serve_and_eval.py` with the same arguments, `--model thinkingmachines/Inkling-2-Mini` and `--label base`. Seeds 1 and 2 change `--seed`. One seed took at most 810.4 s on one RTX PRO 6000, server start and model download included, serving the Hub copy of the merged model; the rebuild was not timed on a GPU host.
 
 ## 6. Third-party materials
 

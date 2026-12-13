@@ -1,15 +1,15 @@
 ---
 license: apache-2.0
 base_model: thinkingmachines/Inkling-2-Mini
-base_model_relation: finetune
+base_model_relation: adapter
 datasets:
-  - Lucasllfs/inkling-ui-data
+  - Lucasllfs/intelligent-ui-data
 language: [en, pt]
 tags: [openui, generative-ui, tool-use, lora]
 ---
 # Inkling 2 Mini: generative UI for local models
 
-**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/inkling-ui
+**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/intelligent-ui
 
 An open model you can host yourself that answers with interfaces (cards, charts, tables, forms) instead of a column of
 text, from an 18-token system prompt. Built for the White Circle Halo Competition (track `ft-inkling`). With the system prompt below, the model answers chat
@@ -24,13 +24,18 @@ OpenUI mode: when an interface helps, answer with an openui-lang block.
 - Training: SFT with [Halo](https://github.com/whitecircle/halo) from the `competition` branch at `71fadc48`. LoRA r32,
   alpha 64, on the text attention only; one epoch; seed 42; one H200; this is step 642 of 712, chosen on a validation
   probe. Recipe `genui/train/inkling2-mini-genui-sft.yaml`.
-- Data: [`Lucasllfs/inkling-ui-data`](https://huggingface.co/datasets/Lucasllfs/inkling-ui-data), folder `sft_v1/`,
-  revision `7705ce28`.
-- Files: the root holds the release with the adapter folded into its attention; `adapter/` holds the LoRA adapter.
-- Mirror: the adapter and this card are also in the release [`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the
-  submission repository, with `MANIFEST.sha256`. `python3 genui/tools/fetch_artifacts.py model --out <dir>` rebuilds
-  the root of this repository from the public base and that adapter; the merged files have the sha256 of the evaluated
-  model (`genui/train/logs/repro_final_sha256.txt`).
+- Data: [`Lucasllfs/intelligent-ui-data`](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data), folder
+  `sft_v1/`.
+- Files: the LoRA adapter (`adapter_model.safetensors`, sha256 `68240ce5…`, and `adapter_config.json`) and
+  `genui_merge.json`, the record of the merge. The evaluated model is the base release with this adapter folded into
+  its attention: `python3 genui/tools/fetch_artifacts.py model --out <dir>`, in the submission repository, downloads
+  the public base, folds the adapter in and checks the merged files in `<dir>/merged` against the sha256 of the
+  evaluated model (`genui/train/logs/repro_final_sha256.txt`).
+- These files were first published as `Lucasllfs/inkling-2-mini-openui` (merged weights and adapter) and
+  `Lucasllfs/inkling-ui-data`, which have been disabled on Hugging Face since Dec 10, 2026. The adapter here is the
+  same file. It and this card are also in the release
+  [`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the submission repository, with
+  `MANIFEST.sha256`.
 
 ## Serving
 
@@ -39,12 +44,13 @@ vLLM, in the upstream image
 (RTX PRO 6000 or B200). That image has no Hopper kernels.
 
 ```bash
-vllm serve Lucasllfs/inkling-2-mini-openui --served-model-name inkling-2-mini \
+python3 genui/tools/fetch_artifacts.py model --out /tmp/genui-model   # about 40 GB on disk
+vllm serve /tmp/genui-model/merged --served-model-name inkling-2-mini \
   --reasoning-parser inkling --tool-call-parser inkling --enable-auto-tool-choice \
   --max-model-len 65536 --gpu-memory-utilization 0.92 --enable-prefix-caching
 ```
 
-With the repository's `genui/eval/vllm_serve.sh`, set `MODEL=Lucasllfs/inkling-2-mini-openui REVISION=`: its default
+With the repository's `genui/eval/vllm_serve.sh`, set `MODEL=/tmp/genui-model/merged REVISION=`: its default
 revision is the base model's.
 
 ## Results
