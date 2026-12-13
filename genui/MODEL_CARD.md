@@ -7,9 +7,14 @@ datasets:
 language: [en, pt]
 tags: [openui, generative-ui, tool-use, lora]
 ---
+![Inkling 2 Mini answers with interfaces](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/banner.png)
+
 # Inkling 2 Mini: generative UI for local models
 
-**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/intelligent-ui
+**[Writeup and demo](https://huggingface.co/spaces/Lucasllfs/intelligent-ui)** ·
+**[Dataset](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data)** ·
+**[Code](https://github.com/Lucasllfs/halo/tree/ft-inkling-genui/genui)** ·
+**[Mirror](https://github.com/Lucasllfs/halo/releases/tag/genui-final)**
 
 An open model you can host yourself that answers with interfaces (cards, charts, tables, forms) instead of a column of
 text, from an 18-token system prompt. Built for the White Circle Halo Competition (track `ft-inkling`). With the system prompt below, the model answers chat
@@ -19,6 +24,15 @@ needing the full OpenUI system prompt (about 17,000 tokens per request on the ev
 ```
 OpenUI mode: when an interface helps, answer with an openui-lang block.
 ```
+
+![Same question, one answer is an interface](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/compare.png)
+
+*A hand-picked answer from the demo. Left: the base model with no system prompt. Right: this model with the line
+above, rendered by OpenUI.*
+
+![System prompt per request: 16,660 tokens to 18](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/system-prompt-tokens.png)
+
+## Model details
 
 - Base: `thinkingmachines/Inkling-2-Mini`, revision `fcd43a4241eb71e9f56f5f4d4bb125438cc613d9` (Apache-2.0).
 - Training: SFT with [Halo](https://github.com/whitecircle/halo) from the `competition` branch at `71fadc48`. LoRA r32,
@@ -58,6 +72,8 @@ revision is the base model's.
 UI Score (0 to 1) is a deterministic score of our own (`genui/eval/`): validity, numeric fidelity, fact coverage,
 component fit and whether UI was used where expected. Reasoning effort low, temperature 0.8.
 
+![UI Score by eval set](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/ui-score.png)
+
 | Eval items | Base, trigger | Base, official prompt | This model, trigger |
 |---|---|---|---|
 | Generator, seeds 0–2 | 0.0598 | 0.7549 | 0.7481 |
@@ -66,7 +82,13 @@ component fit and whether UI was used where expected. Reasoning effort low, temp
 | Generator, new seed 20261213 | 0.0606 | 0.7557 | 0.7105 |
 | Real search and page data, 3 seeds | 0.0000 | 0.6065 | 0.8194 |
 
-General suite without the trigger, 3 seeds:
+![Where the score comes from](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/ui-score-parts.png)
+
+### General skills, without the trigger
+
+![General suite without the trigger](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/general-suite.png)
+
+Base against this model, without the trigger, 3 seeds:
 
 | | IFEval prompt strict | MMLU-Pro (500) | GSM8K (500) | BFCL subset (300) |
 |---|---|---|---|---|
@@ -76,7 +98,16 @@ General suite without the trigger, 3 seeds:
 Paths in the submission repository: `genui/eval/results/final/`, `genui/eval/results/{base,base_real,sft1-642}/`,
 `genui/S4_FINAL.md`.
 
+## Training data
+
+![Training data: 12,199 conversations](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/training-data.png)
+
+The `sft_v1/` folder of [`Lucasllfs/intelligent-ui-data`](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data);
+the dataset card describes how each part was built.
+
 ## Limitations
+
+![Request families held out of training](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui/resolve/main/assets/held-out-families.png)
 
 - On the generator items the model is on par with the base model carrying the official prompt overall (0.7481 against
   0.7549), and below it on request families held out of training (worst: quizzes and flashcards, 0.141 against 0.782).

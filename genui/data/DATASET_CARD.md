@@ -3,21 +3,29 @@ license: apache-2.0
 language: [en, pt]
 tags: [openui, generative-ui, synthetic, tool-use]
 ---
-# Inkling-UI data
+![Inkling 2 Mini answers with interfaces](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data/resolve/main/assets/banner.png)
 
-**Writeup and demo:** https://huggingface.co/spaces/Lucasllfs/intelligent-ui
+# Intelligent UI data
 
-**Model:** https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui
-
-**History and mirror:** these files were first published as `Lucasllfs/inkling-ui-data`, which has been disabled on
-Hugging Face since Dec 10, 2026. Every file here is the file of that repository at revision `fbf03228`, byte for byte,
-except this card. All of them, the old card included, are in `inkling-ui-data-fbf03228.tar.gz` of the release
-[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the submission repository, with the sha256 of each file;
-`sft_v1/train.jsonl` and `sft_v1/validation.jsonl` are also attached on their own.
+**[Writeup and demo](https://huggingface.co/spaces/Lucasllfs/intelligent-ui)** ·
+**[Model](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui)** ·
+**[Code](https://github.com/Lucasllfs/halo/tree/ft-inkling-genui/genui/data)** ·
+**[Mirror](https://github.com/Lucasllfs/halo/releases/tag/genui-final)**
 
 Data for teaching thinkingmachines/Inkling-2-Mini to answer chat requests with OpenUI Lang interfaces from a
 one-line trigger. Built for the White Circle Halo Competition (track ft-inkling). Code: `genui/data/` of the
 submission repository.
+
+![Same question, one answer is an interface](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data/resolve/main/assets/compare.png)
+
+*What the data teaches: the same request answered by the base model with no system prompt (left) and by the model
+trained on `sft_v1/` with the one-line trigger (right). A hand-picked answer from the demo, rendered by OpenUI.*
+
+## `sft_v1/` at a glance
+
+![Training data: 12,199 conversations](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data/resolve/main/assets/training-data.png)
+
+## Folders
 
 | Path | Content |
 |---|---|
@@ -42,6 +50,21 @@ submission repository.
 | toolcall, followup | the S0 scenarios | Inkling 2 Mini |
 | replay | HuggingFaceTB/smoltalk@5feaf2fd prompts and native tool-call turns from our scenarios | base Inkling 2 Mini, no system prompt of ours |
 | rewritten reasoning | the teacher's own notes | edited by openai/gpt-oss-120b and Qwen3-30B-A3B-Instruct-2507 (Nebius) or by regex; answers unchanged |
+
+## What training on it gave
+
+LoRA SFT of Inkling 2 Mini on `sft_v1/`, scored by the deterministic UI Score of the submission repository
+(`genui/eval/`). Details and limitations in the [model card](https://huggingface.co/Lucasllfs/inkling-2-mini-intelligent-ui).
+
+![UI Score by eval set](https://huggingface.co/datasets/Lucasllfs/intelligent-ui-data/resolve/main/assets/ui-score.png)
+
+## History and mirror
+
+These files were first published as `Lucasllfs/inkling-ui-data`, which has been disabled on
+Hugging Face since Dec 10, 2026. Every file here is the file of that repository at revision `fbf03228`, byte for byte,
+except this card. All of them, the old card included, are in `inkling-ui-data-fbf03228.tar.gz` of the release
+[`genui-final`](https://github.com/Lucasllfs/halo/releases/tag/genui-final) of the submission repository, with the sha256 of each file;
+`sft_v1/train.jsonl` and `sft_v1/validation.jsonl` are also attached on their own.
 
 ## Licenses
 
